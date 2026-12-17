@@ -63,12 +63,77 @@ body{background:radial-gradient(ellipse at 80% 0,#15313a 0,transparent 49rem),va
 @media(prefers-reduced-motion:reduce){.workflow .flow li,.workflow .flow li:hover,.reading-list a:hover{transform:none}}
 
 .diagram-toolbar{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:0 0 9px;color:var(--sub);font:.67rem/1.3 var(--mono);letter-spacing:.08em}.diagram-mode{cursor:pointer;padding:0 9px;min-height:44px;border:1px solid #53758a;border-radius:6px;background:#182b3b;color:var(--paper);font:.68rem var(--mono);white-space:nowrap}.diagram-mode::before{content:'◇';margin-right:6px}.diagram-mode[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.diagram-mode[aria-pressed=true]::before{content:'◈'}.flat-workflows .workflow .flow li{box-shadow:none;transform:none}.flat-workflows .workflow{background:#0d1a27}
-</style></head><body>
+</style><script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---------- v5: motion, depth and card highlighting ---------- */
+.hero-orbits{position:absolute;right:calc(-1 * min(var(--gutter),40px));top:-90px;width:min(62%,660px);z-index:-1;opacity:.5;pointer-events:none}
+.hero-content>*{animation:heroIn .85s var(--ease) both}
+.hero-content>*:nth-child(2){animation-delay:.08s}.hero-content>*:nth-child(3){animation-delay:.14s}.hero-content>*:nth-child(4){animation-delay:.2s}.hero-content>*:nth-child(5){animation-delay:.26s}.hero-content>*:nth-child(6){animation-delay:.32s}.hero-content>*:nth-child(7){animation-delay:.38s}
+.portrait-card{animation:heroCardIn .9s var(--ease) .18s both}
+@keyframes heroIn{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+@keyframes heroCardIn{from{opacity:0;transform:perspective(950px) rotateY(-6deg) translate3d(0,26px,0)}to{opacity:1;transform:perspective(950px) rotateY(-2.6deg)}}
+.hero-orbits .ring{transform-origin:200px 200px;animation:orbitSpin 74s linear infinite}
+.hero-orbits .ring.b{animation-duration:48s;animation-direction:reverse}
+.hero-orbits .ring.c{animation-duration:32s}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.signal-path svg path[stroke-dasharray]{animation:traceDash 2.6s linear infinite}
+@keyframes traceDash{to{stroke-dashoffset:-16}}
+.panel{box-shadow:0 9px 0 -4px #192a38,0 17px 0 -9px #365566,0 27px 52px #0007,inset 0 1px 0 #a4f6d74d,inset 0 0 0 1px #a4f6d71f;transition:box-shadow .45s var(--ease)}
+.panel:hover{box-shadow:0 9px 0 -4px #192a38,0 17px 0 -9px #365566,0 27px 52px #0007,inset 0 1px 0 #a4f6d780,inset 0 0 0 1px #a4f6d740,0 0 62px -20px #a4f6d759}
+.workflow .flow li{box-shadow:0 4px 0 -1px #2a4658,0 8px 0 -4px #58758a,inset 0 1px 0 #ffffff26}
+.workflow .flow li:last-child{box-shadow:0 4px 0 -1px #2c564b,0 8px 0 -4px #77a695,inset 0 1px 0 #ffffff33}
+.workflow .flow li:hover{box-shadow:0 6px 0 -1px #2a4658,0 12px 0 -5px #58758a,inset 0 1px 0 #ffffff40,0 0 24px -8px #a4f6d766}
+.views{display:flex;flex-wrap:wrap;gap:7px}
+.views button{flex:1 1 21%}
+.project-media{position:relative;box-shadow:0 5px 0 -1px #263d50,0 10px 0 -4px #3b5968,0 17px 29px #0005,inset 0 1px 0 #a4f6d733;transition:box-shadow .4s var(--ease)}
+.project-media::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .4s var(--ease)}
+.project-media:hover::after{box-shadow:inset 0 0 0 1px #a4f6d75c,0 0 44px -16px #a4f6d759}
+.station{position:relative}
+.station::before{content:'';position:absolute;inset:-1px 0 auto;height:1px;background:linear-gradient(90deg,transparent,#a4f6d766,transparent)}
+.reading-list a{position:relative;overflow:hidden;box-shadow:0 6px 0 -3px #365365,inset 0 1px 0 #a4f6d733;transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.reading-list a:hover{box-shadow:0 8px 0 -3px #3f6478,0 0 40px -16px #a4f6d74d,inset 0 0 0 1px #a4f6d74d}
+.reading-image img{transition:transform .7s var(--ease)}
+.reading-list a:hover .reading-image img{transform:scale(1.045)}
+.reading-list .article-arrow{transition:transform .3s var(--ease)}
+.reading-list a:hover .article-arrow{transform:translate(2px,-2px)}
+.track article{box-shadow:0 7px 0 -4px #284252,0 14px 29px #0004,inset 0 1px 0 #a4f6d733;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.track article:hover{box-shadow:0 9px 0 -4px #284252,0 18px 34px #0005,inset 0 1px 0 #a4f6d760,0 0 44px -18px #a4f6d74d;border-color:#5a8f86}
+.track article:hover h3{color:var(--accent)}
+.track h3{transition:color .3s var(--ease)}
+.button{transition:background .18s,transform .18s,box-shadow .25s,border-color .25s}
+.button:hover{box-shadow:0 0 0 1px #a4f6d766,0 8px 22px -12px #a4f6d780}
+.button.primary:hover{box-shadow:0 0 0 1px #c0ffe8,0 10px 26px -12px #a4f6d780}
+.contact-card,.resume-row{box-shadow:0 7px 0 -4px #284252,0 14px 29px #0004,inset 0 1px 0 #a4f6d733}
+.chapter-head h2{position:relative}
+.chapter-head h2::after{content:'';display:block;height:2px;width:0;margin-top:12px;background:linear-gradient(90deg,var(--accent),transparent);transition:width 1s var(--ease) .15s}
+.chapter-head.in h2::after,.chapter-head h2::after{width:min(240px,42%)}
+.station.slide{animation:stationIn .52s var(--ease) both}
+.station.slide .project-media{animation:mediaIn .62s var(--ease) both}
+@keyframes stationIn{from{opacity:0;transform:perspective(1100px) translate3d(0,16px,-70px) rotateX(4.5deg)}to{opacity:1;transform:none}}
+@keyframes mediaIn{from{opacity:0;transform:translate3d(0,12px,0) scale(.982)}to{opacity:1;transform:none}}
+html.js .reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+html.js .reveal.in{opacity:1;transform:none}
+html.js .chapter-head.reveal h2::after{width:0}
+html.js .chapter-head.reveal.in h2::after{width:min(240px,42%)}
+html.js .reveal .reading-list a,html.js .reveal .track article{opacity:1}
+[data-tilt]{transform-style:preserve-3d;transition:transform .5s var(--ease)}
+[data-tilt].tilting{transition:transform .12s linear}
+@media(prefers-reduced-motion:reduce){
+  .hero-content>*,.portrait-card{animation:none}
+  .hero-orbits .ring,.signal-path svg path[stroke-dasharray]{animation:none}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .station.slide,.station.slide .project-media{animation:none}
+  [data-tilt]{transform:none!important}
+  .reading-list a:hover .reading-image img{transform:none}
+}
+</style>
+</head><body>
 <a class="button skip" href="#main">Skip to content</a>
 <header class="top"><div class="rail nav"><a class="brand" href="#origin"><span class="monogram" aria-hidden="true">GJ</span>Gunjan Jain</a>
 <nav class="route-nav" id="top-nav" aria-label="Portfolio stops"><a href="#origin">Start</a><a href="#worlds">Projects</a><a href="#orbit">Experience</a><a href="#channels">Writing</a><a href="#signal">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main" class="rail">
 <section class="hero" id="origin">
+<div class="hero-orbits" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none"><g class="ring"><ellipse cx="200" cy="200" rx="176" ry="70" stroke="#3f6d72" stroke-width="1.2" stroke-dasharray="4 7"/><circle cx="376" cy="200" r="4.5" fill="#a4f6d7"/></g><g class="ring b"><ellipse cx="200" cy="200" rx="132" ry="132" stroke="#315a63" stroke-width="1" stroke-dasharray="3 9"/><circle cx="200" cy="68" r="3.4" fill="#84acd5"/></g><g class="ring c"><ellipse cx="200" cy="200" rx="88" ry="34" stroke="#4d7f74" stroke-width="1.2" stroke-dasharray="5 6"/><circle cx="288" cy="200" r="5" fill="#a4f6d7"/></g><circle cx="200" cy="200" r="26" fill="#123039" stroke="#578b80" stroke-width="1.4"/><circle cx="200" cy="200" r="9" fill="#a4f6d7" opacity=".85"/></svg></div>
 <div class="hero-content"><p class="eyebrow"><span class="point"></span> 01 / PORTFOLIO</p><h1>Gunjan Jain</h1><p class="roles">Product Manager <span>&amp;</span> AI Engineer</p>
 <p class="intro"><strong>I build products that make hard decisions easier.</strong> When AI gives you an answer, I want you to see where it came from.</p>
 <ul class="hero-stack" aria-label="Focus areas"><li>Product research</li><li>AI search</li><li>Web &amp; data</li></ul>
@@ -83,84 +148,84 @@ body{background:radial-gradient(ellipse at 80% 0,#15313a 0,transparent 49rem),va
 </ul></aside></section>
 <section class="chapter" id="worlds"><div class="chapter-head"><div><p class="eyebrow"><span class="num">02</span> / Projects</p><h2>See <span>the work.</span></h2></div><p>Pick a project or follow the tour. Each stop shows what I made, how it works and the choice behind it.</p></div>
 <div class="panel"><div class="diagram-toolbar" id="diagram-toolbar" hidden><span>PROJECT EXPLORER</span><button type="button" id="diagram-mode" class="diagram-mode" aria-pressed="true">3D workflows</button></div><div id="station-tabs" class="station-tabs" role="tablist" aria-label="Choose a project" hidden></div><div class="stations"><article class="station" id="w-orbitory" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-orbitory"><img src="orbitory-universe-720.webp" srcset="orbitory-universe-720.webp 720w, orbitory-universe.webp 1440w" sizes="(max-width:680px) 92vw, (max-width:1280px) 43vw, 505px" alt="Orbitory’s map of industries and companies." width="800" height="400" loading="lazy" decoding="async"><figcaption>Real screenshot: Orbitory’s map of industries and companies.</figcaption></figure><div class="views" role="group" aria-label="Orbitory screenshots" data-figure="#figure-orbitory" hidden><button type="button" aria-pressed="true" data-src="orbitory-universe-720.webp" data-srcset="orbitory-universe-720.webp 720w, orbitory-universe.webp 1440w" data-alt="Real screenshot: Orbitory’s map of industries and companies.">Universe</button><button type="button" aria-pressed="false" data-src="orbitory-galaxy-720.webp" data-srcset="orbitory-galaxy-720.webp 720w, orbitory-galaxy.webp 1440w" data-alt="Real screenshot: a closer look at the financial technology industry.">Industry</button><button type="button" aria-pressed="false" data-src="orbitory-planet-720.webp" data-srcset="orbitory-planet-720.webp 720w, orbitory-planet.webp 1440w" data-alt="Real screenshot: a company page inside Orbitory.">Company</button></div><noscript><p class="stack"><a href="orbitory-galaxy.webp">Industry screenshot</a> <a href="orbitory-planet.webp">Company screenshot</a></p></noscript></div>
+  <div class="station-visual"><figure class="project-media" id="figure-orbitory"><img src="cover-orbitory.svg" alt="Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: an industry map that zooms down to one company and keeps its sources beside each claim.</figcaption></figure><div class="views" role="group" aria-label="Orbitory screenshots" data-figure="#figure-orbitory" hidden><button type="button" aria-pressed="true" data-src="cover-orbitory.svg" data-alt="Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list.">Cover</button><button type="button" aria-pressed="false" data-src="orbitory-universe-720.webp" data-srcset="orbitory-universe-720.webp 720w, orbitory-universe.webp 1440w" data-alt="Real screenshot: Orbitory’s map of industries and companies.">Universe</button><button type="button" aria-pressed="false" data-src="orbitory-galaxy-720.webp" data-srcset="orbitory-galaxy-720.webp 720w, orbitory-galaxy.webp 1440w" data-alt="Real screenshot: a closer look at the financial technology industry.">Industry</button><button type="button" aria-pressed="false" data-src="orbitory-planet-720.webp" data-srcset="orbitory-planet-720.webp 720w, orbitory-planet.webp 1440w" data-alt="Real screenshot: a company page inside Orbitory.">Company</button></div><noscript><p class="stack"><a href="orbitory-galaxy.webp">Industry screenshot</a> <a href="orbitory-planet.webp">Company screenshot</a></p></noscript></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">01</span> Product research</p><h3>Orbitory</h3>
     <p>I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Choose an industry</li><li><b aria-hidden="true">02</b>Explore its companies</li><li><b aria-hidden="true">03</b>Read the sources</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> I show sources next to claims and leave gaps visible when the data is missing.</p><p><b>My part:</b> I planned the company profiles, the map and how you move between them.</p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul></details>
     <div class="station-link"><a class="button" href="https://orbitory-omega.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/orbitory">View code</a></div></div>
   </div>
 </article><article class="station" id="w-pathforge" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-pathforge"><img src="pathforge-720.webp" srcset="pathforge-720.webp 720w, pathforge.webp 1280w" sizes="(max-width:680px) 92vw, (max-width:1280px) 43vw, 505px" alt="Pathforge’s map of subjects and skills." width="800" height="400" loading="lazy" decoding="async"><figcaption>Real screenshot: Pathforge’s map of subjects and skills.</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-pathforge"><img src="cover-pathforge.svg" alt="Cover illustration: a lesson card, a checked quiz and an open padlock with a progress bar." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a lesson, a quiz, then the next step unlocking.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">02</span> Learning design</p><h3>Pathforge</h3>
     <p>I made a learning game where you unlock the next step by showing what you learned, not by clicking through a lesson.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Read a lesson</li><li><b aria-hidden="true">02</b>Try a quiz</li><li><b aria-hidden="true">03</b>Unlock more</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> The site checks your answer before it gives you points. The wiki puts lessons, quizzes and your notes in one place.</p><p><b>My part:</b> I worked on the learning rules, quests, points and launch.</p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul></details>
     <div class="station-link"><a class="button" href="https://pathforge-orcin.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/pathforge">View code</a></div></div>
   </div>
 </article><article class="station" id="w-fieldnote" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-fieldnote"><img src="cover-fieldnote.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-fieldnote"><img src="cover-fieldnote.svg" alt="Cover illustration: a search box over manual, photo and call tiles, feeding an answer card with a page reference." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: one question, three sources, and the page that proves the answer.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">03</span> AI search</p><h3>Fieldnote</h3>
     <p>If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Search three sources</li><li><b aria-hidden="true">03</b>Show the proof</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> I show the original page and the exact part of the image that supports the answer.</p><p><b>My part:</b> I built the search across all three kinds of sources and designed how the answer cites them.</p><ul class="stack" aria-label="Tools used"><li>Python</li><li>CLIP</li><li>CLAP</li><li>Whisper</li><li>PostgreSQL</li></ul></details>
     <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/fieldnote">View code</a></div></div>
   </div>
 </article><article class="station" id="w-composio" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-composio"><img src="cover-composio.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-composio"><img src="cover-composio.svg" alt="Cover illustration: a grid of app tiles, some allowed and some locked, under a magnifier." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: 100 apps checked for what an assistant can actually reach.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">04</span> Product research</p><h3>100 Apps Research</h3>
     <p>I researched 100 apps to find out which ones an AI assistant can connect to, and what gets in the way.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Find the docs</li><li><b aria-hidden="true">02</b>Check who gets access</li><li><b aria-hidden="true">03</b>Verify a sample</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> When the first run guessed too often, I switched to finding official docs and checking them against other pages.</p><p><b>My part:</b> I designed the research, checked a sample of 15 apps by hand and wrote up what went wrong.</p><ul class="stack" aria-label="Tools used"><li>Python</li><li>Public documentation</li><li>Manual checks</li></ul></details>
     <div class="station-link"><a class="button" href="https://gunjannnn30.github.io/composio-app-research/">Case study</a><a class="button" href="https://github.com/Gunjannnn30/composio-app-research">View code</a></div></div>
   </div>
 </article><article class="station" id="w-skill2career" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-skill2career"><img src="cover-skill2career.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-skill2career"><img src="cover-skill2career.svg" alt="Cover illustration: skill chips pointing to role cards and a rising plan line." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: skills in, roles out, then a plan for what to learn.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">05</span> Career planning</p><h3>Skill2Career</h3>
     <p>I made a tool that turns your skills or résumé into a list of roles to explore and a plan for what to learn next.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Add your skills</li><li><b aria-hidden="true">02</b>Find related roles</li><li><b aria-hidden="true">03</b>Plan what to learn</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> If the AI is down, the app still compares your skills with role requirements.</p><p><b>My part:</b> I worked on role matching, learning plans and the backup method.</p><ul class="stack" aria-label="Tools used"><li>JavaScript</li><li>React</li><li>Node.js</li><li>MongoDB</li><li>Gemini</li></ul></details>
     <div class="station-link"><a class="button" href="https://skill2career-frontend.vercel.app/">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/skill2career-engine">View code</a></div></div>
   </div>
 </article><article class="station" id="w-rag" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-rag"><img src="cover-rag.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-rag"><img src="cover-rag.svg" alt="Cover illustration: stacked pages turning into passages, then an answer card with a numbered citation." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: your files become passages, and every answer carries its source.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">06</span> AI search</p><h3>Document Search</h3>
     <p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Find useful passages</li><li><b aria-hidden="true">03</b>Check the answer</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> I match both exact words and meaning, then check each answer against the source. If there is not enough proof, the tool says so.</p><p><b>My part:</b> I designed the search, tests and checks for weak answers.</p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li></ul></details>
     <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">View code</a></div></div>
   </div>
 </article><article class="station" id="w-sentinelai" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-sentinelai"><img src="cover-sentinelai.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-sentinelai"><img src="cover-sentinelai.svg" alt="Cover illustration: an app request passing through a shield, with allow and block outcomes and a decision log." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a request checked against rules before it reaches the model.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">07</span> AI safety</p><h3>SentinelAI</h3>
     <p>I built a checkpoint that checks what an app wants to send to an AI model before it goes through.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>App makes a request</li><li><b aria-hidden="true">02</b>Check the rules</li><li><b aria-hidden="true">03</b>Record the decision</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> If a check cannot run, the request stops. The tool keeps a record of its decisions.</p><p><b>My part:</b> I built the rules, the decision history and the screen for reviewing it.</p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>Alembic</li></ul></details>
     <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/sentinelai">View code</a></div></div>
   </div>
 </article><article class="station" id="w-mcp" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-mcp"><img src="cover-mcp.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-mcp"><img src="cover-mcp.svg" alt="Cover illustration: an assistant sending a tool call through a policy shield into allow, warn and block rows." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a tool call checked, then allowed, warned or blocked.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">08</span> AI safety</p><h3>MCP Security Gateway</h3>
     <p>For my college project, I built a checkpoint for AI assistants that use other tools.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Assistant asks</li><li><b aria-hidden="true">02</b>Check the call</li><li><b aria-hidden="true">03</b>Allow, warn or block</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> It uses rules and flags unusual activity, so teams can decide what to allow or block.</p><p><b>My part:</b> I put together the prototype, tests and project report.</p><ul class="stack" aria-label="Tools used"><li>Python</li><li>MCP</li><li>Isolation Forest</li></ul></details>
     <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/mcp-security-gateway">View code</a></div></div>
   </div>
 </article><article class="station" id="w-nexa" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-nexa"><img src="cover-nexa.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-nexa"><img src="cover-nexa.svg" alt="Cover illustration: a message bubble passing an access check into a group of bubbles." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a message checked against group access before it is delivered.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">09</span> Messaging</p><h3>Nexa</h3>
     <p>I built a chat app for groups that want to host their own messages, files and discussions.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Send a message</li><li><b aria-hidden="true">02</b>Check group access</li><li><b aria-hidden="true">03</b>Deliver to the group</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> I check that a person belongs to a group before showing them its messages. The assistant only reads the thread it’s asked about.</p><p><b>My part:</b> I worked on the database, live delivery and access rules.</p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Socket.IO</li><li>PostgreSQL</li></ul></details>
     <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/nexa">View code</a></div></div>
   </div>
 </article><article class="station" id="w-portfolio-demo" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-portfolio-demo"><img src="cover-portfolio-demo.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-portfolio-demo"><img src="cover-portfolio-demo.svg" alt="Cover illustration: a one-page wireframe next to colour swatches and a restyle toggle." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: one page, restyled without rebuilding it.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">10</span> Web demo</p><h3>Portfolio Demo</h3>
     <p>I made a one-page portfolio template that can be restyled without rebuilding the site.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Introduce yourself</li><li><b aria-hidden="true">02</b>Show your work</li><li><b aria-hidden="true">03</b>Share a contact</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> Everything sits on one page and works without JavaScript.</p><p><b>My part:</b> I put together the layout, styles and template.</p><ul class="stack" aria-label="Tools used"><li>HTML</li><li>CSS</li></ul></details>
     <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/portfolio-demo">View code</a></div></div>
   </div>
 </article><article class="station" id="w-kafal-house" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-kafal-house"><img src="cover-kafal-house.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-kafal-house"><img src="cover-kafal-house.svg" alt="Cover illustration: a phone showing a cafe site with a booking button, and a chat bubble beside it." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: hours, menu and a booking that opens a message.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">11</span> Web demo</p><h3>Kafal House</h3>
     <p>I made a sample website for a local café, where visitors can find hours, see the menu and start a booking from their phones.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Find the hours</li><li><b aria-hidden="true">02</b>Read the menu</li><li><b aria-hidden="true">03</b>Message the café</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> The booking opens a message in WhatsApp. The site doesn’t take payments or confirm bookings.</p><p><b>My part:</b> I designed the mobile page and booking path.</p><ul class="stack" aria-label="Tools used"><li>HTML</li><li>CSS</li><li>WhatsApp</li></ul></details>
     <div class="station-link"><a class="button" href="https://gunjannnn30.github.io/kafal-house-demo/">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/kafal-house-demo">View code</a></div></div>
   </div>
 </article><article class="station" id="w-this-site" tabindex="-1">
-  <div class="station-visual"><figure class="project-media" id="figure-this-site"><img src="cover-this-site.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><figcaption>Project illustration</figcaption></figure></div>
+  <div class="station-visual"><figure class="project-media" id="figure-this-site"><img src="cover-this-site.svg" alt="Cover illustration: a dashed route through five numbered stops with one highlighted." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: five stops on one page, readable with motion off.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">12</span> Web project</p><h3>This Portfolio</h3>
     <p>I made this site as a short tour. You can walk through my work or jump straight to the part you need.</p></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Pick a stop</li><li><b aria-hidden="true">02</b>Read a project</li><li><b aria-hidden="true">03</b>Get in touch</li></ol></div>
     <details class="story-more"><summary>My choices and tools</summary><p><b>My decision:</b> I kept the content readable with motion off or JavaScript disabled.</p><p><b>My part:</b> I shaped the tour around projects, experience and ways to get in touch.</p><ul class="stack" aria-label="Tools used"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul></details>
@@ -168,7 +233,6 @@ body{background:radial-gradient(ellipse at 80% 0,#15313a 0,transparent 49rem),va
   </div>
 </article></div>
 <div id="station-controls" class="station-controls" hidden><button type="button" class="button" id="previous">← Back</button><p id="station-position" class="station-position" aria-live="polite"></p><button type="button" class="button primary" id="next">Next project →</button></div></div>
-<details class="archive"><summary>See all 12 project covers</summary><ul class="project-index" id="project-index"><li><a href="#w-orbitory"><img src="orbitory-universe-720.webp" alt="" width="800" height="400" loading="lazy" decoding="async"><span>01 · Orbitory</span></a></li><li><a href="#w-pathforge"><img src="pathforge-720.webp" alt="" width="800" height="400" loading="lazy" decoding="async"><span>02 · Pathforge</span></a></li><li><a href="#w-fieldnote"><img src="cover-fieldnote.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>03 · Fieldnote</span></a></li><li><a href="#w-composio"><img src="cover-composio.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>04 · 100 Apps Research</span></a></li><li><a href="#w-skill2career"><img src="cover-skill2career.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>05 · Skill2Career</span></a></li><li><a href="#w-rag"><img src="cover-rag.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>06 · Document Search</span></a></li><li><a href="#w-sentinelai"><img src="cover-sentinelai.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>07 · SentinelAI</span></a></li><li><a href="#w-mcp"><img src="cover-mcp.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>08 · MCP Security Gateway</span></a></li><li><a href="#w-nexa"><img src="cover-nexa.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>09 · Nexa</span></a></li><li><a href="#w-portfolio-demo"><img src="cover-portfolio-demo.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>10 · Portfolio Demo</span></a></li><li><a href="#w-kafal-house"><img src="cover-kafal-house.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>11 · Kafal House</span></a></li><li><a href="#w-this-site"><img src="cover-this-site.svg" alt="" width="800" height="400" loading="lazy" decoding="async"><span>12 · This Portfolio</span></a></li></ul></details>
 <details class="archive" id="github-activity"><summary>What’s new on GitHub</summary><div class="archive-body"><p>See my latest public projects, with their GitHub descriptions and stars.</p><p id="repo-status" role="status">Saved list from 17 Dec 2026. <a href="https://github.com/Gunjannnn30">Open GitHub for the latest.</a></p><ul id="repo-list" class="repo-list"><li><a href="https://github.com/Gunjannnn30/pathforge">pathforge</a><p>I made a learning game where you unlock the next step by showing what you learned, not by clicking through a lesson.</p><small>TypeScript · 0 stars · Updated 17 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/gunjannnn30.github.io">gunjannnn30.github.io</a><p>I made this site as a short tour. You can walk through my work or jump straight to the part you need.</p><small>HTML · 0 stars · Updated 17 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/portfolio-demo">portfolio-demo</a><p>I made a one-page portfolio template that can be restyled without rebuilding the site.</p><small>HTML · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/kafal-house-demo">kafal-house-demo</a><p>I made a sample website for a local café, where visitors can find hours, see the menu and start a booking from their phones.</p><small>HTML · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/composio-app-research">composio-app-research</a><p>I researched 100 apps to find out which ones an AI assistant can connect to, and what gets in the way.</p><small>HTML · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/orbitory">orbitory</a><p>I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p><small>TypeScript · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/sentinelai">sentinelai</a><p>I built a checkpoint that checks what an app wants to send to an AI model before it goes through.</p><small>Python · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/mcp-security-gateway">mcp-security-gateway</a><p>For my college project, I built a checkpoint for AI assistants that use other tools.</p><small>Python · 0 stars · Updated 14 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/nexa">nexa</a><p>I built a chat app for groups that want to host their own messages, files and discussions.</p><small>TypeScript · 0 stars · Updated 29 Oct 2026</small></li><li><a href="https://github.com/Gunjannnn30/fieldnote">fieldnote</a><p>If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p><small>Python · 0 stars · Updated 25 Oct 2026</small></li><li><a href="https://github.com/Gunjannnn30/skill2career-engine">skill2career-engine</a><p>I made a tool that turns your skills or résumé into a list of roles to explore and a plan for what to learn next.</p><small>JavaScript · 1 star · Updated 24 Sep 2026</small></li><li><a href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">RAG-Pipeline-Hybrid-Search</a><p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p><small>Python · 0 stars · Updated 24 Sep 2026</small></li></ul></div></details>
 <div class="chapter-link"><a class="button" href="#orbit">Next stop: experience →</a></div></section>
 <section class="chapter" id="orbit"><div class="chapter-head"><div><p class="eyebrow"><span class="num">03</span> / Experience</p><h2>Where I <span>learned it.</span></h2></div><p>From leading teams to testing AI. You can open my full work history below.</p></div>
@@ -189,6 +253,9 @@ body{background:radial-gradient(ellipse at 80% 0,#15313a 0,transparent 49rem),va
     <li><a href="https://gunjanjain30.substack.com/p/how-spotify-and-netflix-actually"><span class="reading-image"><img src="reading-recommendations.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span><span class="reading-copy"><time datetime="2026-10-24">Oct 2026</time><span class="reading-title">How Spotify and Netflix Actually Decide What You See Next</span><span class="article-arrow" aria-hidden="true">↗</span></span></a></li>
     <li><a href="https://gunjanjain30.substack.com/p/how-spotify-knows-which-songs-sound"><span class="reading-image"><img src="reading-spotify.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span><span class="reading-copy"><time datetime="2026-09-23">Sep 2026</time><span class="reading-title">How Spotify Knows Which Songs Sound Similar</span><span class="article-arrow" aria-hidden="true">↗</span></span></a></li>
     <li><a href="https://gunjanjain30.substack.com/p/from-ai-that-responds-to-ai-that"><span class="reading-image"><img src="reading-agents.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span><span class="reading-copy"><time datetime="2026-09-01">Sep 2026</time><span class="reading-title">From AI that responds to AI that acts.</span><span class="article-arrow" aria-hidden="true">↗</span></span></a></li>
+    <li><a href="https://gunjanjain30.substack.com/p/why-90-of-ai-models-fail-the-hidden"><span class="reading-image"><img src="reading-preprocessing.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span><span class="reading-copy"><time datetime="2026-04-25">Apr 2026</time><span class="reading-title">Why 90% of AI Models Fail: The Hidden Power of Data Preprocessing</span><span class="article-arrow" aria-hidden="true">↗</span></span></a></li>
+    <li><a href="https://gunjanjain30.substack.com/p/ai-can-find-20-year-old-bugs-but"><span class="reading-image"><img src="reading-bugs.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span><span class="reading-copy"><time datetime="2026-04-21">Apr 2026</time><span class="reading-title">AI Can Find 20-Year-Old Bugs… But It’s Not What You Think</span><span class="article-arrow" aria-hidden="true">↗</span></span></a></li>
+    <li><a href="https://gunjanjain30.substack.com/p/ai-vs-agi-and-what-it-means-for-your"><span class="reading-image"><img src="reading-agi.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span><span class="reading-copy"><time datetime="2026-04-17">Apr 2026</time><span class="reading-title">AI vs AGI — And What It Means for Your Future as a Developer</span><span class="article-arrow" aria-hidden="true">↗</span></span></a></li>
   </ul>
 </section>
 <div class="chapter-link"><a class="button" href="#signal">Next stop: get in touch →</a></div></section>
@@ -279,22 +346,13 @@ body{background:radial-gradient(ellipse at 80% 0,#15313a 0,transparent 49rem),va
     const i = matchHash();
     if (i >= 0) { select(i); panels[i].scrollIntoView({block:'start',behavior:'instant'}); }
   });
-  $$('#project-index a').forEach(link => link.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const i = panels.findIndex(panel => `#${panel.id}` === link.hash);
-    if (i < 0) return;
-    e.preventDefault();
-    select(i,true);
-    panels[i].focus({preventScroll:true});
-    panels[i].scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
-  }));
   $$('.views').forEach(view => {
     const figure = $(view.dataset.figure);
     if (!figure) return;
     view.hidden = false;
     const image = $('img',figure), caption = $('figcaption',figure);
     $$('button',view).forEach(button => button.addEventListener('click', () => {
-      image.srcset = button.dataset.srcset;
+      if (button.dataset.srcset) image.setAttribute('srcset', button.dataset.srcset); else image.removeAttribute('srcset');
       image.src = button.dataset.src;
       image.alt = button.dataset.alt;
       caption.textContent = button.dataset.alt;
@@ -370,6 +428,77 @@ body{background:radial-gradient(ellipse at 80% 0,#15313a 0,transparent 49rem),va
   const activity = document.querySelector('#github-activity');
   if (activity.open) refresh();
   activity.addEventListener('toggle', () => { if (activity.open) refresh(); });
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const live = !reduce.matches;
+
+  // stagger inside repeated groups
+  const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * step}ms`; });
+  stagger('.track > li', 70);
+  stagger('.reading-list li', 60);
+
+  // reveal on scroll
+  const targets = [...document.querySelectorAll('.chapter-head, .portrait-card, .panel, .track > li, .reading-panel, .contact-card, .resume-row')];
+  if (live && 'IntersectionObserver' in window) {
+    const shown = el => {
+      const box = el.getBoundingClientRect();
+      return box.top < innerHeight * 0.94 && box.bottom > 0;
+    };
+    const deepLink = Boolean(location.hash && document.querySelector(location.hash));
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.06 });
+    for (const el of targets) {
+      if (deepLink || shown(el)) { el.classList.add('in'); continue; }
+      el.classList.add('reveal');
+      io.observe(el);
+    }
+    setTimeout(() => targets.forEach(el => el.classList.add('in')), 2600);
+  }
+
+  // pointer tilt on cards
+  if (live && fine.matches) {
+    for (const el of document.querySelectorAll('.project-media, .reading-list a, .track article, .contact-card')) {
+      let frame = 0, px = 0.5, py = 0.5;
+      const paint = () => {
+        frame = 0;
+        el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 5.5).toFixed(2)}deg) rotateY(${((px - 0.5) * 6.5).toFixed(2)}deg) translateZ(5px)`;
+      };
+      el.addEventListener('pointermove', event => {
+        const box = el.getBoundingClientRect();
+        px = (event.clientX - box.left) / box.width;
+        py = (event.clientY - box.top) / box.height;
+        el.classList.add('tilting');
+        if (!frame) frame = requestAnimationFrame(paint);
+      }, { passive: true });
+      const rest = () => { el.classList.remove('tilting'); el.style.transform = ''; };
+      el.addEventListener('pointerleave', rest);
+      el.addEventListener('pointercancel', rest);
+    }
+  }
+
+  // hero depth on scroll
+  const orbits = document.querySelector('.hero-orbits');
+  if (orbits && live) {
+    let frame = 0;
+    addEventListener('scroll', () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = Math.min(scrollY, 900);
+        orbits.style.transform = `translate3d(0, ${(y * 0.07).toFixed(1)}px, 0)`;
+      });
+    }, { passive: true });
+  }
+
 })();
 </script>
 </body></html>
