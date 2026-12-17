@@ -95,14 +95,15 @@
   .c-pink{background:var(--pink)} .c-purple{background:var(--purple)} .c-orange{background:var(--orange)}
 
   /* ---------- hero ---------- */
-  .hero{padding:clamp(120px,15vh,180px) 0 clamp(56px,8vh,96px)}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,64px);align-items:end}
-  .hero h1{font-size:clamp(56px,10.6vw,148px)}
+  .hero{padding:clamp(104px,13vh,150px) 0 clamp(48px,7vh,80px)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);align-items:start}
+  .hero h1{font-size:clamp(46px,8.6vw,120px)}
   .hero .hello{font-family:var(--mono);font-size:clamp(12px,1.2vw,14px);letter-spacing:.32em;text-transform:uppercase;color:#b9b6ae;margin:0 0 14px}
+  .hero h1 .hello{display:block;line-height:1.7;margin:0 0 10px}
   .hero .name{color:var(--paper);display:block}
-  .hero .role{color:var(--orange);display:block;font-size:clamp(34px,6.6vw,92px);margin-top:6px}
-  .hero .lede{margin:26px 0 0}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero .role{color:var(--orange);display:block;font-size:clamp(30px,5.4vw,76px);margin-top:8px}
+  .hero .lede{margin:24px 0 0}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;position:relative}
   .btn{
     display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
     text-transform:uppercase;padding:14px 20px;border-radius:10px;border:1px solid var(--line);color:var(--paper);
@@ -261,11 +262,16 @@
   }
   @media (max-width:600px){
     body{font-size:16px}
-    .nav{top:10px;gap:10px;padding:7px 8px 7px 9px}
-    .nav a.lnk{padding:5px 6px;font-size:10px}
-    .hero{padding-top:104px}
+    .nav{top:10px;gap:4px;padding:7px 8px 7px 9px}
+    .nav a.lnk{padding:5px 7px;font-size:10px}
+    .brand span:last-child{display:none}
+    .brand{gap:0}
+    .hero{padding-top:96px}
     .bar .left span.long{display:none}
-    footer{padding-bottom:84px}
+    .bar .right .mono,.bar .sep{display:none}
+    .bar .left{font-size:10px;letter-spacing:.1em}
+    footer{padding-bottom:88px}
+    .inspect{display:none}
   }
 </style>
 </head>
@@ -284,7 +290,6 @@
     <section class="hero inner">
       <div class="hero-grid">
         <div style="position:relative">
-          <div class="inspect" style="left:-14px;top:56px;right:44%;height:210px" aria-hidden="true"><span>hero · display</span></div>
           <p class="hello">Portfolio · 2026</p>
           <h1 class="display">
             <span class="hello" style="letter-spacing:.3em">Hello, I'm</span>
@@ -293,6 +298,7 @@
           </h1>
           <p class="lede">Final-year B.Tech CSE (AI and Data Science) at Graphic Era, Dehradun. I build retrieval systems, agent tooling and LLM guardrails, then explain them in plain language, on a page or in a 90-second Reel.</p>
           <div class="cta-row">
+            <div class="inspect" style="left:-9px;top:-9px;width:352px;height:66px" aria-hidden="true"><span>cta · row</span></div>
             <a class="btn solid" href="#work">View work →</a>
             <a class="btn ghost" href="mailto:gunjan.workbusiness@gmail.com">Email me</a>
           </div>
@@ -305,7 +311,7 @@
           <div class="monogram" aria-hidden="true">GJ</div>
           <div class="row"><span>Graduating</span><span>June 2027</span></div>
           <div class="row"><span>CGPA</span><span>7.95 / 10 · 6th sem</span></div>
-          <div class="row"><span>Public repos</span><span>8 shipped systems</span></div>
+          <div class="row"><span>Projects</span><span>8 shipped, all public</span></div>
           <div class="row"><span>Focus</span><span>AI engineering · applied ML</span></div>
           <div class="row"><span>Stack</span><span>Python · Next.js · Postgres</span></div>
         </aside>
