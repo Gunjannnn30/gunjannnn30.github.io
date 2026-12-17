@@ -52,7 +52,7 @@
   img{max-width:100%}
   ::selection{background:var(--orange);color:#0a0a0a}
   .wrap{position:relative;z-index:1}
-  .inner{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .inner{max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding:0 var(--pad)}
 
   /* ---------- type ---------- */
   .display{
@@ -95,7 +95,7 @@
   .c-pink{background:var(--pink)} .c-purple{background:var(--purple)} .c-orange{background:var(--orange)}
 
   /* ---------- hero ---------- */
-  .hero{padding:clamp(104px,13vh,150px) 0 clamp(48px,7vh,80px)}
+  .hero{padding-top:clamp(104px,13vh,150px);padding-bottom:clamp(48px,7vh,80px)}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);align-items:start}
   .hero h1{font-size:clamp(46px,8.6vw,120px)}
   .hero .hello{font-family:var(--mono);font-size:clamp(12px,1.2vw,14px);letter-spacing:.32em;text-transform:uppercase;color:#b9b6ae;margin:0 0 14px}
@@ -120,9 +120,14 @@
       linear-gradient(180deg,rgba(255,59,31,.10),rgba(255,59,31,0) 42%),var(--card);
     padding:22px;position:relative;overflow:hidden;
   }
-  .monogram{
-    font-family:var(--display);font-size:clamp(76px,9vw,116px);line-height:.8;color:transparent;
-    -webkit-text-stroke:1.5px rgba(244,241,234,.5);letter-spacing:-.02em;margin:2px 0 18px;
+  .portrait{
+    margin:0 auto 18px;width:min(100%,228px);border-radius:14px;overflow:hidden;
+    border:1px solid #26262f;background:#0a0a10;position:relative;
+  }
+  .portrait img{display:block;width:100%;height:auto}
+  .portrait::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(244,241,234,.06), inset 0 -44px 64px -32px rgba(6,6,10,.85);
   }
   .statcard .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px dashed #24242e;
     font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
@@ -150,7 +155,7 @@
 
   /* ---------- sections ---------- */
   section{position:relative}
-  .sec{padding:clamp(64px,9vh,120px) 0}
+  .sec{padding-top:clamp(64px,9vh,120px);padding-bottom:clamp(64px,9vh,120px)}
   .sec-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
   .sec-head h2{font-size:clamp(42px,7.4vw,104px)}
   .sec-head h2 em{font-style:normal;color:var(--orange);display:block}
@@ -205,7 +210,7 @@
   .side a.go{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
 
   /* ---------- contact ---------- */
-  .contact{padding:clamp(70px,10vh,130px) 0 clamp(90px,12vh,150px)}
+  .contact{padding-top:clamp(70px,10vh,130px);padding-bottom:clamp(90px,12vh,150px)}
   .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,60px);align-items:start}
   .contact h2{font-size:clamp(46px,8.6vw,120px)}
   .contact h2 em{font-style:normal;color:var(--orange);display:block}
@@ -308,7 +313,9 @@
         </div>
 
         <aside class="statcard reveal" aria-label="At a glance">
-          <div class="monogram" aria-hidden="true">GJ</div>
+          <figure class="portrait">
+            <img src="portrait.jpg" width="456" height="570" alt="Gunjan Jain" decoding="async" />
+          </figure>
           <div class="row"><span>Graduating</span><span>June 2027</span></div>
           <div class="row"><span>CGPA</span><span>7.95 / 10 · 6th sem</span></div>
           <div class="row"><span>Projects</span><span>8 shipped, all public</span></div>
