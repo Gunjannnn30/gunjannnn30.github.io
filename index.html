@@ -144,7 +144,7 @@
   /* ---------- marquee ---------- */
   .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:#08080d}
   .marquee-track{display:flex;gap:0;width:max-content;animation:slide 38s linear infinite}
-  .marquee-track span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8b8880;padding:13px 0}
+  .marquee-track span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8b8880;padding:13px 0;white-space:nowrap;flex:none}
   .marquee-track span b{color:var(--orange);font-weight:400;padding:0 18px}
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -303,8 +303,8 @@
             <a class="btn ghost" href="mailto:gunjan.workbusiness@gmail.com">Email me</a>
           </div>
           <p class="mono hero-foot">Based in Dehradun, India · Open to internships · Graduating June 2027</p>
-          <div class="floatchip" style="right:8%;top:8px;--r:-4deg"><span class="chip c-green">Retrieval</span></div>
-          <div class="floatchip" style="left:46%;bottom:-6px;--r:3deg;animation-delay:.8s"><span class="chip c-blue">Agents</span></div>
+          <div class="floatchip" style="right:7%;top:4px;--r:-4deg"><span class="chip c-green">Retrieval</span></div>
+          <div class="floatchip" style="right:12%;top:46px;--r:3deg;animation-delay:.8s"><span class="chip c-blue">Agent tooling</span></div>
         </div>
 
         <aside class="statcard reveal" aria-label="At a glance">
