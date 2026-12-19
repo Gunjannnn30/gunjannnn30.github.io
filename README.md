@@ -1,10 +1,66 @@
 # Gunjan Jain | Product Manager & AI Engineer
 
-[Open the portfolio](https://gunjannnn30.github.io/)
+[![Live](https://img.shields.io/badge/live-gunjannnn30.github.io-a4f6d7.svg)](https://gunjannnn30.github.io/)
+[![HTML](https://img.shields.io/badge/HTML-one%20file%20%C2%B7%20no%20build%20step-e34f26.svg?style=flat&logo=html5&logoColor=white)](index.html)
+[![JavaScript](https://img.shields.io/badge/JavaScript-no%20framework-f7df1e.svg?style=flat&logo=javascript&logoColor=black)](index.html)
+[![Accessibility](https://img.shields.io/badge/works%20without%20JavaScript-yes-brightgreen.svg)](#accessibility)
+[![Hosting](https://img.shields.io/badge/hosting-GitHub%20Pages-222.svg?style=flat&logo=github&logoColor=white)](#deploying)
 
-A five-stop tour: start, projects, experience, writing and contact. The project tour opens one story at a time. Each story shows the problem, a short diagram, the choice behind it, the tools used and the code or demo where available.
+> A five-stop tour of my work: start, projects, experience, writing, contact. The project tour opens one story at a time, and each story shows the problem, a short diagram, the choice behind it, the tools used, and the code or demo where one exists. One HTML file, no framework, no build step, and the same content is readable with JavaScript turned off.
 
-## Projects and skills
+**Live:** https://gunjannnn30.github.io/
+
+---
+
+## Why I built this
+
+A portfolio has one job: let someone who is deciding whether to interview me understand what I build in about two minutes, without a login and without a call.
+
+The usual answers to that are a template site, a Notion page, or a React app. Each has a cost I did not want to pay:
+
+- **A template** looks like every other template, and the work ends up as a grid of screenshots with one-line captions. That is fine for a designer with beautiful screens; it says nothing about how I think about a problem.
+- **A Notion page** is quick, but it cannot show a working demo, and it does not survive a link preview or a slow phone connection.
+- **A React app** would be more maintainable for a team and is overkill for five sections. It also adds a build step, a dependency tree and a deploy pipeline to a page that changes once a month.
+
+So the constraint I set was: **one static file, no framework, no build step, and every project told as a decision rather than a thumbnail.** That constraint produced the interesting parts of this codebase:
+
+1. **A tour, not a list.** Projects open one at a time, with a workflow strip, the choice I made, my part in the build, and the stack. The reader can also walk the tour with Previous/Next or jump from the tab strip.
+2. **It works with JavaScript off.** The same eleven stories are all present in the HTML in order; the script only hides the ones you are not looking at. Nothing is fetched to render a project.
+3. **It respects the reader.** Reduced motion, keyboard navigation, visible focus, 44px targets, and no tracking of any kind.
+4. **It stays current by itself.** The "What's new on GitHub" list asks GitHub's public API for my repositories, so a new project appears without me editing the page. If that request fails, a saved list is still there to read.
+
+That last one is the only network call the page makes on its own, and the reason it is bounded, cached and failable is explained in [The code](#the-code-file-by-file).
+
+---
+
+## What is in it
+
+Five chapters, in this order:
+
+| Stop | Section id | What it holds |
+| :--- | :--- | :--- |
+| 01 Portfolio | `#origin` | Name, roles, one-paragraph intro, three focus areas, availability, and a "what I work on" card with the tools behind each area. |
+| 02 Projects | `#worlds` | Eleven project stations, a tab strip built from them, Previous/Next controls, a 3D/flat workflow toggle, and a collapsible live GitHub list. |
+| 03 Experience | `#orbit` | Three highlight cards (leading a team, keeping work moving, testing the answer), the full role list, and the résumé. |
+| 04 Writing | `#channels` | Gunjan Decodes on Instagram, the Substack, and six article cards that link out. |
+| 05 Contact | `#signal` | Availability, email, GitHub and Substack. |
+
+Each project station has the same anatomy, which is what makes the tour feel like one thing rather than eleven pages:
+
+```text
+.station
+├── .station-visual
+│   ├── figure.project-media   cover illustration or real screenshot + caption
+│   └── .views                  screenshot switcher (Orbitory only: cover, universe, industry, company)
+└── .station-copy
+    ├── .station-summary       number + category, title, one sentence
+    ├── .station-detail
+    │   ├── .workflow          3-step strip: how it works
+    │   ├── details.story-more "My choices and tools": the decision, my part, the stack
+    │   └── .station-link      "View code" / "Open demo"
+```
+
+### The projects on the tour
 
 | Project | What it does | Tools or approach |
 | --- | --- | --- |
@@ -17,28 +73,440 @@ A five-stop tour: start, projects, experience, writing and contact. The project 
 | SentinelAI | Checks whether an app's request to an AI model can go through and records the decision | Python, FastAPI, Next.js, Alembic |
 | MCP Security Gateway | Checks requests from AI assistants to tools; supervised college project | Python, MCP, Isolation Forest |
 | Nexa | Group chat, files and threads that teams can host themselves | TypeScript, Next.js, Socket.IO, PostgreSQL |
-| Portfolio Demo | Reusable one-page portfolio template | HTML, CSS |
 | Kafal House | Sample café site with a menu, hours and a way to message the business | HTML, CSS, WhatsApp |
 | This Portfolio | A short tour of projects and experience | HTML, CSS, JavaScript, GitHub Pages |
 
-## How it stays current
+---
 
-Open **What's new on GitHub** under Projects. The site requests the public repository list from GitHub directly. It shows the latest activity first, with the description, main language, stars and last push date. It skips forks, archived repositories, and the profile README. New public personal repositories appear in this list without a manual update. GitHub returns up to the latest 100 repositories in one request.
+## Small terms used in this repo
 
-The site checks the first time a visitor opens that section, and reuses a successful response for up to one hour in the same browser tab across reloads. It uses no account sign-in, API key or scheduled job. If GitHub is unavailable or JavaScript is turned off, the saved list stays readable with its date. The project tour uses separately written case studies, so a change to a repository description does not rewrite a story or turn a demo into a case study.
+| Term | What it means here |
+| :--- | :--- |
+| **Static site** | The server sends the same HTML file to everyone. No server-side code runs per visitor, so there is nothing to keep running and nothing to break at 3am. |
+| **GitHub Pages** | GitHub's free static hosting. It serves whatever is on the `main` branch at the repository root. |
+| **No build step** | No compile, no bundle, no `npm install`. Edit `index.html`, commit, done. |
+| **Station** | One project story: an `<article class="station">` with a visual and a copy column. The tour is a list of stations. |
+| **Tablist pattern** | The ARIA pattern for a set of tabs and panels: `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, and arrow-key movement. Screen readers announce it as tabs instead of as a list of links. |
+| **`aria-controls` / `aria-labelledby`** | Attributes that point a tab at the panel it controls, and a panel back at its tab, so the relationship survives for assistive tech. |
+| **`aria-live="polite"`** | Marks a region whose text changes ("Project 4 of 11") so a screen reader announces it without stealing focus. |
+| **`hidden`** | The HTML attribute that removes an element from rendering and from the accessibility tree. The tour hides the other ten panels with it. |
+| **Hash routing** | Using the part of the URL after `#` (`#w-orbitory`) to mean "this project". It survives a refresh, can be shared, and needs no router library. |
+| **`history.replaceState`** | Updates the URL without adding a history entry per tab click, so the back button does not walk through eleven projects. |
+| **`matchMedia('(prefers-reduced-motion: reduce)')`** | The reader's operating-system setting for less motion. When it is on, this page drops the slide, the tilt, the reveal and the parallax. |
+| **`IntersectionObserver`** | A browser API that reports when an element scrolls into view. Used to reveal sections once, instead of animating on every scroll event. |
+| **`requestAnimationFrame`** | Runs a visual update just before the next paint. Used to keep scroll handlers from doing work more than once per frame. |
+| **`sessionStorage`** | Per-tab storage that clears when the tab closes. Used to cache the GitHub list for an hour. |
+| **TTL (time to live)** | How long a cache entry stays valid. Here: 60 minutes. |
+| **Unauthenticated GitHub API** | `api.github.com` without a token. It allows 60 requests per hour per IP, which is why the result is cached and the page has a fallback. |
+| **`srcset`** | A list of image files at different widths so the browser can download the smallest one that fits. Used for the Orbitory screenshots. |
+| **`loading="lazy"`** | Tells the browser not to fetch an image until it is near the viewport. |
+| **`<noscript>`** | Markup shown only when scripting is off. Here it offers the extra screenshots as plain links. |
+| **Skip link** | A hidden-until-focused link that jumps past the navigation to the content. |
+| **`:focus-visible`** | Styles keyboard focus but not a mouse click, so keyboard users see where they are without mouse users seeing a ring on every button. |
+| **`clamp()`** | Keeps a size between a minimum and a maximum, e.g. `clamp(3.45rem, 8.8vw, 8.8rem)` for the name in the hero. |
+| **CSS custom properties** | The `:root` variables (`--bg`, `--paper`, `--accent`, `--gutter`) that the whole page reads. The "systems view" restyle is one block of overrides, not a rewrite. |
+| **SVG cover** | A drawn illustration used as a project's cover, so the page needs no screenshot for projects that are not deployed anywhere. |
+| **WebP** | A modern image format that is much smaller than PNG/JPEG at the same quality. All the real screenshots here are WebP. |
 
-## Open or change the site
+---
 
-1. Clone this repository.
-2. Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root. Open `http://localhost:8000/`.
-3. Edit `index.html`. The layout, styles and actions are in this one file. The other files are images and the résumé. There are no packages to install and no build step.
-4. To add a tour project, add a `.station` and a matching link in `#project-index`. Copy a neighboring project for the structure. The tabs and counts are made from those sections. Add a real screenshot or a clearly labeled illustration.
+## How the page is built
 
-GitHub Pages serves the root of `main`. Merge a pull request, wait for Pages, and check the live link on both a desktop browser and a phone.
+```text
+index.html  (~91 KB, 500 lines)
+├── <head>
+│   ├── meta: charset, viewport, title, description, theme-color, canonical
+│   ├── Open Graph tags (og:type, og:title, og:description, og:url)
+│   ├── inline SVG favicon (data: URI — no extra request)
+│   ├── Google Fonts: Anton, Inter, JetBrains Mono + preconnect
+│   └── <style>  the whole design, hand-written
+│       ├── tokens, base type, rail/gutter
+│       ├── header, hero, portrait card
+│       ├── chapters, panels, stations, workflows
+│       ├── experience track, writing grid, contact
+│       ├── "systems view" palette overrides
+│       ├── v5 motion layer (orbits, entrance, trace)
+│       └── media queries at 840px, 680px, 375px + reduced motion
+├── <body>
+│   ├── skip link, sticky header with progress bar
+│   ├── #origin   hero + "what I work on" card
+│   ├── #worlds   11 stations + tabs + controls + GitHub list
+│   ├── #orbit    experience
+│   ├── #channels writing + reading list
+│   ├── #signal   contact
+│   └── <footer>
+└── three <script> blocks
+    ├── 1. the tour: tabs, keyboard, hash, screenshot switcher, progress
+    ├── 2. the GitHub list: fetch, validate, cache, render
+    └── 3. the motion layer: reveal, tilt, hero parallax
+```
+
+There is no template engine and no component system. The repetition between stations is deliberate: each station is readable on its own in the HTML, which is what makes the no-JavaScript version work and what makes adding a project a copy-paste of a block you can read.
+
+---
+
+## The code, file by file
+
+### 1. The tour (`<script>` block one)
+
+**The tabs are built from the stations, not typed twice.** This is the single most important line of the design:
+
+```js
+const panels = $$('.station');
+const tabButtons = panels.map((panel, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'station-tab';
+  button.id = `tab-${panel.id}`;
+  button.setAttribute('role','tab');
+  button.setAttribute('aria-controls',panel.id);
+  const number = document.createElement('span');
+  number.setAttribute('aria-hidden','true');
+  number.textContent = `${i + 1}`.padStart(2, '0');
+  button.append(number, $('h3', panel).textContent);
+  tabs.append(button);
+  ...
+});
+```
+
+Adding a project means adding one `<article class="station">`. The tab, its number, its count, and its place in Previous/Next all follow. There is no second list to keep in sync, which is the bug this pattern removes.
+
+**Selecting a panel** does four things at once: hides the others, fixes the tab order, updates the live status line, and writes the hash:
+
+```js
+function select(i, update = false) {
+  if (!panels[i]) return;
+  panels.forEach((panel, j) => {
+    panel.hidden = i !== j;
+    tabButtons[j].tabIndex = i === j ? 0 : -1;
+    tabButtons[j].setAttribute('aria-selected', String(i === j));
+  });
+  previous.disabled = i === 0;
+  next.disabled = i === panels.length - 1;
+  status.textContent = `Project ${i + 1} of ${panels.length}`;
+  ...
+  if (update && location.hash !== `#${panels[i].id}`) history.replaceState(null, '', `#${panels[i].id}`);
+  active = i;
+}
+```
+
+`tabIndex` is the detail that makes the tablist keyboard-correct: only the selected tab is in the tab order, so Tab moves *out* of the strip instead of through eleven buttons.
+
+**Keyboard support** follows the ARIA pattern, including Home and End:
+
+```js
+button.addEventListener('keydown', e => {
+  const keys = {ArrowRight:(i+1)%panels.length, ArrowLeft:(i+panels.length-1)%panels.length, Home:0, End:panels.length-1};
+  if (!Object.hasOwn(keys,e.key)) return;
+  e.preventDefault();
+  const wanted = keys[e.key];
+  select(wanted, true);
+  tabButtons[wanted].focus({preventScroll:true});
+});
+```
+
+`focus({preventScroll:true})` keeps the page from jumping when the focus moves along the strip, and the strip scrolls itself only when the chosen tab is outside the visible area.
+
+**A shared link opens the right project.** On load and on every hash change:
+
+```js
+function matchHash() { return panels.findIndex(panel => `#${panel.id}` === location.hash); }
+select(Math.max(0, matchHash()));
+if (matchHash() >= 0) requestAnimationFrame(() => panels[active].scrollIntoView({block:'start',behavior:'instant'}));
+```
+
+If there is no hash, `matchHash()` returns -1 and `Math.max(0, -1)` selects the first project. `behavior:'instant'` on the initial jump is deliberate: a smooth scroll from the top of the page on load looks like the page is still loading.
+
+**The screenshot switcher** (Orbitory has three real views) swaps `src`, `srcset`, `alt` and the caption from `data-` attributes on each button:
+
+```js
+$$('.views').forEach(view => {
+  const figure = $(view.dataset.figure);
+  if (!figure) return;
+  view.hidden = false;                       // the buttons only appear if scripting works
+  const image = $('img',figure), caption = $('figcaption',figure);
+  $$('button',view).forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.srcset) image.setAttribute('srcset', button.dataset.srcset); else image.removeAttribute('srcset');
+    image.src = button.dataset.src;
+    image.alt = button.dataset.alt;
+    caption.textContent = button.dataset.alt;
+    $$('button',view).forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  }));
+});
+```
+
+The buttons start `hidden` in the HTML and are revealed by the script. That is the inverse of the usual pattern, and it is right here: a switcher that cannot switch is worse than no switcher.
+
+**The progress bar and the current-section highlight** share one rAF-throttled handler:
+
+```js
+function drawProgress() {
+  scan = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0,scrollY/max)) : 0})`;
+  const here = $$('#top-nav a').filter(a => $(a.hash).getBoundingClientRect().top <= 145).at(-1);
+  $$('#top-nav a').forEach(a => a === here ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+}
+const sched = () => { if (!scan) { scan = true; requestAnimationFrame(drawProgress); } };
+addEventListener('scroll',sched,{passive:true}); addEventListener('resize',sched);
+```
+
+The `scan` flag is a one-line throttle: however fast the reader scrolls, layout is read at most once per frame. The `145` is the offset where a section counts as "here" — just below the sticky header.
+
+### 2. The GitHub list (`<script>` block two)
+
+The list is fetched only when the reader opens the section:
+
+```js
+const activity = document.querySelector('#github-activity');
+if (activity.open) refresh();
+activity.addEventListener('toggle', () => { if (activity.open) refresh(); });
+```
+
+`started` guards against a double fetch when the element starts open and the toggle fires as well.
+
+**Validation is the interesting part.** Everything that comes back from the API is untrusted input rendered into the page, so it is filtered field by field:
+
+```js
+function clean(repo) {
+  if (repo.private !== false || repo.fork || repo.archived || repo.disabled || repo.owner?.login?.toLowerCase() !== account) return null;
+  if (typeof repo.name !== 'string' || !/^[a-z0-9._-]{1,100}$/i.test(repo.name) || repo.name.toLowerCase() === account) return null;
+  const text = (value, len) => typeof value === 'string'
+    ? value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ').trim().slice(0,len) : '';
+  return {name:repo.name, desc:text(repo.description,180), lang:text(repo.language,24),
+          stars:Math.max(0,Number(repo.stargazers_count) || 0), date:Date.parse(repo.pushed_at) || 0};
+}
+```
+
+- Forks, archived and disabled repositories, and anything not owned by the account are dropped.
+- The name must match a safe character set and cannot be the profile README repository.
+- The description and language are stripped of control characters **and bidi override characters** (`\u202a`–`\u202e`, `\u2066`–`\u2069`), which is the one-line defence against a repository description that reverses the text around it.
+- Stars are coerced to a number and floored at zero, so a missing field cannot render as `NaN`.
+
+Rendering uses `textContent` and `document.createElement` throughout, never `innerHTML`, so a description containing `<script>` is shown as text rather than executed.
+
+**Caching** is one hour, per tab:
+
+```js
+const key = 'portfolio-github-v3';
+const timestamp = 60 * 60 * 1000;
+try {
+  const cache = JSON.parse(sessionStorage.getItem(key) || 'null');
+  if (cache && Date.now() - cache.time < timestamp && Array.isArray(cache.rows)) {
+    const rows = cache.rows.map(clean).filter(Boolean);
+    if (rows.length) {render(rows,cache.time); return;}
+  }
+} catch (_) { /* visitors may block storage */ }
+```
+
+`sessionStorage` rather than `localStorage` because a fresh tab should not show a day-old list; the `-v3` in the key is the cache version, so a change to the shape retires old entries instead of crashing on them. The whole block is inside `try`, because storage throws in private modes and in some embedded browsers, and a portfolio should not break because of a cache.
+
+**The fetch** has a five-second timeout, no credentials, and no retry:
+
+```js
+const response = await fetch(`https://api.github.com/users/${account}/repos?type=owner&sort=pushed&direction=desc&per_page=100`,
+  {signal:AbortSignal.timeout(5000), credentials:'omit'});
+if (!response.ok) throw new Error('GitHub unavailable');
+```
+
+`credentials:'omit'` means the request carries no cookies, so it cannot accidentally act as the visitor. Five seconds is chosen so a slow network gives up before the reader does.
+
+**Failure is a designed state, not an error.** If anything throws, the status line changes to "Live updates are unavailable right now. This is the saved list." and the static list already in the HTML stays readable with its date. That is why the HTML ships with a real list in it rather than an empty `<ul>`.
+
+### 3. The motion layer (`<script>` block three)
+
+Everything in this block is gated on `prefers-reduced-motion` and, for the tilt, on a fine pointer:
+
+```js
+const live = !reduce.matches;
+if (live && 'IntersectionObserver' in window) { ... reveal ... }
+if (live && fine.matches) { ... pointer tilt ... }
+```
+
+**Reveal on scroll** observes a fixed set of elements, adds `.in` once, and stops observing:
+
+```js
+const shown = el => { const box = el.getBoundingClientRect(); return box.top < innerHeight * 0.94 && box.bottom > 0; };
+const deepLink = Boolean(location.hash && document.querySelector(location.hash));
+...
+for (const el of targets) {
+  if (deepLink || shown(el)) { el.classList.add('in'); continue; }
+  el.classList.add('reveal');
+  io.observe(el);
+}
+setTimeout(() => targets.forEach(el => el.classList.add('in')), 2600);
+```
+
+Two details worth calling out. Anything already on screen at load, and everything on a deep-linked page, is shown immediately instead of animating — a reader who arrived at `#w-nexa` should not watch the page fade in around them. And the 2.6-second timeout is a safety net: if the observer never fires for any reason, the content still appears. **Nothing on this page can stay invisible because a script failed.**
+
+**Pointer tilt** is a small perspective transform that follows the pointer, computed inside `requestAnimationFrame` and removed on `pointerleave` and `pointercancel`:
+
+```js
+const paint = () => { frame = 0; el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 5.5).toFixed(2)}deg) rotateY(${((px - 0.5) * 6.5).toFixed(2)}deg) translateZ(5px)`; };
+```
+
+5.5 and 6.5 degrees are the whole effect: enough to feel like a card, small enough not to make text swim.
+
+**Hero parallax** moves the orbit rings by 7% of scroll, capped at 900px:
+
+```js
+const y = Math.min(scrollY, 900);
+orbits.style.transform = `translate3d(0, ${(y * 0.07).toFixed(1)}px, 0)`;
+```
+
+The cap matters: without it the rings drift far off their layout position on a long page.
+
+---
+
+## Accessibility
+
+- **Skip link** at the top of the document, hidden until focused.
+- **Landmarks:** `<header>`, `<main>`, `<section>`, `<footer>`, and one `<h1>` (the name).
+- **The tour is a real tablist:** `role="tablist"` / `role="tab"` / `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby`, roving `tabIndex`, Arrow/Home/End keys, and a polite live region that announces "Project 4 of 11".
+- **Focus is always visible:** `:focus-visible` draws a 2px accent outline with a 4px offset on links, buttons and summaries.
+- **Touch targets are at least 44px** tall, including the tab strip and the small screenshot buttons.
+- **The strip scrolls, it does not clip:** `overflow:auto` with a visible scrollbar colour, so on a phone the tabs can be reached by dragging.
+- **`prefers-reduced-motion` is honoured** for the slide, the reveal, the tilt, the orbit spin and the parallax, and the reduced-motion block also neutralises transitions and hover transforms.
+- **Without JavaScript** every station is visible in order, the tabs and controls stay hidden, the extra Orbitory screenshots are offered as `<noscript>` links, and the saved GitHub list is readable with its date.
+- **Colour:** body text is `#eef4f6` on `#0b1019`; the accent `#a4f6d7` is used for emphasis and never as the only signal for state.
+- **No autoplay, no modal, no scroll hijack.** Nothing traps focus.
+
+---
+
+## Performance
+
+- **One HTML request** for the page, one for the stylesheet-free fonts, and images as needed.
+- **Inline SVG favicon** as a `data:` URI, so there is no 404 for `/favicon.ico`.
+- **`preconnect`** to both Google Fonts hosts, with `Anton, Impact, 'Arial Narrow', sans-serif` and `Inter, system-ui, sans-serif` fallbacks so the layout holds if fonts fail.
+- **`loading="lazy"` and `decoding="async"`** on every project image; `fetchpriority="high"` on the portrait, which is above the fold.
+- **`srcset`** for the Orbitory screenshots: a 720px and a 1440px file, so a phone does not download the large one.
+- **WebP** for all real screenshots.
+- **Scroll work is rAF-throttled** and listeners are `passive`.
+- **The GitHub request happens only when the section is opened**, and is cached for an hour.
+
+---
+
+## Customising it
+
+1. **Run it locally.** From the repository root:
+
+   ```bash
+   python -m http.server 8000 --bind 127.0.0.1
+   ```
+
+   Then open `http://localhost:8000/`. Opening the file directly with `file://` mostly works, but the GitHub fetch will be blocked by the browser's origin rules, which is a useful thing to see once.
+
+2. **Add a project.** Copy a neighbouring `<article class="station">` block, give it a new `id` (the convention here is `w-<project>`), update the `<span class="num">` number, the category, the title, the sentence, the three workflow steps, the "My choices and tools" details, and the links. The tab, its number and the count follow automatically. Add a cover: either a real screenshot in WebP (with a 720/1440 pair if it is large) or an original `cover-*.svg`.
+
+3. **Remove a project.** Delete the whole `<article class="station">` block, then renumber the `num` spans in the stations after it. Nothing else refers to it — but if it also appears in the saved GitHub list at the bottom, remove that row too.
+
+4. **Change the palette.** The tokens live in `:root` at the top of the stylesheet, and the "systems view" block below them overrides them. Changing `--accent` and `--deep` restyles the whole page.
+
+5. **Update the résumé.** Replace `Gunjan_Jain_Resume.pdf` with a file of the same name; the link in `#orbit` points at that path.
+
+6. **Deploy.** GitHub Pages serves the root of `main`. Merge, wait for the build, then check the live link on a desktop browser and a phone.
+
+---
 
 ## Images and access
 
 - The portrait is Gunjan's existing photo. Pathforge and Orbitory show real product screenshots. Orbitory has three views. The `cover-*.svg` images are original project illustrations, not product screens.
 - The arrows and project tabs work with touch or keyboard. A link to a project opens that project directly. With JavaScript off, the same stories are shown in order and the extra Orbitory images are links. Readers who request reduced motion get the same layout without the panel movement.
-- The motion is CSS. There is no WebGL, tracking code, or framework. Fonts load from Google Fonts and fall back to local fonts. Images below the opening panel load as needed.
+- The motion is CSS plus small scripts. There is no WebGL, no tracking code and no framework. Fonts load from Google Fonts and fall back to local fonts. Images below the opening panel load as needed.
 - The résumé is available as a PDF from this repository. The experience section keeps the full role list, with the short version first.
+
+---
+
+## Known limits
+
+- **The GitHub list is one unauthenticated request.** It returns the newest 100 public repositories, one page, sorted by last push. Anything older is not shown, and the 60-requests-per-hour limit per IP means a shared office network could exhaust it; the saved list is the fallback.
+- **The saved list goes stale.** It is a snapshot from the day it was written, and it says so with a date. The live request replaces it when it succeeds.
+- **Covers are illustrations for projects that are not deployed.** Orbitory and Pathforge have real screenshots because they run; a project with no public URL gets a drawn cover and a clear "View code" link instead of a fake screenshot.
+- **It is one page by design.** There are no per-project routes, so a project cannot be shared as its own page — only as `#w-<project>`, which scrolls to the station and opens it.
+- **No analytics, so there is no data** on which projects readers open. That is a deliberate trade for a page that does not track anyone; the cost is that ordering the tour is a judgement call rather than a measurement.
+- **The stylesheet is large** (most of the 91 KB file) and is not minified, because it is meant to be read. A production build could cut it by half; it would also stop being the documentation for the design.
+
+---
+
+## Frequently asked questions
+
+### Why one file instead of React or a static site generator?
+
+Because the page has five sections, eleven stories and three small scripts, and it changes once a month. A framework would add a dependency tree, a build step and a deploy pipeline to buy component reuse I do not need. One file also means the page can be read as source: a reader who opens view-source sees the whole thing, which for a portfolio is a feature.
+
+### How does the tour work with JavaScript turned off?
+
+All eleven stations are in the HTML, in order, with `hidden` applied by the script rather than by the markup. With no script, nothing is hidden: the reader scrolls through every project. The tabs and the Previous/Next controls are also hidden until the script reveals them, so there are no dead buttons. The one loss is the screenshot switcher, which is replaced by plain links inside `<noscript>`.
+
+### Why does the URL change when I click a project?
+
+So a project can be linked to and survives a refresh. The script uses `history.replaceState`, so clicking through the tour does not fill the back button with eleven entries; pressing back leaves the site rather than walking the tour backwards. A `hashchange` listener means a pasted `#w-nexa` link opens that project even in an already-loaded tab.
+
+### Why fetch the repository list from GitHub instead of writing it into the page?
+
+Because a hard-coded list goes stale the moment a new project is pushed, and updating it is exactly the kind of small chore that stops happening. The fetch means a new public repository appears with its real description, language and star count. The cost is a dependency on a third-party API, which is why there is a saved list underneath it and a five-second timeout.
+
+### What happens if GitHub is rate-limited or offline?
+
+Nothing visible breaks. The status line changes to "Live updates are unavailable right now. This is the saved list.", and the list that shipped in the HTML stays readable with the date it was captured. If a cached copy exists in the tab and is under an hour old, that is used instead of making the request at all.
+
+### Why is the cache in sessionStorage and not localStorage?
+
+A new tab should get a fresh list. `localStorage` would keep showing a day-old list to someone opening the site a week later, and the whole point of the section is recency. The cache key is versioned (`portfolio-github-v3`) so a change to the stored shape retires old entries instead of breaking on them.
+
+### Why validate the API response so carefully? It is your own repository list.
+
+Because it is still untrusted input rendered into the page. A description is a text field, and a text field can contain control characters or bidi overrides that reorder the text around it, or a name that is not safe in a URL. The `clean()` function drops forks, archived and disabled repositories, anything not owned by the account, names that fail a character check, and strips control and bidi characters from every string. Rendering uses `textContent`, so nothing in a description is ever parsed as HTML.
+
+### Why do some projects have drawn covers instead of screenshots?
+
+Because a screenshot needs a deployed app, and several of these run locally or were built for a brief. A drawn cover with a caption that says what it illustrates is honest; a screenshot of a mock-up would not be. Orbitory and Pathforge show real screenshots, including three views of Orbitory, because they run.
+
+### How is the site accessible without being a mess of ARIA?
+
+Most of it is ordinary HTML: landmarks, headings in order, real `<button>` and `<a>` elements, labels, and a skip link. ARIA is used only where the pattern needs it — the tablist, the live region for the project count, and `aria-pressed` on the screenshot buttons. The reduced-motion support is one media query plus a guard in the scripts, and the no-JavaScript path works because the content is in the HTML rather than assembled by script.
+
+### Why 3D-looking workflow cards?
+
+The three-step strip is the part of a project story that is easiest to skim past, and a flat row of three boxes reads as decoration. A slight perspective tilt (`rotateX(9deg)`) with a stacked shadow gives it weight, and the "3D workflows" button flattens it for anyone who prefers that. It is CSS transforms only — no WebGL, no canvas, no library.
+
+### Is there analytics?
+
+No. No analytics, no pixels, no cookies, no fingerprinting. The only outbound requests are Google Fonts on load, the GitHub API when the section is opened, and whatever the reader clicks. The cost is that I cannot measure which projects get read; the benefit is that the page can say it does not track anyone, which for a page aimed at hiring managers is the better trade.
+
+### Why is the résumé a PDF in the repository?
+
+Because a PDF is what an applicant tracking system expects, and hosting it next to the page means one link works for a person and for a recruiter's parser. It is a static file with no script in it.
+
+### How do I add a project without breaking the tour?
+
+Copy an existing `<article class="station">`, give it a unique `id` starting with `w-`, update its number and copy, and add a cover. The tab strip, the numbering, the count and the Previous/Next limits are all derived from the stations, so there is no second place to edit. If you remove a station instead, renumber the `num` spans in the ones after it, because those numbers are written into the markup.
+
+### Why does the page have two palettes in the CSS?
+
+The first block is the original warm palette; the "systems view" block below it overrides the same custom properties with a cooler one. Keeping both in one file documents the change instead of losing it, and it means a future restyle is a block of overrides rather than a rewrite of every rule. The cost is a larger stylesheet and a few rules that are dead in the current palette.
+
+### What would you change with more time?
+
+Three things. Give each project its own URL (`/work/orbitory`) so it can be shared as a page rather than a hash, which means a small build step or a server rewrite. Measure which stories get opened, in a way that does not track individuals — a server-side count per hash would do. And split the stylesheet out of the HTML so it can be cached separately; the current single file is a readability choice, not a performance one.
+
+---
+
+## Repository layout
+
+```text
+index.html                    the whole site (markup, styles, three scripts)
+Gunjan_Jain_Resume.pdf        the résumé linked from #orbit
+portrait.jpg                  the photo in the hero card
+cover-*.svg                   original cover illustrations, one per project
+orbitory-*.webp               real Orbitory screenshots (720 and 1440 widths)
+pathforge*.webp               real Pathforge screenshots
+reading-*.webp                article thumbnails for the writing section
+README.md                     this file
+```
+
+## Notes
+
+- Everything is served from the root of `main` by GitHub Pages.
+- The page has no build step, no dependencies and no server. If it renders locally, it will render live.
+- Fonts are the only third-party request on load. GitHub's public API is the only other outbound request, and only when the reader opens that section.
