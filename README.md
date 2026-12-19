@@ -358,6 +358,30 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 ---
 
+## Skills this repo demonstrates
+
+**Languages**
+- HTML5 written by hand: landmarks, headings in order, `<details>`, `<noscript>`, a real tablist
+- CSS without a framework: custom properties, grid and flex layout, `clamp()`, transforms and perspective, sticky positioning, `backdrop-filter`, media queries, `prefers-reduced-motion`
+- JavaScript (ES2020+) in three small scripts, no build step and no dependencies
+- Inline SVG: the favicon as a `data:` URI, and one drawn cover per project
+
+**Frameworks and libraries**
+- No runtime framework or library. The browser APIs do the work: `IntersectionObserver`, `matchMedia`, `sessionStorage`, the History API, `fetch` with `AbortSignal.timeout`, `requestAnimationFrame`, `document.createElement` and `textContent` for rendering
+- Google Fonts (Anton, Inter, JetBrains Mono) with local fallbacks
+
+**APIs and services**
+- GitHub REST API: unauthenticated, `type=owner`, 100 repositories per request, one-hour `sessionStorage` cache, saved list as the offline fallback
+- GitHub Pages for hosting, with no build pipeline
+- No analytics, no cookies, no tracking of any kind
+
+**Concepts a reader can take away**
+- The ARIA tablist pattern done properly: `role=tab`/`tabpanel`, `aria-selected`, `aria-controls`, roving `tabIndex`, Arrow/Home/End keys, a polite live region
+- Hash routing with `history.replaceState`, so a project is linkable without filling the back button
+- Treating a third-party API response as untrusted input: field validation, control and bidi character stripping, `textContent` rendering
+- Progressive enhancement: the page is complete without JavaScript, and nothing can stay hidden because a script failed
+- Cache design: a versioned key, a TTL, and a visible fallback when the request fails
+
 ## Accessibility
 
 - **Skip link** at the top of the document, hidden until focused.
