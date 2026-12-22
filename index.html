@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gunjan Jain | Gen AI Developer</title>
 <meta name="description" content="I'm Gunjan Jain, a Gen AI developer. I build search that answers from your own documents and shows the source, and checkpoints that keep AI agents inside the rules. Open to jobs and internships. I can start now.">
-<meta name="theme-color" content="#0b1019"><link rel="canonical" href="https://gunjannnn30.github.io/">
+<meta name="theme-color" content="#050b13"><link rel="canonical" href="https://gunjannnn30.github.io/">
 <meta property="og:type" content="website"><meta property="og:title" content="Gunjan Jain | Gen AI Developer">
 <meta property="og:description" content="Gen AI work: search that cites its source, guardrails for AI agents, and the evaluation behind both. Open to jobs and internships."><meta property="og:url" content="https://gunjannnn30.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080c'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ff6145'/%3E%3C/svg%3E">
@@ -126,8 +126,31 @@ html.js .reveal .reading-list a,html.js .reveal .track article{opacity:1}
   [data-tilt]{transform:none!important}
   .reading-list a:hover .reading-image img{transform:none}
 }
+
+/* ---------- Dark universe backdrop ---------- */
+:root{--space:#03060c;--space-mid:#070f1a;--space-lift:#0e2130}
+body{background:var(--space)}
+.cosmos{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 130% 105% at 50% 32%,var(--space-lift) 0%,#0a1926 26%,var(--space-mid) 52%,#03080e 76%,#010305 100%)}
+.cosmos-nebula{position:absolute;border-radius:50%}
+.cosmos-nebula.one{width:min(1250px,125vw);height:min(950px,100vh);left:-20vw;top:-30vh;background:radial-gradient(closest-side,#a4f6d75c,#7ecdb53d 36%,#3f7d7a1c 64%,transparent 100%);animation:nebulaDrift 96s ease-in-out infinite alternate}
+.cosmos-nebula.two{width:min(1080px,112vw);height:min(880px,95vh);right:-24vw;bottom:-32vh;background:radial-gradient(closest-side,#84acd558,#6a93c43a 38%,#3d5c7a19 66%,transparent 100%);animation:nebulaDrift 132s ease-in-out infinite alternate-reverse}
+.cosmos-band{position:absolute;inset:-30%;transform:rotate(-18deg);background:linear-gradient(90deg,transparent 8%,#a4f6d714 32%,#84acd514 48%,#a4f6d710 64%,transparent 92%);opacity:.5;animation:bandDrift 180s ease-in-out infinite alternate}
+.cosmos-layer{position:absolute;inset:0}
+.cosmos-stars{position:absolute;inset:-14%;background-repeat:repeat}
+.cosmos-stars.far{opacity:.6;background-image:radial-gradient(circle at 14% 23%,#e9f5fa 0 .65px,transparent 1.3px),radial-gradient(circle at 57% 68%,#d3e3ee 0 .65px,transparent 1.3px),radial-gradient(circle at 82% 12%,#e3f2ee 0 .6px,transparent 1.2px),radial-gradient(circle at 34% 88%,#cfdfe9 0 .6px,transparent 1.2px),radial-gradient(circle at 71% 52%,#d8e8f2 0 .6px,transparent 1.2px);background-size:121px 113px,149px 139px,107px 127px,137px 121px,163px 147px;animation:starDrift 240s ease-in-out infinite alternate}
+.cosmos-stars.mid{opacity:.78;background-image:radial-gradient(circle at 28% 42%,#f4fcff 0 .85px,transparent 1.6px),radial-gradient(circle at 66% 18%,#dff0f8 0 .8px,transparent 1.55px),radial-gradient(circle at 12% 79%,#eaf7f2 0 .85px,transparent 1.6px),radial-gradient(circle at 87% 66%,#d6e4ee 0 .8px,transparent 1.55px),radial-gradient(circle at 46% 91%,#e6f4f7 0 .8px,transparent 1.5px);background-size:283px 251px,331px 307px,241px 349px,379px 277px,311px 331px;animation:starDrift 190s ease-in-out infinite alternate-reverse}
+.cosmos-stars.near{opacity:.92;background-image:radial-gradient(circle at 22% 34%,#fff 0 1.25px,#c9ffeeb3 1.9px,transparent 4.4px),radial-gradient(circle at 71% 62%,#fff 0 1.15px,#c6dcffa6 1.8px,transparent 4.2px),radial-gradient(circle at 45% 15%,#fff 0 1.05px,#e2fff799 1.7px,transparent 4px),radial-gradient(circle at 88% 82%,#fff 0 1.3px,#d8fff0b3 2px,transparent 4.6px);background-size:691px 647px,823px 761px,587px 703px,907px 839px;animation:starDrift 320s ease-in-out infinite alternate,twinkle 13s ease-in-out infinite alternate}
+.cosmos-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 108% 88% at 50% 38%,transparent 38%,#010306a6 100%)}
+@keyframes starDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-26px,18px,0)}}
+@keyframes nebulaDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(26px,-20px,0) scale(1.07)}}
+@keyframes bandDrift{from{transform:rotate(-18deg) translate3d(-18px,0,0)}to{transform:rotate(-18deg) translate3d(18px,0,0)}}
+@keyframes twinkle{from{opacity:.92}to{opacity:.6}}
+@media(max-width:680px){.cosmos .cosmos-band,.cosmos .cosmos-nebula,.cosmos .cosmos-stars{animation:none}.cosmos-nebula.one{left:-48vw;top:-20vh}.cosmos-nebula.two{right:-48vw;bottom:-22vh}.cosmos-band{inset:-45%}.cosmos-stars{inset:-10%}}
+@media(prefers-reduced-motion:reduce){.cosmos .cosmos-stars,.cosmos .cosmos-nebula,.cosmos .cosmos-band{animation:none}}
 </style>
 </head><body>
+<div class="cosmos" aria-hidden="true"><div class="cosmos-band"></div><div class="cosmos-nebula one"></div><div class="cosmos-nebula two"></div><div class="cosmos-layer" data-depth="0.028"><div class="cosmos-stars far"></div></div><div class="cosmos-layer" data-depth="0.05"><div class="cosmos-stars mid"></div></div><div class="cosmos-layer" data-depth="0.075"><div class="cosmos-stars near"></div></div><div class="cosmos-vignette"></div></div>
+
 <a class="button skip" href="#main">Skip to content</a>
 <header class="top"><div class="rail nav"><a class="brand" href="#origin"><span class="monogram" aria-hidden="true">GJ</span>Gunjan Jain</a>
 <nav class="route-nav" id="top-nav" aria-label="Portfolio stops"><a href="#origin">Start</a><a href="#worlds">Projects</a><a href="#orbit">Experience</a><a href="#channels">Writing</a><a href="#signal">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
@@ -493,4 +516,5 @@ html.js .reveal .reading-list a,html.js .reveal .track article{opacity:1}
 
 })();
 </script>
+<script>(function(){var c=document.querySelector('.cosmos');if(!c)return;var layers=[].slice.call(c.querySelectorAll('[data-depth]'));if(!layers.length)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var y=0,queued=false;function apply(){queued=false;var span=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);var p=Math.min(1,Math.max(0,y/span));var vh=window.innerHeight;for(var i=0;i<layers.length;i++){var d=parseFloat(layers[i].getAttribute('data-depth'))||0;layers[i].style.transform='translate3d(0,'+(-(d*p*vh)).toFixed(1)+'px,0)';}}function onScroll(){y=window.scrollY||window.pageYOffset||0;if(!queued){queued=true;requestAnimationFrame(apply);}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();})();</script>
 </body></html>
