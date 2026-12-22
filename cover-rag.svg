@@ -8,7 +8,7 @@
 <rect width="800" height="400" fill="url(#pg)"/>
 <rect width="800" height="400" fill="url(#rule)" opacity=".55"/>
 <circle cx="60" cy="392" r="180" fill="#7ba98c" opacity=".07"/>
-<text x="34" y="46" font-family="Courier New, monospace" font-size="12.2" letter-spacing="2" fill="#6d7d72">PROJECT 06<tspan fill="#b8862f"> / </tspan>GEN AI SEARCH</text>
+<text x="34" y="46" font-family="Courier New, monospace" font-size="12.2" letter-spacing="2" fill="#6d7d72">PROJECT 01<tspan fill="#b8862f"> / </tspan>GEN AI SEARCH</text>
 <text x="34" y="88" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-weight="900" font-size="40" letter-spacing="-1.1" fill="#17352a">DOCUMENT</text>
 <text x="34" y="132" font-family="Arial Black, Arial Bold, Helvetica, sans-serif" font-weight="900" font-size="40" letter-spacing="-1.1" fill="#17352a">SEARCH</text>
 <text x="34" y="166" font-family="Helvetica, Arial, sans-serif" font-size="17.2" fill="#46574c">Answers pulled from your own documents, with</text>
