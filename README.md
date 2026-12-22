@@ -64,12 +64,12 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 
 | Project | What it does | Tools or approach |
 | --- | --- | --- |
+| Document Search | Finds answers in local documents and checks their sources | Python, FastAPI, ChromaDB, Ollama |
+| Fieldnote | Finds an answer in service manuals, photos and call notes, then shows the source | Python, CLIP, CLAP, Whisper, PostgreSQL |
 | Orbitory | Map of industries and companies with sources behind claims | TypeScript, Next.js, Prisma, PostgreSQL |
 | Pathforge | Learning game that rewards showing what you learned; wiki with lessons, quizzes and notes | TypeScript, Next.js, Prisma, PostgreSQL |
-| Fieldnote | Finds an answer in service manuals, photos and call notes, then shows the source | Python, CLIP, CLAP, Whisper, PostgreSQL |
 | 100 Apps Research | Checks whether and how an AI assistant can connect to 100 apps | Python, public documentation, hand-checked sample |
 | Skill2Career | Uses a person's skills or résumé to suggest roles and a learning plan | JavaScript, React, Node.js, MongoDB, Gemini |
-| Document Search | Finds answers in local documents and checks their sources | Python, FastAPI, ChromaDB, Ollama |
 | SentinelAI | Checks whether an app's request to an AI model can go through and records the decision | Python, FastAPI, Next.js, Alembic |
 | MCP Security Gateway | Checks requests from AI assistants to tools; supervised college project | Python, MCP, Isolation Forest |
 | Nexa | Group chat, files and threads that teams can host themselves | TypeScript, Next.js, Socket.IO, PostgreSQL |
