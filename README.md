@@ -1,4 +1,4 @@
-# Gunjan Jain | Product Manager & AI Engineer
+# Gunjan Jain | Gen AI Developer
 
 [![Live](https://img.shields.io/badge/live-gunjannnn30.github.io-a4f6d7.svg)](https://gunjannnn30.github.io/)
 [![HTML](https://img.shields.io/badge/HTML-one%20file%20%C2%B7%20no%20build%20step-e34f26.svg?style=flat&logo=html5&logoColor=white)](index.html)
