@@ -25,7 +25,7 @@ The usual answers to that are a template site, a Notion page, or a React app. Ea
 So the constraint I set was: **one static file, no framework, no build step, and every project told as a decision rather than a thumbnail.** That constraint produced the interesting parts of this codebase:
 
 1. **A tour, not a list.** Projects open one at a time, with a workflow strip, the choice I made, my part in the build, and the stack. The reader can also walk the tour with Previous/Next or jump from the tab strip.
-2. **It works with JavaScript off.** The same twelve stories are all present in the HTML in order; the script only hides the ones you are not looking at. Nothing is fetched to render a project.
+2. **It works with JavaScript off.** The same thirteen stories are all present in the HTML in order; the script only hides the ones you are not looking at. Nothing is fetched to render a project.
 3. **It respects the reader.** Reduced motion, keyboard navigation, visible focus, 44px targets, and no tracking of any kind.
 4. **It stays current by itself.** The "What's new on GitHub" list asks GitHub's public API for my repositories, so a new project appears without me editing the page. If that request fails, a saved list is still there to read.
 
@@ -40,12 +40,12 @@ Five chapters, in this order:
 | Stop | Section id | What it holds |
 | :--- | :--- | :--- |
 | 01 Portfolio | `#origin` | Name, roles, one-paragraph intro, three focus areas, availability, and a "what I work on" card with the tools behind each area. |
-| 02 Projects | `#worlds` | Twelve project stations, a tab strip built from them, Previous/Next controls, a 3D/flat workflow toggle, and a collapsible live GitHub list. |
+| 02 Projects | `#worlds` | Thirteen project stations, a tab strip built from them, Previous/Next controls, a compact/flat workflow toggle, and a collapsible live GitHub list. |
 | 03 Experience | `#orbit` | Three highlight cards (leading a team, keeping work moving, testing the answer), the full role list, and the résumé. |
 | 04 Writing | `#channels` | Gunjan Decodes on Instagram, the Substack, and six article cards that link out. |
 | 05 Contact | `#signal` | Availability, email, GitHub and Substack. |
 
-Each project station has the same anatomy, which is what makes the tour feel like one thing rather than twelve pages:
+Each project station has the same anatomy, which is what makes the tour feel like one thing rather than thirteen pages:
 
 ```text
 .station
@@ -69,6 +69,7 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 | Orbitory | Map of industries and companies with sources behind claims | TypeScript, Next.js, Prisma, PostgreSQL |
 | Pathforge | Learning game that rewards showing what you learned; wiki with lessons, quizzes and notes | TypeScript, Next.js, Prisma, PostgreSQL |
 | TrackPulse | Keeps GitHub traffic past the two weeks GitHub keeps it, and logs who followed or left | TypeScript, Next.js, React, Recharts, GitHub API |
+| InSync | Listens to a call, answers while it happens with a diagram, and keeps every note on your own machine | TypeScript, React, Vite, Tailwind, Mermaid, Web Speech |
 | 100 Apps Research | Checks whether and how an AI assistant can connect to 100 apps | Python, public documentation, hand-checked sample |
 | Skill2Career | Uses a person's skills or résumé to suggest roles and a learning plan | JavaScript, React, Node.js, MongoDB, Gemini |
 | SentinelAI | Decides what an app may send to a model, what gets redacted, which model answers, and keeps a tamper-evident log | Python, FastAPI, Next.js, PostgreSQL, Alembic |
@@ -92,8 +93,8 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 | **`aria-live="polite"`** | Marks a region whose text changes ("Project 4 of 11") so a screen reader announces it without stealing focus. |
 | **`hidden`** | The HTML attribute that removes an element from rendering and from the accessibility tree. The tour hides the other ten panels with it. |
 | **Hash routing** | Using the part of the URL after `#` (`#w-orbitory`) to mean "this project". It survives a refresh, can be shared, and needs no router library. |
-| **`history.replaceState`** | Updates the URL without adding a history entry per tab click, so the back button does not walk through twelve projects. |
-| **`matchMedia('(prefers-reduced-motion: reduce)')`** | The reader's operating-system setting for less motion. When it is on, this page drops the slide, the tilt, the reveal and the parallax. |
+| **`history.replaceState`** | Updates the URL without adding a history entry per tab click, so the back button does not walk through thirteen projects. |
+| **`matchMedia('(prefers-reduced-motion: reduce)')`** | The reader's operating-system setting for less motion. When it is on, this page drops the slide, the reveal, the orbit spin and the parallax. |
 | **`IntersectionObserver`** | A browser API that reports when an element scrolls into view. Used to reveal sections once, instead of animating on every scroll event. |
 | **`requestAnimationFrame`** | Runs a visual update just before the next paint. Used to keep scroll handlers from doing work more than once per frame. |
 | **`sessionStorage`** | Per-tab storage that clears when the tab closes. Used to cache the GitHub list for an hour. |
@@ -105,7 +106,7 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 | **Skip link** | A hidden-until-focused link that jumps past the navigation to the content. |
 | **`:focus-visible`** | Styles keyboard focus but not a mouse click, so keyboard users see where they are without mouse users seeing a ring on every button. |
 | **`clamp()`** | Keeps a size between a minimum and a maximum, e.g. `clamp(3.45rem, 8.8vw, 8.8rem)` for the name in the hero. |
-| **CSS custom properties** | The `:root` variables (`--bg`, `--paper`, `--accent`, `--gutter`) that the whole page reads. The "systems view" restyle is one block of overrides, not a rewrite. |
+| **CSS custom properties** | The `:root` variables (`--bg`, `--surface`, `--paper`, `--accent`, `--line`, `--gutter`) that the whole page reads. Every colour and radius in the stylesheet comes from this one list. |
 | **SVG cover** | A drawn illustration used as a project's cover, so the page needs no screenshot for projects that are not deployed anywhere. |
 | **WebP** | A modern image format that is much smaller than PNG/JPEG at the same quality. All the real screenshots here are WebP. |
 
@@ -114,24 +115,23 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 ## How the page is built
 
 ```text
-index.html  (~91 KB, 500 lines)
+index.html  (~88 KB, 500 lines)
 ├── <head>
 │   ├── meta: charset, viewport, title, description, theme-color, canonical
 │   ├── Open Graph tags (og:type, og:title, og:description, og:url)
 │   ├── inline SVG favicon (data: URI — no extra request)
-│   ├── Google Fonts: Anton, Inter, JetBrains Mono + preconnect
+│   ├── Google Fonts: Inter, JetBrains Mono + preconnect
 │   └── <style>  the whole design, hand-written
-│       ├── tokens, base type, rail/gutter
+│       ├── tokens, base type, rail/gutter, dark backdrop
 │       ├── header, hero, portrait card
 │       ├── chapters, panels, stations, workflows
 │       ├── experience track, writing grid, contact
-│       ├── "systems view" palette overrides
-│       ├── v5 motion layer (orbits, entrance, trace)
-│       └── media queries at 840px, 680px, 375px + reduced motion
+│       ├── motion layer (reveal, orbit spin)
+│       └── media queries at 980px, 760px, 620px, 380px + reduced motion
 ├── <body>
 │   ├── skip link, sticky header with progress bar
 │   ├── #origin   hero + "what I work on" card
-│   ├── #worlds   11 stations + tabs + controls + GitHub list
+│   ├── #worlds   13 stations + tabs + controls + GitHub list
 │   ├── #orbit    experience
 │   ├── #channels writing + reading list
 │   ├── #signal   contact
@@ -139,7 +139,7 @@ index.html  (~91 KB, 500 lines)
 └── three <script> blocks
     ├── 1. the tour: tabs, keyboard, hash, screenshot switcher, progress
     ├── 2. the GitHub list: fetch, validate, cache, render
-    └── 3. the motion layer: reveal, tilt, hero parallax
+    └── 3. the motion layer: reveal, hero parallax
 ```
 
 There is no template engine and no component system. The repetition between stations is deliberate: each station is readable on its own in the HTML, which is what makes the no-JavaScript version work and what makes adding a project a copy-paste of a block you can read.
@@ -191,7 +191,7 @@ function select(i, update = false) {
 }
 ```
 
-`tabIndex` is the detail that makes the tablist keyboard-correct: only the selected tab is in the tab order, so Tab moves *out* of the strip instead of through twelve buttons.
+`tabIndex` is the detail that makes the tablist keyboard-correct: only the selected tab is in the tab order, so Tab moves *out* of the strip instead of through thirteen buttons.
 
 **Keyboard support** follows the ARIA pattern, including Home and End:
 
@@ -316,12 +316,11 @@ if (!response.ok) throw new Error('GitHub unavailable');
 
 ### 3. The motion layer (`<script>` block three)
 
-Everything in this block is gated on `prefers-reduced-motion` and, for the tilt, on a fine pointer:
+Everything in this block is gated on `prefers-reduced-motion`:
 
 ```js
 const live = !reduce.matches;
 if (live && 'IntersectionObserver' in window) { ... reveal ... }
-if (live && fine.matches) { ... pointer tilt ... }
 ```
 
 **Reveal on scroll** observes a fixed set of elements, adds `.in` once, and stops observing:
@@ -340,13 +339,7 @@ setTimeout(() => targets.forEach(el => el.classList.add('in')), 2600);
 
 Two details worth calling out. Anything already on screen at load, and everything on a deep-linked page, is shown immediately instead of animating — a reader who arrived at `#w-nexa` should not watch the page fade in around them. And the 2.6-second timeout is a safety net: if the observer never fires for any reason, the content still appears. **Nothing on this page can stay invisible because a script failed.**
 
-**Pointer tilt** is a small perspective transform that follows the pointer, computed inside `requestAnimationFrame` and removed on `pointerleave` and `pointercancel`:
-
-```js
-const paint = () => { frame = 0; el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 5.5).toFixed(2)}deg) rotateY(${((px - 0.5) * 6.5).toFixed(2)}deg) translateZ(5px)`; };
-```
-
-5.5 and 6.5 degrees are the whole effect: enough to feel like a card, small enough not to make text swim.
+**Hover is a border and a 2px lift**, not a transform on every card: `border-color` goes from the hairline to a brighter line and the card rises two pixels over 200ms. The earlier build tilted cards toward the pointer; that was removed because a page that turns under the cursor reads as a demo of an effect rather than as someone's work.
 
 **Hero parallax** moves the orbit rings by 7% of scroll, capped at 900px:
 
@@ -369,7 +362,7 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 **Frameworks and libraries**
 - No runtime framework or library. The browser APIs do the work: `IntersectionObserver`, `matchMedia`, `sessionStorage`, the History API, `fetch` with `AbortSignal.timeout`, `requestAnimationFrame`, `document.createElement` and `textContent` for rendering
-- Google Fonts (Anton, Inter, JetBrains Mono) with local fallbacks
+- Google Fonts (Inter, JetBrains Mono) with local fallbacks
 
 **APIs and services**
 - GitHub REST API: unauthenticated, `type=owner`, 100 repositories per request, one-hour `sessionStorage` cache, saved list as the offline fallback
@@ -387,13 +380,13 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 - **Skip link** at the top of the document, hidden until focused.
 - **Landmarks:** `<header>`, `<main>`, `<section>`, `<footer>`, and one `<h1>` (the name).
-- **The tour is a real tablist:** `role="tablist"` / `role="tab"` / `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby`, roving `tabIndex`, Arrow/Home/End keys, and a polite live region that announces "Project 4 of 11".
+- **The tour is a real tablist:** `role="tablist"` / `role="tab"` / `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby`, roving `tabIndex`, Arrow/Home/End keys, and a polite live region that announces "Project 4 of 13".
 - **Focus is always visible:** `:focus-visible` draws a 2px accent outline with a 4px offset on links, buttons and summaries.
 - **Touch targets are at least 44px** tall, including the tab strip and the small screenshot buttons.
-- **The strip scrolls, it does not clip:** `overflow:auto` with a visible scrollbar colour, so on a phone the tabs can be reached by dragging.
-- **`prefers-reduced-motion` is honoured** for the slide, the reveal, the tilt, the orbit spin and the parallax, and the reduced-motion block also neutralises transitions and hover transforms.
+- **Every project is visible in the strip:** the tabs wrap onto a second row rather than hiding thirteen names behind a horizontal scroll, so nothing on the page is reachable only by dragging.
+- **`prefers-reduced-motion` is honoured** for the slide, the reveal, the orbit spin and the parallax, and the reduced-motion block also neutralises transitions and hover transforms.
 - **Without JavaScript** every station is visible in order, the tabs and controls stay hidden, the extra Orbitory screenshots are offered as `<noscript>` links, and the saved GitHub list is readable with its date.
-- **Colour:** body text is `#eef4f6` on `#0b1019`; the accent `#a4f6d7` is used for emphasis and never as the only signal for state.
+- **Colour:** body text is `#eef1f4` on `#05060a`, secondary text `#a2aab4`; the accent `#6fe3bd` is used for emphasis and never as the only signal for state. The primary button is a filled off-white, so the loudest thing on the page is an action, not a decoration.
 - **No autoplay, no modal, no scroll hijack.** Nothing traps focus.
 
 ---
@@ -402,7 +395,7 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 - **One HTML request** for the page, one for the stylesheet-free fonts, and images as needed.
 - **Inline SVG favicon** as a `data:` URI, so there is no 404 for `/favicon.ico`.
-- **`preconnect`** to both Google Fonts hosts, with `Anton, Impact, 'Arial Narrow', sans-serif` and `Inter, system-ui, sans-serif` fallbacks so the layout holds if fonts fail.
+- **`preconnect`** to both Google Fonts hosts, with `Inter, system-ui, sans-serif` and `ui-monospace, Consolas` fallbacks so the layout holds if fonts fail.
 - **`loading="lazy"` and `decoding="async"`** on every project image; `fetchpriority="high"` on the portrait, which is above the fold.
 - **`srcset`** for the Orbitory screenshots: a 720px and a 1440px file, so a phone does not download the large one.
 - **WebP** for all real screenshots.
@@ -425,7 +418,7 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 3. **Remove a project.** Delete the whole `<article class="station">` block, then renumber the `num` spans in the stations after it. Nothing else refers to it — but if it also appears in the saved GitHub list at the bottom, remove that row too.
 
-4. **Change the palette.** The tokens live in `:root` at the top of the stylesheet, and the "systems view" block below them overrides them. Changing `--accent` and `--deep` restyles the whole page.
+4. **Change the palette.** Every colour, radius and gutter is a custom property in `:root` at the top of the stylesheet. Changing `--accent`, `--surface` and `--line` restyles the whole page, and nothing below `:root` hard-codes a colour.
 
 5. **Update the résumé.** Replace `Gunjan_Jain_Resume.pdf` with a file of the same name; the link in `#orbit` points at that path.
 
@@ -457,15 +450,15 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 ### Why one file instead of React or a static site generator?
 
-Because the page has five sections, twelve stories and three small scripts, and it changes once a month. A framework would add a dependency tree, a build step and a deploy pipeline to buy component reuse I do not need. One file also means the page can be read as source: a reader who opens view-source sees the whole thing, which for a portfolio is a feature.
+Because the page has five sections, thirteen stories and three small scripts, and it changes once a month. A framework would add a dependency tree, a build step and a deploy pipeline to buy component reuse I do not need. One file also means the page can be read as source: a reader who opens view-source sees the whole thing, which for a portfolio is a feature.
 
 ### How does the tour work with JavaScript turned off?
 
-All twelve stations are in the HTML, in order, with `hidden` applied by the script rather than by the markup. With no script, nothing is hidden: the reader scrolls through every project. The tabs and the Previous/Next controls are also hidden until the script reveals them, so there are no dead buttons. The one loss is the screenshot switcher, which is replaced by plain links inside `<noscript>`.
+All thirteen stations are in the HTML, in order, with `hidden` applied by the script rather than by the markup. With no script, nothing is hidden: the reader scrolls through every project. The tabs and the Previous/Next controls are also hidden until the script reveals them, so there are no dead buttons. The one loss is the screenshot switcher, which is replaced by plain links inside `<noscript>`.
 
 ### Why does the URL change when I click a project?
 
-So a project can be linked to and survives a refresh. The script uses `history.replaceState`, so clicking through the tour does not fill the back button with twelve entries; pressing back leaves the site rather than walking the tour backwards. A `hashchange` listener means a pasted `#w-nexa` link opens that project even in an already-loaded tab.
+So a project can be linked to and survives a refresh. The script uses `history.replaceState`, so clicking through the tour does not fill the back button with thirteen entries; pressing back leaves the site rather than walking the tour backwards. A `hashchange` listener means a pasted `#w-nexa` link opens that project even in an already-loaded tab.
 
 ### Why fetch the repository list from GitHub instead of writing it into the page?
 
@@ -491,9 +484,9 @@ Because a screenshot needs a deployed app, and several of these run locally or w
 
 Most of it is ordinary HTML: landmarks, headings in order, real `<button>` and `<a>` elements, labels, and a skip link. ARIA is used only where the pattern needs it — the tablist, the live region for the project count, and `aria-pressed` on the screenshot buttons. The reduced-motion support is one media query plus a guard in the scripts, and the no-JavaScript path works because the content is in the HTML rather than assembled by script.
 
-### Why 3D-looking workflow cards?
+### Why do the workflow steps look flat now?
 
-The three-step strip is the part of a project story that is easiest to skim past, and a flat row of three boxes reads as decoration. A slight perspective tilt (`rotateX(9deg)`) with a stacked shadow gives it weight, and the "3D workflows" button flattens it for anyone who prefers that. It is CSS transforms only — no WebGL, no canvas, no library.
+They are the part of a project story that is easiest to skim past, so they need weight, but perspective and stacked shadows made them look like a 2014 app screenshot. The steps now sit in one hairline box, each on its own surface with a numbered label, and the last step carries the accent because it is the payoff. The "Compact view" button switches them to single-line rows for anyone reading on a small screen.
 
 ### Is there analytics?
 
@@ -507,9 +500,9 @@ Because a PDF is what an applicant tracking system expects, and hosting it next 
 
 Copy an existing `<article class="station">`, give it a unique `id` starting with `w-`, update its number and copy, and add a cover. The tab strip, the numbering, the count and the Previous/Next limits are all derived from the stations, so there is no second place to edit. If you remove a station instead, renumber the `num` spans in the ones after it, because those numbers are written into the markup.
 
-### Why does the page have two palettes in the CSS?
+### Why is there only one stylesheet now?
 
-The first block is the original warm palette; the "systems view" block below it overrides the same custom properties with a cooler one. Keeping both in one file documents the change instead of losing it, and it means a future restyle is a block of overrides rather than a rewrite of every rule. The cost is a larger stylesheet and a few rules that are dead in the current palette.
+The page went through three palettes: a warm first draft, a cooler "systems view" layer, and now a near-black one. Each earlier restyle was a block of overrides stacked on the last, so the file carried two dead palettes and a set of rules that fought each other. The current build throws that away and writes the stylesheet once against the same markup: one `:root` token list, one rule per component, no overrides. The markup, the scripts and every word on the page are unchanged from the previous build, which is what made the swap safe.
 
 ### What would you change with more time?
 
