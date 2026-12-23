@@ -400,7 +400,7 @@ html.js .reveal.in{opacity:1;transform:none}
 @media (max-width:760px){
   .toolbar-actions{gap:6px}
   .diagram-mode{min-height:36px;padding:0 10px;font-size:.6rem}
-  .explorer-toggle{display:inline-flex;align-items:center}
+  .explorer-toggle{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:.63rem}
   .tour-meter{padding:10px 12px;gap:8px}
   .tour-dots{order:3;flex-basis:100%;max-width:none}
   .tour-next{min-height:36px}
@@ -683,7 +683,8 @@ html.js .reveal.in{opacity:1;transform:none}
       tools.get(tool).push(i);
     });
   });
-  const shared = [...tools.entries()].filter(([, list]) => list.length > 1)
+  const BASELINE = new Set(['HTML', 'CSS', 'JavaScript']);
+  const shared = [...tools.entries()].filter(([tool, list]) => list.length > 1 && !BASELINE.has(tool))
     .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 9);
   shared.forEach(([tool, list]) => {
     const row = document.createElement('li'); row.className = 'map-row';
