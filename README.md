@@ -510,6 +510,30 @@ Three things. Give each project its own URL (`/work/orbitory`) so it can be shar
 
 ---
 
+## The best-practice pass (24 December 2026)
+
+I read through what working developers and hiring managers say makes a portfolio work in 2026, then changed only the parts of this site that were weaker than that bar. The design was left alone.
+
+**What a reader now gets in the first few seconds**
+
+- Every project shows its proof before you open anything: a one-line row of facts under the summary (tests, timings, evaluation scores, cutoffs), and the tool chips next to it. Those facts were already on the page, buried inside the collapsed "My choices" panel, where a reader skimming for six seconds would never see them.
+- Each experience card carries one concrete number instead of only a sentence: 100+ members and ₹5L+ revenue raised at AIESEC, 500+ problems written and 95% review acceptance on AI evaluation. The numbers come from the full work history below, unchanged.
+- The résumé is one click from anywhere: it sits in the header as "Résumé ↗", the hero button opens the PDF directly rather than scrolling to a section, and the contact card offers it next to "Email me".
+- Contact now leads with one action, "Email me", instead of a bare address.
+
+**What search engines and link previews get**
+
+- `og-card.png` plus `og:image`, `og:title`, `og:description` and `twitter:card` meta, so a link shared on LinkedIn or WhatsApp shows a card with the name, the role and the one-line pitch instead of a blank box.
+- A `Person` schema block (name, role, location, education, GitHub, Substack, Instagram, what I work on) so search results can attribute the page to me.
+- The favicon now uses the mint accent the rest of the site uses, instead of the old orange dot left over from the previous theme.
+- `portrait.jpg` is preloaded and marked high priority, since it is the largest thing above the fold.
+
+**Smaller fixes**
+
+- On a phone the header drops the "Start" link (the logo already goes home) so all six links fit on one row instead of scrolling off the edge.
+- Project tabs are slightly tighter on small screens so they pair up two per row.
+- The footer says when the page was last updated, and the scroll-spy script no longer breaks on the header link that has no section.
+
 ## Repository layout
 
 ```text
@@ -520,6 +544,7 @@ cover-*.svg                   original cover illustrations, one per project
 orbitory-*.webp               real Orbitory screenshots (720 and 1440 widths)
 pathforge*.webp               real Pathforge screenshots
 reading-*.webp                article thumbnails for the writing section
+og-card.png                   the 1200x630 preview card shown when the link is shared
 README.md                     this file
 ```
 
