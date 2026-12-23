@@ -534,6 +534,23 @@ I read through what working developers and hiring managers say makes a portfolio
 - Project tabs are slightly tighter on small screens so they pair up two per row.
 - The footer says when the page was last updated, and the scroll-spy script no longer breaks on the header link that has no section.
 
+## The UI and mobile pass (24 December 2026)
+
+Same content, same tour order, same words. This pass was about how the page behaves on a phone and how the first minute reads.
+
+**The problem it fixed, measured on a 390px phone before the change:** the projects section started 1,631px down (about two screens), the first project 2,195px down (2.6 screens), and the contact section 6,051px down (7 screens). The project tab strip alone was 242px tall, seven rows of buttons, before any project was visible.
+
+**What changed**
+
+- **One-row header on phones.** Brand, then a menu button that opens the five section links plus Email me. The old header stacked the brand and a six-link row and took about 90px of an 844px screen the whole way down. With JavaScript off the links stay visible in a normal row, so nothing is lost.
+- **A project picker instead of the tab wall.** On phones the thirteen tabs are replaced by a native select ("01 · Document Search") with a "01 / 13" counter. One tap opens the whole list, nothing is hidden behind a sideways drag, and the control is 48px tall. Back and Next stay at the bottom, and Next now scrolls back to the picker.
+- **A quieter hero.** The research/build/test diagram and the three "what I work on" rows are hidden below 760px, since the chips and the summary line above already cover that ground. The portrait card becomes a compact ID card. Projects now start around 1,080px down instead of 1,631px.
+- **A bottom action bar.** After the hero, a two-button bar (Email me, Resume) follows the reader on phones, so the next step is always one tap away on a seven-screen page.
+- **Bigger type where it matters.** Project summaries, experience copy and the proof line go up to 16px and 12px; the workflow steps become a single column so each step is one line instead of three wrapped fragments.
+- **Cheaper on a phone.** No backdrop blur on the sticky header, no parallax, no orbit animation, no hero background grid: those were the most expensive paint layers on a low-end phone.
+
+**On the theme.** The dark palette and the mint accent stay: that is the identity Gunjan asked for and it still matches what the strongest portfolios do. What changed is the amount of decoration competing for attention. The 72px grid overlay is gone, the two nebula washes are about a third weaker, and headings now use Inter Tight against Inter body copy, which gives the name and section titles a sharper, less default look without introducing a second personality.
+
 ## Repository layout
 
 ```text

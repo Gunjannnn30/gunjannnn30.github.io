@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%236fe3bd' stroke-width='2' opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%236fe3bd'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="portrait.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>:root{
   color-scheme:dark;
   --bg:#05060a;
@@ -30,7 +30,7 @@
   --accent-dim:#3d8f76;
   --accent-soft:rgba(111,227,189,.09);
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
-  --head:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --head:'Inter Tight','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --gutter:clamp(18px,4.6vw,56px);
   --radius:14px;
@@ -61,8 +61,8 @@ section,article{scroll-margin-top:8px}
   linear-gradient(180deg,#070810 0%,#04050a 44%,#020306 100%)}
 .cosmos-band{display:none}
 .cosmos-nebula{position:absolute;border-radius:50%}
-.cosmos-nebula.one{width:min(1000px,108vw);height:min(760px,86vh);left:-26vw;top:-28vh;background:radial-gradient(closest-side,rgba(111,227,189,.10),rgba(111,227,189,.03) 46%,transparent 72%)}
-.cosmos-nebula.two{width:min(900px,100vw);height:min(700px,84vh);right:-28vw;bottom:-30vh;background:radial-gradient(closest-side,rgba(108,138,214,.085),rgba(108,138,214,.025) 48%,transparent 74%)}
+.cosmos-nebula.one{width:min(1000px,108vw);height:min(760px,86vh);left:-26vw;top:-28vh;background:radial-gradient(closest-side,rgba(111,227,189,.075),rgba(111,227,189,.02) 46%,transparent 72%)}
+.cosmos-nebula.two{width:min(900px,100vw);height:min(700px,84vh);right:-28vw;bottom:-30vh;background:radial-gradient(closest-side,rgba(108,138,214,.06),rgba(108,138,214,.018) 48%,transparent 74%)}
 .cosmos-layer{position:absolute;inset:0}
 .cosmos-stars{position:absolute;inset:-8%;background-repeat:repeat}
 .cosmos-stars.far{opacity:.24;background-image:radial-gradient(circle at 12% 24%,#e7eef5 0 .6px,transparent 1.2px),radial-gradient(circle at 61% 71%,#dfe8f1 0 .55px,transparent 1.1px),radial-gradient(circle at 84% 16%,#e9f1ee 0 .5px,transparent 1px),radial-gradient(circle at 33% 88%,#d6e0ea 0 .5px,transparent 1px);background-size:127px 119px,163px 151px,109px 137px,181px 143px}
@@ -80,13 +80,24 @@ section,article{scroll-margin-top:8px}
 .route-nav a:hover{color:var(--paper);background:rgba(255,255,255,.05)}
 .route-nav a[aria-current]{color:var(--paper)}
 .route-nav a[aria-current]::after{content:'';position:absolute;left:11px;right:11px;bottom:3px;height:1px;background:var(--accent)}
+.route-nav a.nav-email{display:none}
 .route-nav a.nav-resume{margin-left:6px;border:1px solid var(--line-2);color:var(--paper)}
 .route-nav a.nav-resume:hover{border-color:rgba(111,227,189,.42);background:var(--accent-soft);color:#d8fff2}
+.nav-toggle{display:none;flex:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line-2);border-radius:10px;background:transparent;color:var(--paper);cursor:pointer}
+.nav-toggle span{position:relative;display:block;width:16px;height:1.5px;border-radius:2px;background:currentColor;transition:background .2s var(--ease)}
+.nav-toggle span::before,.nav-toggle span::after{content:'';position:absolute;left:0;width:16px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .22s var(--ease)}
+.nav-toggle span::before{top:-5px}
+.nav-toggle span::after{top:5px}
+.nav-toggle[aria-expanded='true'] span{background:transparent}
+.nav-toggle[aria-expanded='true'] span::before{transform:translateY(5px) rotate(45deg)}
+.nav-toggle[aria-expanded='true'] span::after{transform:translateY(-5px) rotate(-45deg)}
+.station-picker{display:none}
+.mobile-bar{display:none}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,rgba(111,227,189,.35),var(--accent));pointer-events:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(30px,5vw,72px);padding-block:clamp(52px,7.5vw,108px)}
-.hero::before{content:'';position:absolute;inset:0 calc(-1 * min(var(--gutter),24px));z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 78% 68% at 62% 34%,#000 8%,transparent 74%)}
+.hero::before{content:none}
 .hero-orbits{position:absolute;right:calc(-1 * min(var(--gutter),40px));top:-60px;width:min(56%,600px);z-index:-1;opacity:.3;pointer-events:none}
 .hero-orbits .ring{transform-origin:200px 200px;animation:orbitSpin 96s linear infinite}
 .hero-orbits .ring.b{animation-duration:64s;animation-direction:reverse}
@@ -268,13 +279,45 @@ html.js .reveal.in{opacity:1;transform:none}
   .reading-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  html{scroll-padding-top:112px}
-  .nav{flex-wrap:wrap;gap:4px;min-height:0;padding:8px 0 6px}
-  .route-nav{width:100%;justify-content:space-between;gap:0;overflow-x:auto;scrollbar-width:none}
-  .route-nav a{padding:8px 7px;font-size:.76rem}
-  .route-nav a.nav-resume{margin-left:0;padding-inline:8px}
+  html{scroll-padding-top:76px}
+  body{padding-bottom:78px}
+  .top{background:#06080c;backdrop-filter:none}
+  .nav{flex-wrap:nowrap;gap:10px;min-height:56px;padding:6px 0}
+  .brand{font-size:.95rem}
+  .nav-toggle{display:inline-flex}
+  .route-nav{position:static;width:100%;justify-content:space-between;gap:0}
+  html.js .route-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;align-items:stretch;gap:2px;padding:8px var(--gutter) 16px;border-bottom:1px solid var(--line);background:#070910;box-shadow:0 28px 44px -30px #000}
+  html.js .route-nav[data-open='true']{display:flex}
+  .route-nav a{min-height:48px;padding:0 10px;font-size:.95rem;justify-content:flex-start;border-radius:10px}
+  .route-nav a.nav-resume{margin-left:auto;padding-inline:12px;font-size:.82rem;justify-content:center}
+  html.js .route-nav a.nav-resume{margin-left:0;justify-content:flex-start;border:none}
+  html.js .route-nav a.nav-email{display:flex}
+  .diagram-mode{display:none}
   .route-nav a[href='#origin']{display:none}
-  .route-nav a[aria-current]::after{left:8px;right:8px}
+  .route-nav a[aria-current]::after{left:10px;right:auto;width:18px}
+  .hero{padding-block:clamp(28px,6vw,48px) clamp(24px,5vw,40px)}
+  .hero-orbits{display:none}
+  .signal-path{display:none}
+  .portrait-card .focus-rows,.portrait-card #focus-title{display:none}
+  .portrait img{height:186px}
+  .station-picker:not([hidden]){display:flex;align-items:center;gap:10px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .station-tabs{display:none}
+  .station-picker select{flex:1;min-width:0;min-height:48px;padding:0 42px 0 14px;border:1px solid var(--line-2);border-radius:12px;background:#0b0e13;color:var(--paper);font:500 .95rem/1 var(--body);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236fe3bd' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+  .picker-count{flex:none;color:var(--quiet);font:500 .66rem/1 var(--mono);letter-spacing:.1em;white-space:nowrap}
+  .station-summary>p:not(.eyebrow):not(.station-proof){font-size:1rem;line-height:1.7}
+  .station-proof{font-size:.76rem;gap:3px 10px}
+  .stack li{font-size:.68rem}
+  .track p{font-size:.95rem}
+  .track .stat{font-size:.72rem}
+  .chapter-head>p{font-size:.98rem}
+  .story-more p{font-size:.92rem}
+  .flow li{font-size:.8rem}
+  .repo-list p{font-size:.84rem}
+  .repo-list small{font-size:.7rem}
+  .station-controls .button{min-height:46px;font-size:.84rem}
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#070a0f;transform:translateY(115%);transition:transform .26s var(--ease);pointer-events:none}
+  .mobile-bar.show{transform:none;pointer-events:auto}
+  .mobile-bar .button{flex:1;min-height:46px;justify-content:center;font-size:.86rem;padding-inline:10px}
   .station{grid-template-columns:1fr;grid-template-areas:'summary' 'visual' 'detail';gap:14px}
   .station-copy{display:contents}
   .station-summary{grid-area:summary}
@@ -298,7 +341,10 @@ html.js .reveal.in{opacity:1;transform:none}
   .station-tab{min-height:34px;padding:0 10px;font-size:.75rem;gap:6px}
   .station-tab span{font-size:.58rem}
   .station-position{font-size:.6rem}
-  .flow li{padding:9px 8px;font-size:.72rem}
+  .flow{grid-template-columns:1fr;gap:6px}
+  .flow li{flex-direction:row;align-items:center;gap:10px;min-height:0;padding:11px 12px;font-size:.85rem}
+  .flow li+li::before{display:none}
+  .flow li b{font-size:.64rem}
 }
 @media(max-width:380px){
   .route-nav a{font-size:.72rem;padding:7px 5px}
@@ -321,7 +367,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
 <a class="button skip" href="#main">Skip to content</a>
 <header class="top"><div class="rail nav"><a class="brand" href="#origin"><span class="monogram" aria-hidden="true">GJ</span>Gunjan Jain</a>
-<nav class="route-nav" id="top-nav" aria-label="Portfolio stops"><a href="#origin">Start</a><a href="#worlds">Projects</a><a href="#orbit">Experience</a><a href="#channels">Writing</a><a href="#signal">Contact</a><a class="nav-resume" href="Gunjan_Jain_Resume.pdf">Résumé ↗</a></nav></div><div class="progress" aria-hidden="true"></div></header>
+<nav class="route-nav" id="top-nav" aria-label="Portfolio stops"><a href="#origin">Start</a><a href="#worlds">Projects</a><a href="#orbit">Experience</a><a href="#channels">Writing</a><a href="#signal">Contact</a><a class="nav-resume" href="Gunjan_Jain_Resume.pdf">Résumé ↗</a><a class="nav-email" href="mailto:gunjan.workbusiness@gmail.com?subject=Role%20at%20your%20team">Email me</a></nav><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="top-nav" aria-label="Open menu"><span></span></button></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main" class="rail">
 <section class="hero" id="origin">
 <div class="hero-orbits" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none"><g class="ring"><ellipse cx="200" cy="200" rx="176" ry="70" stroke="#3f6d72" stroke-width="1.2" stroke-dasharray="4 7"/><circle cx="376" cy="200" r="4.5" fill="#a4f6d7"/></g><g class="ring b"><ellipse cx="200" cy="200" rx="132" ry="132" stroke="#315a63" stroke-width="1" stroke-dasharray="3 9"/><circle cx="200" cy="68" r="3.4" fill="#84acd5"/></g><g class="ring c"><ellipse cx="200" cy="200" rx="88" ry="34" stroke="#4d7f74" stroke-width="1.2" stroke-dasharray="5 6"/><circle cx="288" cy="200" r="5" fill="#a4f6d7"/></g><circle cx="200" cy="200" r="26" fill="#123039" stroke="#578b80" stroke-width="1.4"/><circle cx="200" cy="200" r="9" fill="#a4f6d7" opacity=".85"/></svg></div>
@@ -338,7 +384,7 @@ html.js .reveal.in{opacity:1;transform:none}
 <li><b>Web and data</b>I build the screens, store the data and test the paths you rely on.<span>TypeScript · Next.js · PostgreSQL · Prisma · pytest</span></li>
 </ul></aside></section>
 <section class="chapter" id="worlds"><div class="chapter-head"><div><p class="eyebrow"><span class="num">02</span> / Projects</p><h2>See <span>the work.</span></h2></div><p>Most of this is Gen AI work: search that cites its source, and rules for what an agent may do. Each stop shows what I made and the choice behind it.</p></div>
-<div class="panel"><div class="diagram-toolbar" id="diagram-toolbar" hidden><span>PROJECT EXPLORER</span><button type="button" id="diagram-mode" class="diagram-mode" aria-pressed="false">Compact view</button></div><div id="station-tabs" class="station-tabs" role="tablist" aria-label="Choose a project" hidden></div><div class="stations"><article class="station" id="w-rag" tabindex="-1">
+<div class="panel"><div class="diagram-toolbar" id="diagram-toolbar" hidden><span>PROJECT EXPLORER</span><button type="button" id="diagram-mode" class="diagram-mode" aria-pressed="false">Compact view</button></div><div id="station-tabs" class="station-tabs" role="tablist" aria-label="Choose a project" hidden></div><div class="station-picker" hidden><label class="skip" for="project-picker" style="position:absolute;left:-9999px">Choose a project</label><select id="project-picker"></select><span class="picker-count" id="picker-count" aria-hidden="true"></span></div><div class="stations"><article class="station" id="w-rag" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-rag"><img src="cover-rag.svg" alt="Cover illustration: stacked pages turning into passages, then an answer card with a numbered citation." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: your files become passages, and every answer carries its source.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">01</span> Gen AI search</p><h3>Document Search</h3>
     <p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p><p class="station-proof"><span><b>59 tests</b> hold the pipeline</span><span>rerank <b>45s → 8s</b></span><span>weak answers refused</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Find useful passages</li><li><b aria-hidden="true">03</b>Check the answer</li></ol></div>
@@ -459,7 +505,7 @@ html.js .reveal.in{opacity:1;transform:none}
 <section class="chapter" id="signal"><div class="chapter-head"><div><p class="eyebrow"><span class="num">05</span> / Contact</p><h2>Let’s <span>talk.</span></h2></div><p>If you’re hiring Gen AI developers, tell me what you’re building.</p></div>
 <div class="contact-grid"><div class="contact-card"><h3>Availability</h3><p class="avail">Open to jobs and internships · Ready to start now</p><div class="buttons"><a class="button primary" href="mailto:gunjan.workbusiness@gmail.com?subject=Role%20at%20your%20team">Email me</a><a class="button" href="Gunjan_Jain_Resume.pdf">Résumé (PDF) ↗</a></div><div class="contact-mail"><a href="mailto:gunjan.workbusiness@gmail.com">gunjan.workbusiness@gmail.com</a></div></div>
 <div class="contact-card"><h3>Find me</h3><div class="buttons"><a class="button" href="https://github.com/Gunjannnn30">GitHub ↗</a><a class="button" href="https://gunjanjain30.substack.com/">Substack ↗</a></div></div></div>
-</section></main><footer class="rail foot"><span>© Gunjan Jain</span><span class="foot-updated">Last updated 24 Dec 2026</span><a href="#origin">Back to the start ↑</a></footer>
+</section></main><div class="mobile-bar" id="mobile-bar"><a class="button primary" href="mailto:gunjan.workbusiness@gmail.com?subject=Role%20at%20your%20team">Email me</a><a class="button" href="Gunjan_Jain_Resume.pdf">Résumé (PDF)</a></div><footer class="rail foot"><span>© Gunjan Jain</span><span class="foot-updated">Last updated 24 Dec 2026</span><a href="#origin">Back to the start ↑</a></footer>
 <script>(() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -477,6 +523,19 @@ html.js .reveal.in{opacity:1;transform:none}
   const previous = $('#previous');
   const next = $('#next');
   let active = 0;
+  const picker = $('#project-picker');
+  const pickerWrap = $('.station-picker');
+  const pickerCount = $('#picker-count');
+  if (picker) {
+    panels.forEach((panel, i) => {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = `${String(i + 1).padStart(2, '0')} · ${$('h3', panel).textContent}`;
+      picker.append(option);
+    });
+    picker.addEventListener('change', () => select(Number(picker.value), true));
+    if (pickerWrap) pickerWrap.hidden = false;
+  }
   const tabButtons = panels.map((panel, i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -512,6 +571,10 @@ html.js .reveal.in{opacity:1;transform:none}
     previous.disabled = i === 0;
     next.disabled = i === panels.length - 1;
     status.textContent = `Project ${i + 1} of ${panels.length}`;
+    if (picker) {
+      picker.value = String(i);
+      if (pickerCount) pickerCount.textContent = `${String(i + 1).padStart(2, '0')} / ${panels.length}`;
+    }
     const wanted = tabButtons[i];
     const tabRect = wanted.getBoundingClientRect();
     const railRect = tabs.getBoundingClientRect();
@@ -534,8 +597,8 @@ html.js .reveal.in{opacity:1;transform:none}
     if (!panels[i]) return;
     select(i, true);
     if (event.currentTarget.disabled) (delta < 0 ? next : previous).focus({preventScroll:true});
-    const top = tabs.getBoundingClientRect().top;
-    if (top < 105) tabs.scrollIntoView({block:'start', behavior:reduced.matches ? 'instant' : 'smooth'});
+    const anchor = (pickerWrap && pickerWrap.offsetParent) ? pickerWrap : tabs;
+    if (anchor.getBoundingClientRect().top < 105) anchor.scrollIntoView({block:'start', behavior:reduced.matches ? 'instant' : 'smooth'});
   }
   previous.addEventListener('click', e => navigate(-1,e));
   next.addEventListener('click', e => navigate(1,e));
@@ -663,7 +726,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
   // hero depth on scroll
   const orbits = document.querySelector('.hero-orbits');
-  if (orbits && live) {
+  if (orbits && live && innerWidth > 760) {
     let frame = 0;
     addEventListener('scroll', () => {
       if (frame) return;
@@ -677,5 +740,26 @@ html.js .reveal.in{opacity:1;transform:none}
 
 })();
 </script>
-<script>(function(){var c=document.querySelector('.cosmos');if(!c)return;var layers=[].slice.call(c.querySelectorAll('[data-depth]'));if(!layers.length)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var y=0,queued=false;function apply(){queued=false;var span=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);var p=Math.min(1,Math.max(0,y/span));var vh=window.innerHeight;for(var i=0;i<layers.length;i++){var d=parseFloat(layers[i].getAttribute('data-depth'))||0;layers[i].style.transform='translate3d(0,'+(-(d*p*vh)).toFixed(1)+'px,0)';}}function onScroll(){y=window.scrollY||window.pageYOffset||0;if(!queued){queued=true;requestAnimationFrame(apply);}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();})();</script>
+<script>(function(){var c=document.querySelector('.cosmos');if(!c)return;var layers=[].slice.call(c.querySelectorAll('[data-depth]'));if(!layers.length)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(innerWidth<761)return;var y=0,queued=false;function apply(){queued=false;var span=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);var p=Math.min(1,Math.max(0,y/span));var vh=window.innerHeight;for(var i=0;i<layers.length;i++){var d=parseFloat(layers[i].getAttribute('data-depth'))||0;layers[i].style.transform='translate3d(0,'+(-(d*p*vh)).toFixed(1)+'px,0)';}}function onScroll(){y=window.scrollY||window.pageYOffset||0;if(!queued){queued=true;requestAnimationFrame(apply);}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();})();</script>
+<script>(() => {
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('#top-nav');
+  if (toggle && nav) {
+    const set = open => {
+      nav.dataset.open = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => set(nav.dataset.open !== 'true'));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    addEventListener('resize', () => { if (innerWidth > 760) set(false); });
+  }
+  const bar = document.querySelector('#mobile-bar');
+  if (bar) {
+    const onScroll = () => bar.classList.toggle('show', scrollY > 520 && innerWidth <= 760);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();</script>
 </body></html>
