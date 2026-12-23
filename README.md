@@ -551,6 +551,21 @@ Same content, same tour order, same words. This pass was about how the page beha
 
 **On the theme.** The dark palette and the mint accent stay: that is the identity Gunjan asked for and it still matches what the strongest portfolios do. What changed is the amount of decoration competing for attention. The 72px grid overlay is gone, the two nebula washes are about a third weaker, and headings now use Inter Tight against Inter body copy, which gives the name and section titles a sharper, less default look without introducing a second personality.
 
+## The display and progress pass (24 December 2026)
+
+The third pass on the same day. The question was how the sections are shown, and whether the tour could give a reader a sense of progress without turning into a game.
+
+**What changed**
+
+- **A progress meter on the tour.** "N of 13 explored" with thirteen small bars, one per project, plus a "Next unseen" button. Opening a project marks it. The count is stored in the browser only, never sent anywhere, and it resets if the reader clears site data. Nothing is scored and nothing is awarded: it is a reading position, the same idea as a progress bar in a long article.
+- **An all-projects view.** A "See all 13" button swaps the tour for a grid of all thirteen projects with their number, name and kind, and a tick on any project already opened. It answers the question the tab row used to answer badly: what is the range here, at a glance. Picking a card opens that stop.
+- **A tool map under the tour.** Every tool that appears in more than one project, listed with the projects that use it, built by reading the tool lists already in each project block. It shows how the work connects instead of asserting that it does, and every chip jumps to its stop.
+- **Section labels.** The toolbar now says "Project tour" rather than "Project explorer", so the two views are told apart by what they do.
+
+**What was deliberately not added.** No points, no badges, no confetti, no streaks, no timers, no sound. No count that rewards opening things quickly. No leaderboard, no "achievement unlocked", and nothing that rewards opening a project without reading it: the marker is a reading position, not a reward.
+
+**Why this shape.** Gamification on a portfolio earns its place only when it helps a stranger decide where to look next. Progress through a long page and a map of the whole range both do that. Everything else turns a hiring decision into a game the reader did not ask to play.
+
 ## Repository layout
 
 ```text

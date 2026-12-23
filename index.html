@@ -360,6 +360,55 @@ html.js .reveal.in{opacity:1;transform:none}
   html.js .reveal{opacity:1;transform:none}
   .button:hover,.track article:hover,.reading-list a:hover{transform:none}
 }
+
+/* ---------- tour progress, all-projects view, tool map ---------- */
+.toolbar-actions{display:flex;align-items:center;gap:8px}
+.tour-meter{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.tour-count{margin:0;color:var(--quiet);font:500 .63rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.tour-count b{color:var(--accent);font-weight:600}
+.tour-dots{display:flex;flex:1 1 120px;gap:5px;margin:0;padding:0;list-style:none}
+.tour-dots li{flex:1 1 0;height:3px;max-width:18px;border-radius:2px;background:rgba(255,255,255,.13);transition:background .3s var(--ease)}
+.tour-dots li[data-seen='true']{background:var(--accent-dim)}
+.tour-dots li[data-here='true']{background:var(--accent)}
+.tour-next{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--sub);font:500 .62rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:border-color .16s,color .16s}
+.tour-next:hover{border-color:rgba(111,227,189,.4);color:var(--accent)}
+.tour-next[hidden]{display:none}
+.explorer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.explorer-grid[hidden]{display:none}
+.explorer-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:96px;padding:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 60%),var(--surface-2);color:var(--paper);text-align:left;font:inherit;transition:border-color .18s var(--ease),transform .18s var(--ease)}
+.explorer-card:hover{border-color:rgba(111,227,189,.34);transform:translateY(-2px)}
+.explorer-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.explorer-card .num{color:var(--quiet);font:500 .6rem/1 var(--mono);letter-spacing:.1em}
+.explorer-card .name{font:600 .95rem/1.25 var(--head);letter-spacing:-.015em}
+.explorer-card .kind{margin-top:auto;color:var(--quiet);font:500 .58rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.explorer-card .tick{position:absolute;top:13px;right:13px;color:var(--accent);font-size:.72rem;line-height:1;opacity:0;transition:opacity .2s}
+.explorer-card[data-seen='true']{border-color:rgba(111,227,189,.22)}
+.explorer-card[data-seen='true'] .num{color:var(--accent)}
+.explorer-card[data-seen='true'] .tick{opacity:1}
+.skill-map{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.skill-map[hidden]{display:none}
+.skill-map .eyebrow{margin:0}
+.skill-map h3{margin:8px 0 6px;font:600 1.05rem/1.3 var(--head);letter-spacing:-.02em;color:var(--paper)}
+.skill-map .lead{margin:0 0 16px;max-width:62ch;color:var(--sub);font-size:.86rem;line-height:1.6}
+.map-rows{list-style:none;display:grid;gap:9px;margin:0;padding:0}
+.map-row{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:10px 14px;align-items:baseline}
+.map-skill{color:var(--quiet);font:500 .6rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.map-projects{display:flex;flex-wrap:wrap;gap:6px}
+.map-chip{min-height:28px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--sub);font:400 .74rem/1.25 var(--body);text-align:left;transition:border-color .16s,color .16s}
+.map-chip:hover{border-color:rgba(111,227,189,.4);color:var(--paper)}
+.map-chip[data-seen='true']{color:var(--paper);border-color:rgba(111,227,189,.24)}
+@media (max-width:760px){
+  .toolbar-actions{gap:6px}
+  .diagram-mode{min-height:36px;padding:0 10px;font-size:.6rem}
+  .explorer-toggle{display:inline-flex;align-items:center}
+  .tour-meter{padding:10px 12px;gap:8px}
+  .tour-dots{order:3;flex-basis:100%;max-width:none}
+  .tour-next{min-height:36px}
+  .explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .explorer-card{min-height:88px;padding:12px}
+  .map-row{grid-template-columns:1fr;gap:6px}
+  .map-chip{min-height:32px;font-size:.78rem}
+}
 </style><script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunjan Jain","jobTitle":"Gen AI Developer","url":"https://gunjannnn30.github.io/","image":"https://gunjannnn30.github.io/portrait.jpg","email":"mailto:gunjan.workbusiness@gmail.com","description":"Gen AI developer building search that cites its source and guardrails that keep AI agents inside the rules.","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Graphic Era"},"sameAs":["https://github.com/Gunjannnn30","https://gunjannnn30.substack.com/","https://www.instagram.com/gunjan.decodes"],"knowsAbout":["Retrieval-augmented generation","LLM evaluation","AI agent guardrails","Python","FastAPI","Next.js","PostgreSQL"]}</script>
 </head><body>
@@ -384,7 +433,7 @@ html.js .reveal.in{opacity:1;transform:none}
 <li><b>Web and data</b>I build the screens, store the data and test the paths you rely on.<span>TypeScript · Next.js · PostgreSQL · Prisma · pytest</span></li>
 </ul></aside></section>
 <section class="chapter" id="worlds"><div class="chapter-head"><div><p class="eyebrow"><span class="num">02</span> / Projects</p><h2>See <span>the work.</span></h2></div><p>Most of this is Gen AI work: search that cites its source, and rules for what an agent may do. Each stop shows what I made and the choice behind it.</p></div>
-<div class="panel"><div class="diagram-toolbar" id="diagram-toolbar" hidden><span>PROJECT EXPLORER</span><button type="button" id="diagram-mode" class="diagram-mode" aria-pressed="false">Compact view</button></div><div id="station-tabs" class="station-tabs" role="tablist" aria-label="Choose a project" hidden></div><div class="station-picker" hidden><label class="skip" for="project-picker" style="position:absolute;left:-9999px">Choose a project</label><select id="project-picker"></select><span class="picker-count" id="picker-count" aria-hidden="true"></span></div><div class="stations"><article class="station" id="w-rag" tabindex="-1">
+<div class="panel"><div class="diagram-toolbar" id="diagram-toolbar" hidden><span>PROJECT TOUR</span><div class="toolbar-actions"><button type="button" id="explorer-toggle" class="diagram-mode explorer-toggle" aria-pressed="false" aria-controls="explorer-grid">See all 13</button><button type="button" id="diagram-mode" class="diagram-mode" aria-pressed="false">Compact view</button></div></div><div id="station-tabs" class="station-tabs" role="tablist" aria-label="Choose a project" hidden></div><div class="station-picker" hidden><label class="skip" for="project-picker" style="position:absolute;left:-9999px">Choose a project</label><select id="project-picker"></select><span class="picker-count" id="picker-count" aria-hidden="true"></span></div><div class="tour-meter" id="tour-meter" hidden><p class="tour-count"><b id="explored-count">0</b> of <span id="explored-total">13</span> explored</p><ol class="tour-dots" id="tour-dots" aria-hidden="true"></ol><button type="button" class="tour-next" id="tour-next">Next unseen →</button></div><div class="explorer-grid" id="explorer-grid" hidden></div><div class="stations"><article class="station" id="w-rag" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-rag"><img src="cover-rag.svg" alt="Cover illustration: stacked pages turning into passages, then an answer card with a numbered citation." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: your files become passages, and every answer carries its source.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">01</span> Gen AI search</p><h3>Document Search</h3>
     <p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p><p class="station-proof"><span><b>59 tests</b> hold the pipeline</span><span>rerank <b>45s → 8s</b></span><span>weak answers refused</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Find useful passages</li><li><b aria-hidden="true">03</b>Check the answer</li></ol></div>
@@ -472,10 +521,10 @@ html.js .reveal.in{opacity:1;transform:none}
   <div class="station-visual"><figure class="project-media" id="figure-this-site"><img src="cover-this-site.svg" alt="Cover illustration: a dashed route through five numbered stops with one highlighted." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: five stops on one page, readable with motion off.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">13</span> Web project</p><h3>This Portfolio</h3>
     <p>I made this site as a short tour. You can walk through my work or jump straight to the part you need.</p><p class="station-proof"><span>one HTML file, no framework</span><span>reads without JavaScript</span><span>one request for the GitHub list</span></p><ul class="stack" aria-label="Tools used"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Pick a stop</li><li><b aria-hidden="true">02</b>Read a project</li><li><b aria-hidden="true">03</b>Get in touch</li></ol></div>
-    <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I kept the content readable with motion off or JavaScript disabled.</p><p><b>My part:</b> I shaped the tour around projects, experience and ways to get in touch.</p><p><b>How it is built:</b> One HTML file with hand-written CSS and three small scripts. The tabs and the project count are built from the stories themselves, so adding a project is one block of markup. The GitHub list is a single public request, cached for an hour, with a saved list underneath it if the request fails.</p></details>
+    <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I kept the content readable with motion off or JavaScript disabled.</p><p><b>My part:</b> I shaped the tour around projects, experience and ways to get in touch.</p><p><b>How it is built:</b> One HTML file with hand-written CSS and three small scripts. The tabs, the count, the all-projects view and the tool map are all built from the project blocks themselves, so adding a project is one block of markup. The GitHub list is a single public request, cached for an hour, with a saved list underneath it if the request fails.</p></details>
     <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/gunjannnn30.github.io">View code</a></div></div>
   </div>
-</article><div id="station-controls" class="station-controls" hidden><button type="button" class="button" id="previous">← Back</button><p id="station-position" class="station-position" aria-live="polite"></p><button type="button" class="button primary" id="next">Next project →</button></div></div>
+</article><div id="station-controls" class="station-controls" hidden><button type="button" class="button" id="previous">← Back</button><p id="station-position" class="station-position" aria-live="polite"></p><button type="button" class="button primary" id="next">Next project →</button></div><section class="skill-map" id="skill-map" aria-labelledby="skill-map-title" hidden><p class="eyebrow">How the work connects</p><h3 id="skill-map-title">Tools that show up more than once</h3><p class="lead">Every tool below is used in more than one project. Pick a project to open that stop.</p><ul class="map-rows" id="map-rows"></ul></section></div>
 <details class="archive" id="github-activity"><summary>What’s new on GitHub</summary><div class="archive-body"><p>See my latest public projects, with their GitHub descriptions and stars.</p><p id="repo-status" role="status">Saved list from 24 Dec 2026. <a href="https://github.com/Gunjannnn30">Open GitHub for the latest.</a></p><ul id="repo-list" class="repo-list"><li><a href="https://github.com/Gunjannnn30/Git-trackpulse">Git-trackpulse</a><p>I made a dashboard that keeps your GitHub traffic after the two weeks GitHub keeps it, and shows who followed you or left.</p><small>TypeScript · 0 stars · Updated 23 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/pathforge">pathforge</a><p>I made a learning game where you unlock the next step by showing what you learned, not by clicking through a lesson.</p><small>TypeScript · 0 stars · Updated 17 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/gunjannnn30.github.io">gunjannnn30.github.io</a><p>I made this site as a short tour. You can walk through my work or jump straight to the part you need.</p><small>HTML · 0 stars · Updated 17 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/kafal-house-demo">kafal-house-demo</a><p>I made a sample website for a local café, where visitors can find hours, see the menu and start a booking from their phones.</p><small>HTML · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/composio-app-research">composio-app-research</a><p>I researched 100 apps to find out which ones an AI assistant can connect to, and what gets in the way.</p><small>HTML · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/orbitory">orbitory</a><p>I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p><small>TypeScript · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/sentinelai">sentinelai</a><p>I built a checkpoint that decides what an app may send to a model, what gets blanked out and which model answers.</p><small>Python · 0 stars · Updated 19 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/mcp-security-gateway">mcp-security-gateway</a><p>For my college project, I built a checkpoint for AI assistants that use other tools.</p><small>Python · 0 stars · Updated 14 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/nexa">nexa</a><p>I built a chat app for groups that want to host their own messages, files and discussions.</p><small>TypeScript · 0 stars · Updated 29 Oct 2026</small></li><li><a href="https://github.com/Gunjannnn30/fieldnote">fieldnote</a><p>If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p><small>Python · 0 stars · Updated 25 Oct 2026</small></li><li><a href="https://github.com/Gunjannnn30/skill2career-engine">skill2career-engine</a><p>I made a tool that turns your skills or résumé into a list of roles to explore and a plan for what to learn next.</p><small>JavaScript · 1 star · Updated 24 Sep 2026</small></li><li><a href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">RAG-Pipeline-Hybrid-Search</a><p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p><small>Python · 0 stars · Updated 24 Sep 2026</small></li></ul></div></details>
 <div class="chapter-link"><a class="button" href="#orbit">Next stop: experience →</a></div></section>
 <section class="chapter" id="orbit"><div class="chapter-head"><div><p class="eyebrow"><span class="num">03</span> / Experience</p><h2>Where I <span>learned it.</span></h2></div><p>I started by testing and grading AI answers. Running teams came next. My full work history is below.</p></div>
@@ -587,8 +636,108 @@ html.js .reveal.in{opacity:1;transform:none}
     }
     if (update && location.hash !== `#${panels[i].id}`) history.replaceState(null, '', `#${panels[i].id}`);
     active = i;
+    seen.add(panels[i].id); remember(); paint();
   }
   function matchHash() { return panels.findIndex(panel => `#${panel.id}` === location.hash); }
+  /* ---------- progress, all-projects view, tool map ---------- */
+  const STORE = 'portfolio-seen-v1';
+  const seen = new Set();
+  try { const saved = JSON.parse(localStorage.getItem(STORE) || '[]'); if (Array.isArray(saved)) saved.forEach(id => seen.add(id)); } catch (e) {}
+  function remember() { try { localStorage.setItem(STORE, JSON.stringify([...seen])); } catch (e) {} }
+  const meter = $('#tour-meter');
+  const countEl = $('#explored-count');
+  const totalEl = $('#explored-total');
+  const dotsEl = $('#tour-dots');
+  const unseenBtn = $('#tour-next');
+  const grid = $('#explorer-grid');
+  const explorerBtn = $('#explorer-toggle');
+  const mapBox = $('#skill-map');
+  const mapRows = $('#map-rows');
+  const stationsBox = $('.stations');
+  const names = panels.map(panel => $('h3', panel).textContent.trim());
+  const kinds = panels.map(panel => {
+    const eyebrow = $('.station-summary .eyebrow', panel);
+    return eyebrow ? eyebrow.textContent.replace(/^[^A-Za-z]+/, '').trim() : 'Project';
+  });
+  totalEl.textContent = String(panels.length);
+  explorerBtn.textContent = `See all ${panels.length}`;
+  const dots = panels.map(() => { const dot = document.createElement('li'); dotsEl.append(dot); return dot; });
+  const cards = panels.map((panel, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'explorer-card';
+    const num = document.createElement('span'); num.className = 'num'; num.textContent = String(i + 1).padStart(2, '0');
+    const tick = document.createElement('span'); tick.className = 'tick'; tick.setAttribute('aria-hidden', 'true'); tick.textContent = '✓';
+    const name = document.createElement('span'); name.className = 'name'; name.textContent = names[i];
+    const kind = document.createElement('span'); kind.className = 'kind'; kind.textContent = kinds[i];
+    card.append(num, tick, name, kind);
+    card.addEventListener('click', () => { showAll(false); select(i, true); tourTop(); });
+    grid.append(card);
+    return card;
+  });
+  const tools = new Map();
+  panels.forEach((panel, i) => {
+    $$('.stack li', panel).forEach(item => {
+      const tool = item.textContent.trim();
+      if (!tools.has(tool)) tools.set(tool, []);
+      tools.get(tool).push(i);
+    });
+  });
+  const shared = [...tools.entries()].filter(([, list]) => list.length > 1)
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 9);
+  shared.forEach(([tool, list]) => {
+    const row = document.createElement('li'); row.className = 'map-row';
+    const label = document.createElement('span'); label.className = 'map-skill'; label.textContent = tool;
+    const wrap = document.createElement('div'); wrap.className = 'map-projects';
+    list.forEach(i => {
+      const chip = document.createElement('button');
+      chip.type = 'button'; chip.className = 'map-chip'; chip.dataset.target = panels[i].id;
+      chip.textContent = names[i];
+      chip.addEventListener('click', () => { select(i, true); tourTop(); });
+      wrap.append(chip);
+    });
+    row.append(label, wrap); mapRows.append(row);
+  });
+  if (shared.length) mapBox.hidden = false;
+  meter.hidden = false;
+  function paint() {
+    const done = panels.filter(panel => seen.has(panel.id)).length;
+    panels.forEach((panel, i) => {
+      const visited = seen.has(panel.id);
+      dots[i].dataset.seen = String(visited);
+      dots[i].dataset.here = String(i === active);
+      cards[i].dataset.seen = String(visited);
+      cards[i].setAttribute('aria-label', names[i] + (visited ? ' (opened)' : ''));
+    });
+    $$('.map-chip', mapBox).forEach(chip => { chip.dataset.seen = String(seen.has(chip.dataset.target)); });
+    countEl.textContent = String(done);
+    unseenBtn.hidden = done >= panels.length;
+  }
+  function tourTop() {
+    const anchor = (pickerWrap && pickerWrap.offsetParent) ? pickerWrap : (tabs.offsetParent ? tabs : meter);
+    anchor.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
+  let allOpen = false;
+  function showAll(open) {
+    allOpen = open;
+    explorerBtn.setAttribute('aria-pressed', String(open));
+    explorerBtn.textContent = open ? 'Back to the tour' : `See all ${panels.length}`;
+    grid.hidden = !open;
+    mapBox.hidden = open || !shared.length;
+    stationsBox.hidden = open;
+    controls.hidden = open;
+    tabs.hidden = open;
+    if (pickerWrap) pickerWrap.hidden = open;
+    $('#diagram-mode').hidden = open;
+  }
+  explorerBtn.addEventListener('click', () => showAll(!allOpen));
+  unseenBtn.addEventListener('click', () => {
+    const i = panels.findIndex(panel => !seen.has(panel.id));
+    if (i < 0) return;
+    if (allOpen) showAll(false);
+    select(i, true);
+    tourTop();
+  });
   tabs.hidden = controls.hidden = false;
   select(Math.max(0, matchHash()));
   if (matchHash() >= 0) requestAnimationFrame(() => panels[active].scrollIntoView({block:'start',behavior:'instant'}));
