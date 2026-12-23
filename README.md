@@ -25,7 +25,7 @@ The usual answers to that are a template site, a Notion page, or a React app. Ea
 So the constraint I set was: **one static file, no framework, no build step, and every project told as a decision rather than a thumbnail.** That constraint produced the interesting parts of this codebase:
 
 1. **A tour, not a list.** Projects open one at a time, with a workflow strip, the choice I made, my part in the build, and the stack. The reader can also walk the tour with Previous/Next or jump from the tab strip.
-2. **It works with JavaScript off.** The same eleven stories are all present in the HTML in order; the script only hides the ones you are not looking at. Nothing is fetched to render a project.
+2. **It works with JavaScript off.** The same twelve stories are all present in the HTML in order; the script only hides the ones you are not looking at. Nothing is fetched to render a project.
 3. **It respects the reader.** Reduced motion, keyboard navigation, visible focus, 44px targets, and no tracking of any kind.
 4. **It stays current by itself.** The "What's new on GitHub" list asks GitHub's public API for my repositories, so a new project appears without me editing the page. If that request fails, a saved list is still there to read.
 
@@ -40,12 +40,12 @@ Five chapters, in this order:
 | Stop | Section id | What it holds |
 | :--- | :--- | :--- |
 | 01 Portfolio | `#origin` | Name, roles, one-paragraph intro, three focus areas, availability, and a "what I work on" card with the tools behind each area. |
-| 02 Projects | `#worlds` | Eleven project stations, a tab strip built from them, Previous/Next controls, a 3D/flat workflow toggle, and a collapsible live GitHub list. |
+| 02 Projects | `#worlds` | Twelve project stations, a tab strip built from them, Previous/Next controls, a 3D/flat workflow toggle, and a collapsible live GitHub list. |
 | 03 Experience | `#orbit` | Three highlight cards (leading a team, keeping work moving, testing the answer), the full role list, and the résumé. |
 | 04 Writing | `#channels` | Gunjan Decodes on Instagram, the Substack, and six article cards that link out. |
 | 05 Contact | `#signal` | Availability, email, GitHub and Substack. |
 
-Each project station has the same anatomy, which is what makes the tour feel like one thing rather than eleven pages:
+Each project station has the same anatomy, which is what makes the tour feel like one thing rather than twelve pages:
 
 ```text
 .station
@@ -68,9 +68,10 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 | Fieldnote | Finds an answer in service manuals, photos and call notes, then shows the source | Python, CLIP, CLAP, Whisper, PostgreSQL |
 | Orbitory | Map of industries and companies with sources behind claims | TypeScript, Next.js, Prisma, PostgreSQL |
 | Pathforge | Learning game that rewards showing what you learned; wiki with lessons, quizzes and notes | TypeScript, Next.js, Prisma, PostgreSQL |
+| TrackPulse | Keeps GitHub traffic past the two weeks GitHub keeps it, and logs who followed or left | TypeScript, Next.js, React, Recharts, GitHub API |
 | 100 Apps Research | Checks whether and how an AI assistant can connect to 100 apps | Python, public documentation, hand-checked sample |
 | Skill2Career | Uses a person's skills or résumé to suggest roles and a learning plan | JavaScript, React, Node.js, MongoDB, Gemini |
-| SentinelAI | Checks whether an app's request to an AI model can go through and records the decision | Python, FastAPI, Next.js, Alembic |
+| SentinelAI | Decides what an app may send to a model, what gets redacted, which model answers, and keeps a tamper-evident log | Python, FastAPI, Next.js, PostgreSQL, Alembic |
 | MCP Security Gateway | Checks requests from AI assistants to tools; supervised college project | Python, MCP, Isolation Forest |
 | Nexa | Group chat, files and threads that teams can host themselves | TypeScript, Next.js, Socket.IO, PostgreSQL |
 | Kafal House | Sample café site with a menu, hours and a way to message the business | HTML, CSS, WhatsApp |
@@ -91,7 +92,7 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 | **`aria-live="polite"`** | Marks a region whose text changes ("Project 4 of 11") so a screen reader announces it without stealing focus. |
 | **`hidden`** | The HTML attribute that removes an element from rendering and from the accessibility tree. The tour hides the other ten panels with it. |
 | **Hash routing** | Using the part of the URL after `#` (`#w-orbitory`) to mean "this project". It survives a refresh, can be shared, and needs no router library. |
-| **`history.replaceState`** | Updates the URL without adding a history entry per tab click, so the back button does not walk through eleven projects. |
+| **`history.replaceState`** | Updates the URL without adding a history entry per tab click, so the back button does not walk through twelve projects. |
 | **`matchMedia('(prefers-reduced-motion: reduce)')`** | The reader's operating-system setting for less motion. When it is on, this page drops the slide, the tilt, the reveal and the parallax. |
 | **`IntersectionObserver`** | A browser API that reports when an element scrolls into view. Used to reveal sections once, instead of animating on every scroll event. |
 | **`requestAnimationFrame`** | Runs a visual update just before the next paint. Used to keep scroll handlers from doing work more than once per frame. |
@@ -190,7 +191,7 @@ function select(i, update = false) {
 }
 ```
 
-`tabIndex` is the detail that makes the tablist keyboard-correct: only the selected tab is in the tab order, so Tab moves *out* of the strip instead of through eleven buttons.
+`tabIndex` is the detail that makes the tablist keyboard-correct: only the selected tab is in the tab order, so Tab moves *out* of the strip instead of through twelve buttons.
 
 **Keyboard support** follows the ARIA pattern, including Home and End:
 
@@ -456,15 +457,15 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 ### Why one file instead of React or a static site generator?
 
-Because the page has five sections, eleven stories and three small scripts, and it changes once a month. A framework would add a dependency tree, a build step and a deploy pipeline to buy component reuse I do not need. One file also means the page can be read as source: a reader who opens view-source sees the whole thing, which for a portfolio is a feature.
+Because the page has five sections, twelve stories and three small scripts, and it changes once a month. A framework would add a dependency tree, a build step and a deploy pipeline to buy component reuse I do not need. One file also means the page can be read as source: a reader who opens view-source sees the whole thing, which for a portfolio is a feature.
 
 ### How does the tour work with JavaScript turned off?
 
-All eleven stations are in the HTML, in order, with `hidden` applied by the script rather than by the markup. With no script, nothing is hidden: the reader scrolls through every project. The tabs and the Previous/Next controls are also hidden until the script reveals them, so there are no dead buttons. The one loss is the screenshot switcher, which is replaced by plain links inside `<noscript>`.
+All twelve stations are in the HTML, in order, with `hidden` applied by the script rather than by the markup. With no script, nothing is hidden: the reader scrolls through every project. The tabs and the Previous/Next controls are also hidden until the script reveals them, so there are no dead buttons. The one loss is the screenshot switcher, which is replaced by plain links inside `<noscript>`.
 
 ### Why does the URL change when I click a project?
 
-So a project can be linked to and survives a refresh. The script uses `history.replaceState`, so clicking through the tour does not fill the back button with eleven entries; pressing back leaves the site rather than walking the tour backwards. A `hashchange` listener means a pasted `#w-nexa` link opens that project even in an already-loaded tab.
+So a project can be linked to and survives a refresh. The script uses `history.replaceState`, so clicking through the tour does not fill the back button with twelve entries; pressing back leaves the site rather than walking the tour backwards. A `hashchange` listener means a pasted `#w-nexa` link opens that project even in an already-loaded tab.
 
 ### Why fetch the repository list from GitHub instead of writing it into the page?
 
