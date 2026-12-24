@@ -572,7 +572,11 @@ These four were added in one pass and are the parts of the page a hiring manager
 
 ### 1. Shipping heatmap and clickable architecture
 
-**Shipping heatmap** (`#shipping`, `.heat`): 849 contributions across 370 days, from 21 December 2025 to 19 December 2026, drawn as 53 columns of 7 cells. Each cell carries its date and count in `data-tip`, so hovering or focusing a day names it. The section says plainly that it is a **snapshot taken on 21 December 2026** and not a live feed: GitHub's per-day history costs one API call per repository, so it is refreshed by hand each week rather than on every page load.
+**The grid** (`#shipping`, `.heat`): 838 contributions in 2026, one square per day from 1 January to 25 December, laid out as 53 columns of seven. Each cell carries its date and count in `data-tip`, so hovering or focusing a day names it. The section says plainly that the numbers were **read from GitHub on 25 December 2026** and are not a live feed: per-day history costs one API call per repository, so it is refreshed by hand each week.
+
+**The month chart** (`#shipping .months`): the same year added up by month, drawn in plain SVG because a chart library would cost more bytes than the chart itself. Bars with a month baseline and a value axis, both labelled, and a label above the chart so it is not read as part of the legend. The months are lopsided and are published as they are: November 4, December 183 (79 of them on 17 December). Both were checked against GitHub's per-month pages before publishing; they are real, not a data error.
+
+The grid and the chart sit in one `.ship-body` column, 760px wide, with the same left edge and about 70-128px between them, so they read as two views of one thing rather than two widgets stacked.
 
 **Clickable architecture**: four projects (Document Search, Fieldnote, Orbitory, TrackPulse) open a `.arch` block with three parts each. Clicking a part reveals a real excerpt from that file in the repository, with the path shown, taken from the GitHub contents API and pasted into the HTML. Nine projects have no architecture block because there is no code to show; that is stated rather than faked.
 
@@ -588,7 +592,15 @@ Five projects embed their deployed app in an iframe: TrackPulse, SentinelAI, Ski
 
 ### 4. Decode clips
 
-Thirteen `<details>` blocks, one per project, each holding a 20-second script for a spoken walkthrough and an empty `data-audio` slot. The slot currently reads **Voice version: not recorded yet** rather than shipping a synthetic voice that is not hers. When she records a clip, dropping the file in and adding the path is the only change needed.
+Thirteen clips, one per project, each a 20-second spoken walkthrough of what the project does and the one decision behind it. The words are the same script the card prints, so a reader can read or listen. Files live in `audio/` as mono 64 kbps MP3, loudness-normalised to -16 LUFS, 10-19 seconds each, 1.4 MB for all thirteen. Each player uses `preload="metadata"`, so nothing downloads until the reader presses play. Playback was checked on desktop and at 390px wide, with the audio clock advancing in both.
+
+The voice is an Indian English neural voice. It is a synthetic voice, not a recording of her, and the page does not claim otherwise.
+
+### 5. A calmer project card
+
+Each project card now opens with only what a stranger needs to decide whether to look further: the cover, the name, one sentence, the proof line, and two buttons (**View code**, and **Open demo** where a demo exists). Everything else (the workflow, the choices, the architecture excerpt, the demo frame, the decode player) sits behind one **See how it is built** disclosure, closed by default.
+
+Nothing was removed to do this. Every function that was on the card is still on the card, one click away, and opening the disclosure spans the full card width so the detail has room to breathe. On a phone the order is cover, sentence, buttons, disclosure, so the first screen is a picture and a sentence rather than a wall of text.
 
 ### Design pass applied to all four
 
