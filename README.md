@@ -566,6 +566,36 @@ The third pass on the same day. The question was how the sections are shown, and
 
 **Why this shape.** Gamification on a portfolio earns its place only when it helps a stranger decide where to look next. Progress through a long page and a map of the whole range both do that. Everything else turns a hiring decision into a game the reader did not ask to play.
 
+## The four features added on 25 December 2026
+
+These four were added in one pass and are the parts of the page a hiring manager is least likely to have seen on another portfolio.
+
+### 1. Shipping heatmap and clickable architecture
+
+**Shipping heatmap** (`#shipping`, `.heat`): 849 contributions across 370 days, from 21 December 2025 to 19 December 2026, drawn as 53 columns of 7 cells. Each cell carries its date and count in `data-tip`, so hovering or focusing a day names it. The section says plainly that it is a **snapshot taken on 21 December 2026** and not a live feed: GitHub's per-day history costs one API call per repository, so it is refreshed by hand each week rather than on every page load.
+
+**Clickable architecture**: four projects (Document Search, Fieldnote, Orbitory, TrackPulse) open a `.arch` block with three parts each. Clicking a part reveals a real excerpt from that file in the repository, with the path shown, taken from the GitHub contents API and pasted into the HTML. Nine projects have no architecture block because there is no code to show; that is stated rather than faked.
+
+### 2. Embedded live demos
+
+Five projects embed their deployed app in an iframe: TrackPulse, SentinelAI, Skill2Career, Kafal House and Composio. Nothing loads until the reader clicks **Load the live demo**, so the page still makes no third-party request on its own and the reader's bandwidth is respected. Three projects (Orbitory, Pathforge, InSync) send `X-Frame-Options: DENY`, so the card says the demo refuses to be framed and links out instead. Four projects (Document Search, Fieldnote, MCP server, Nexa) have no hosted demo and say so.
+
+### 3. The 30-second view, live proof, and ask-my-work
+
+- **30-second view**: a **30-SECOND VIEW** button in the header sets `html.quick`. Every section except `#quick` is hidden, leaving one screen: what she does, three proof numbers, and three actions (projects, résumé, email). The button becomes **FULL SITE** to go back. The address `#quick` works as a direct link, so it can be sent to a recruiter on its own.
+- **Live proof** (`.live[data-repo]`): each project fetches its repository from the GitHub API and prints `live · pushed <date> · <stars> · <language>`, cached in `sessionStorage` for an hour. If the call fails, a saved line with its read date is shown instead, so the card is never blank and never claims freshness it cannot prove.
+- **Ask my work** (`#ask`): a text box that answers from the page itself. A small synonym map plus a per-project evidence table means a question like "has she done RAG" returns the three closest projects with the sentence from that project that matched, and a link that jumps to it. It runs in the browser, sends nothing anywhere, and says so when it finds nothing rather than inventing an answer.
+
+### 4. Decode clips
+
+Thirteen `<details>` blocks, one per project, each holding a 20-second script for a spoken walkthrough and an empty `data-audio` slot. The slot currently reads **Voice version: not recorded yet** rather than shipping a synthetic voice that is not hers. When she records a clip, dropping the file in and adding the path is the only change needed.
+
+### Design pass applied to all four
+
+Every section above follows the same rule: fewer elements, more space between them, and larger type. Body text is 17-18px with looser line height, section spacing is on a 96-140px rhythm, and the project cards breathe at one idea per screen width.
+
+---
+
 ## Repository layout
 
 ```text
