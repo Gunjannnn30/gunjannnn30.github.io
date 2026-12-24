@@ -590,6 +590,14 @@ html.quick header.top .rail.nav{width:100%;max-width:none;padding-inline:var(--g
   .decode>summary{min-height:44px;font-size:.88rem}
   .decode-script{font-size:1rem}
 }
+
+/* ---------- phone: stop the project card overflowing ---------- */
+@media (max-width:760px){
+  .stations{grid-template-columns:minmax(0,1fr);min-width:0}
+  .station{min-width:0;max-width:100%}
+  .station pre{min-width:0;max-width:100%;overflow-x:auto}
+  .station .arch-panel,.station .decode-body{min-width:0}
+}
 </style><script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunjan Jain","jobTitle":"Gen AI Developer","url":"https://gunjannnn30.github.io/","image":"https://gunjannnn30.github.io/portrait.jpg","email":"mailto:gunjan.workbusiness@gmail.com","description":"Gen AI developer building search that cites its source and guardrails that keep AI agents inside the rules.","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Graphic Era"},"sameAs":["https://github.com/Gunjannnn30","https://gunjannnn30.substack.com/","https://www.instagram.com/gunjan.decodes"],"knowsAbout":["Retrieval-augmented generation","LLM evaluation","AI agent guardrails","Python","FastAPI","Next.js","PostgreSQL"]}</script>
 </head><body>
