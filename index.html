@@ -415,6 +415,73 @@ html.js .reveal.in{opacity:1;transform:none}
   .map-row{grid-template-columns:1fr;gap:6px}
   .map-chip{min-height:32px;font-size:.78rem}
 }
+
+
+/* ---------- breathing space and bigger type (design rule, 25 Dec 2026) ---------- */
+body{font-size:17px;line-height:1.7}
+.chapter{padding-block:clamp(76px,10vw,152px)}
+.chapter-head{margin-bottom:clamp(30px,4.2vw,56px);gap:clamp(18px,3.4vw,52px)}
+.chapter h2{font-size:clamp(2.1rem,3.9vw,3.1rem);line-height:1.1}
+.chapter-head>p{font-size:1.04rem;line-height:1.72;max-width:44ch}
+.stations{gap:52px}
+.station{gap:clamp(24px,3.6vw,52px)}
+.station-summary>p:not(.eyebrow):not(.station-proof){font-size:1.05rem;line-height:1.68}
+.station-proof{font-size:.78rem;line-height:1.75;margin-top:18px;padding-top:14px}
+.stack li{font-size:.8rem;padding:6px 11px}
+.track{gap:18px}
+.track article{padding:22px}
+.track p{font-size:.94rem;line-height:1.66}
+.writing-card{padding:26px}
+.writing-card p{font-size:.96rem;line-height:1.66}
+.chapter-link{margin-top:36px}
+.foot{margin-top:8px}
+
+/* ---------- shipping proof ---------- */
+.shipping{position:relative;padding-block:clamp(52px,7vw,96px);border-top:1px solid var(--line)}
+.shipping-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.5fr);align-items:end;gap:clamp(18px,3.4vw,52px);margin-bottom:clamp(22px,3vw,34px)}
+.shipping-head .eyebrow{margin:0}
+.shipping h2{margin:14px 0 0;font:600 clamp(1.7rem,3.1vw,2.4rem)/1.14 var(--head);letter-spacing:-.03em;color:var(--paper)}
+.shipping h2 span{color:#8fe7cc}
+.shipping-head p{margin:0;color:var(--sub);font-size:1rem;line-height:1.7;max-width:42ch}
+.heat-wrap{overflow-x:auto;padding-bottom:6px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,minmax(0,1fr));gap:4px;min-width:640px}
+.heat i{display:block;aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.055)}
+.heat i[data-l='1']{background:rgba(111,227,189,.26)}
+.heat i[data-l='2']{background:rgba(111,227,189,.46)}
+.heat i[data-l='3']{background:rgba(111,227,189,.68)}
+.heat i[data-l='4']{background:#6fe3bd}
+.heat-legend{display:flex;align-items:center;gap:6px;margin:14px 0 0;color:var(--quiet);font:400 .68rem/1 var(--mono);letter-spacing:.06em}
+.heat-legend i{display:block;width:11px;height:11px;border-radius:3px;background:rgba(255,255,255,.055)}
+.heat-legend i[data-l='1']{background:rgba(111,227,189,.26)}
+.heat-legend i[data-l='2']{background:rgba(111,227,189,.46)}
+.heat-legend i[data-l='3']{background:rgba(111,227,189,.68)}
+.heat-legend i[data-l='4']{background:#6fe3bd}
+.heat-legend span:first-child{margin-right:2px}
+.heat-legend span:last-child{margin-left:2px}
+
+/* ---------- clickable architecture ---------- */
+.arch{margin:22px 0 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.014)}
+.arch-label{margin:0 0 12px;color:var(--quiet);font:500 .64rem/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.arch-label span{color:var(--quiet);letter-spacing:.1em}
+.arch-parts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.arch-part{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--sub);font:400 .8rem/1 var(--body);transition:border-color .16s,color .16s,background .16s}
+.arch-part:hover{border-color:var(--line-2);color:var(--paper)}
+.arch-part[aria-selected='true']{border-color:rgba(111,227,189,.44);background:var(--accent-soft);color:var(--accent)}
+.arch-note{margin:0 0 10px;color:var(--sub);font-size:.88rem;line-height:1.6}
+.arch-panel[hidden]{display:none}
+.arch pre{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#06080b;overflow:auto;max-height:320px}
+.arch code{font:400 .74rem/1.65 var(--mono);color:#c7d2d9;white-space:pre;tab-size:2}
+.arch-path{margin:10px 0 0;color:var(--quiet);font:400 .68rem/1.4 var(--mono);letter-spacing:.02em;word-break:break-all}
+@media (max-width:760px){
+  body{font-size:17px}
+  .chapter{padding-block:clamp(56px,12vw,88px)}
+  .shipping-head{grid-template-columns:1fr;gap:14px}
+  .heat{min-width:560px;gap:3px}
+  .arch{padding:14px}
+  .arch-part{min-height:40px;font-size:.84rem}
+  .arch pre{max-height:260px;padding:12px}
+  .arch code{font-size:.72rem}
+}
 </style><script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunjan Jain","jobTitle":"Gen AI Developer","url":"https://gunjannnn30.github.io/","image":"https://gunjannnn30.github.io/portrait.jpg","email":"mailto:gunjan.workbusiness@gmail.com","description":"Gen AI developer building search that cites its source and guardrails that keep AI agents inside the rules.","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Graphic Era"},"sameAs":["https://github.com/Gunjannnn30","https://gunjannnn30.substack.com/","https://www.instagram.com/gunjan.decodes"],"knowsAbout":["Retrieval-augmented generation","LLM evaluation","AI agent guardrails","Python","FastAPI","Next.js","PostgreSQL"]}</script>
 </head><body>
@@ -438,27 +505,175 @@ html.js .reveal.in{opacity:1;transform:none}
 <li><b>Agent guardrails</b>I set the rules for what an assistant may send to a tool, and keep a record of every decision.<span>MCP · policy checks · Isolation Forest</span></li>
 <li><b>Web and data</b>I build the screens, store the data and test the paths you rely on.<span>TypeScript · Next.js · PostgreSQL · Prisma · pytest</span></li>
 </ul></aside></section>
-<section class="chapter" id="worlds"><div class="chapter-head"><div><p class="eyebrow"><span class="num">02</span> / Projects</p><h2>See <span>the work.</span></h2></div><p>Most of this is Gen AI work: search that cites its source, and rules for what an agent may do. Each stop shows what I made and the choice behind it.</p></div>
+<section class="shipping" id="shipping" aria-labelledby="shipping-title"><div class="shipping-head"><div><p class="eyebrow">Shipping proof</p><h2 id="shipping-title"><span id="heat-total">849</span> contributions in the last year</h2></div><p>Read from my GitHub on 25 Dec 2026. Each column is a week and each square a day; brighter means more work that day.</p></div><div class="heat-wrap"><div class="heat" id="heat" role="img" aria-label="Contribution calendar from December 2025 to December 2026"></div></div><p class="heat-legend" aria-hidden="true"><span>Less</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>More</span></p></section><section class="chapter" id="worlds"><div class="chapter-head"><div><p class="eyebrow"><span class="num">02</span> / Projects</p><h2>See <span>the work.</span></h2></div><p>Most of this is Gen AI work: search that cites its source, and rules for what an agent may do. Each stop shows what I made and the choice behind it.</p></div>
 <div class="panel"><div class="diagram-toolbar" id="diagram-toolbar" hidden><span>PROJECT TOUR</span><div class="toolbar-actions"><button type="button" id="explorer-toggle" class="diagram-mode explorer-toggle" aria-pressed="false" aria-controls="explorer-grid">See all 13</button><button type="button" id="diagram-mode" class="diagram-mode" aria-pressed="false">Compact view</button></div></div><div id="station-tabs" class="station-tabs" role="tablist" aria-label="Choose a project" hidden></div><div class="station-picker" hidden><label class="skip" for="project-picker" style="position:absolute;left:-9999px">Choose a project</label><select id="project-picker"></select><span class="picker-count" id="picker-count" aria-hidden="true"></span></div><div class="tour-meter" id="tour-meter" hidden><p class="tour-count"><b id="explored-count">0</b> of <span id="explored-total">13</span> explored</p><ol class="tour-dots" id="tour-dots" aria-hidden="true"></ol><button type="button" class="tour-next" id="tour-next">Next unseen →</button></div><div class="explorer-grid" id="explorer-grid" hidden></div><div class="stations"><article class="station" id="w-rag" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-rag"><img src="cover-rag.svg" alt="Cover illustration: stacked pages turning into passages, then an answer card with a numbered citation." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: your files become passages, and every answer carries its source.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">01</span> Gen AI search</p><h3>Document Search</h3>
     <p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p><p class="station-proof"><span><b>59 tests</b> hold the pipeline</span><span>rerank <b>45s → 8s</b></span><span>weak answers refused</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Find useful passages</li><li><b aria-hidden="true">03</b>Check the answer</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I match both exact words and meaning, then check each answer against the source. If there is not enough proof, the tool says so.</p><p><b>My part:</b> I designed the search, tests and checks for weak answers. Rerank time fell from about 45s to about 8s once the 20 candidates were scored on 6 parallel threads, answers under 0.30 confidence are refused rather than guessed, and 59 tests hold the pipeline.</p></details>
-    <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">View code</a></div></div>
+    <div class="arch"><p class="arch-label">Architecture <span>· pick a part</span></p><div class="arch-parts" role="tablist" aria-label="Parts of this project"><button type="button" class="arch-part" role="tab" aria-selected="true" data-i="0">Hybrid retrieval</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="1">Rank fusion</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="2">Reranker</button></div><div class="arch-panel" data-i="0"><p class="arch-note">Dense vectors and BM25 keyword search run at the same time, then fuse.</p><pre><code>def retrieve(
+    self, query: str, use_reranker: bool | None = None
+) -&gt; list[RetrievalResult]:
+    # Run dense vector search and sparse BM25 keyword search concurrently in parallel
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        future_dense = executor.submit(self.dense.retrieve, query)
+        future_sparse = executor.submit(self.sparse.retrieve, query)
+        dense_results = future_dense.result()
+        sparse_results = future_sparse.result()
+
+    fused = reciprocal_rank_fusion(
+        dense_results,
+        sparse_results,
+        dense_weight=self.dense_weight,
+        sparse_weight=self.sparse_weight,</code></pre><p class="arch-path">src/retrieval/hybrid.py</p></div><div class="arch-panel" data-i="1" hidden><p class="arch-note">Reciprocal rank fusion scores a chunk by where it ranked in both lists.</p><pre><code>def reciprocal_rank_fusion(
+    dense_results: list[RetrievalResult],
+    sparse_results: list[RetrievalResult],
+    dense_weight: float = RRF_DENSE_WEIGHT,
+    sparse_weight: float = RRF_SPARSE_WEIGHT,
+    top_k: int = FUSION_TOP_K,
+    rrf_k: int = 60,
+) -&gt; list[RetrievalResult]:
+    &quot;&quot;&quot;
+    Combine dense and sparse results using Reciprocal Rank Fusion.
+    RRF score = sum(weight / (k + rank)) across all lists where the doc appears.
+    &quot;&quot;&quot;
+    scores: dict[str, float] = {}
+    content_map: dict[str, str] = {}
+    metadata_map: dict[str, dict] = {}
+
+    for rank, result in enumerate(dense_results):
+        rrf_score = dense_weight / (rrf_k + rank + 1)
+        scores[result.chunk_id] = scores.get(result.chunk_id, 0.0) + rrf_score
+        content_map[result.chunk_id] = result.content
+        metadata_map[result.chunk_id] = result.metadata</code></pre><p class="arch-path">src/retrieval/fusion.py</p></div><div class="arch-panel" data-i="2" hidden><p class="arch-note">A second pass scores every candidate and keeps the best ones.</p><pre><code>def rerank(self, query: str, candidates: list[RetrievalResult]) -&gt; list[RetrievalResult]:
+    &quot;&quot;&quot;Score candidates concurrently via parallel LLM-as-judge calls, keep top_k.&quot;&quot;&quot;
+    if not candidates:
+        return []
+
+    def _score_task(candidate: RetrievalResult) -&gt; tuple[RetrievalResult, float]:
+        score = self._score_relevance(query, candidate.content)
+        return candidate, score
+
+    workers = min(len(candidates), self.max_workers)
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        scored = list(executor.map(_score_task, candidates))
+
+    scored.sort(key=lambda x: x[1], reverse=True)
+
+    return [
+        RetrievalResult(
+            chunk_id=c.chunk_id,
+            content=c.content,</code></pre><p class="arch-path">src/retrieval/reranker.py</p></div></div><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">View code</a></div></div>
   </div>
 </article><article class="station" id="w-fieldnote" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-fieldnote"><img src="cover-fieldnote.svg" alt="Cover illustration: a search box over manual, photo and call tiles, feeding an answer card with a page reference." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: one question, three sources, and the page that proves the answer.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">02</span> Gen AI search</p><h3>Fieldnote</h3>
     <p>If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p><p class="station-proof"><span><b>100%</b> on a 40-question test</span><span>caption-only baseline <b>60%</b></span><span>every answer shows its crop</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>CLIP</li><li>CLAP</li><li>Whisper</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Search three sources</li><li><b aria-hidden="true">03</b>Show the proof</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I show the original page and the exact part of the image that supports the answer.</p><p><b>My part:</b> I built the search across all three kinds of sources and designed how the answer cites them. On its 40-question evaluation it answered 100% correctly, where a caption-only baseline managed 60%, and every answer comes back with the crop it was read from.</p></details>
-    <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/fieldnote">View code</a></div></div>
+    <div class="arch"><p class="arch-label">Architecture <span>· pick a part</span></p><div class="arch-parts" role="tablist" aria-label="Parts of this project"><button type="button" class="arch-part" role="tab" aria-selected="true" data-i="0">Three spaces, one search</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="1">Rerank without re-encoding</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="2">Citation with the crop</button></div><div class="arch-panel" data-i="0"><p class="arch-note">Text, images and audio are searched in parallel and fused once.</p><pre><code>class Retriever:
+    &quot;&quot;&quot;Parallel multi-space search with late fusion and cross-encoder reranking.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        store: MultiSpaceStore,
+        *,
+        use_cross_encoder: bool | None = None,
+        use_vlm_rerank: bool = False,
+        spaces: list[str] | None = None,
+        shortlist_per_space: int = 8,
+        fused_shortlist: int = 12,
+        expand_chunks: int = 6,
+    ):
+        self.store = store
+        self.use_cross_encoder = (
+            settings.use_cross_encoder if use_cross_encoder is None else use_cross_encoder
+        )
+        self.use_vlm_rerank = use_vlm_rerank
+        self.spaces = spaces or [&quot;text&quot;, &quot;image&quot;, &quot;audio&quot;]
+        self.shortlist_per_space = shortlist_per_space</code></pre><p class="arch-path">fieldnote/retrieve/pipeline.py</p></div><div class="arch-panel" data-i="1" hidden><p class="arch-note">It reuses the vectors already in the index instead of encoding again.</p><pre><code>def rerank(
+    question: str,
+    candidates: list[ScoredChunk],
+    *,
+    top_k: int | None = None,
+    use_cross_encoder: bool = True,
+    use_joint: bool = True,
+    use_vlm: bool = False,
+    query_vectors: dict[str, np.ndarray] | None = None,
+    stored_vectors: dict[str, dict[str, np.ndarray]] | None = None,
+) -&gt; list[ScoredChunk]:
+    &quot;&quot;&quot;Rerank a fused candidate set and return the top-k, re-scored.
+
+    ``query_vectors`` and ``stored_vectors`` let the joint-space score reuse
+    the vectors that are already in the index. Re-encoding every candidate
+    picture on every question costs seconds on a CPU; dotting the stored
+    vector with the stored query vector costs microseconds.
+    &quot;&quot;&quot;
+    if not candidates:
+        return []</code></pre><p class="arch-path">fieldnote/retrieve/rerank.py</p></div><div class="arch-panel" data-i="2" hidden><p class="arch-note">Every answer carries the page, the box on the page and the audio span.</p><pre><code>def build_citation(cand: ScoredChunk) -&gt; Citation:
+    chunk = cand.chunk
+    return Citation(
+        chunk_id=chunk.chunk_id,
+        modality=chunk.modality,
+        source_id=chunk.source_id,
+        source_kind=chunk.source_kind,
+        doc_title=chunk.doc_title,
+        page=chunk.page,
+        snippet=(chunk.text or &quot;&quot;)[:400],
+        score=float(cand.rerank_score if cand.rerank_score is not None else cand.fused_score),
+        crop_path=chunk.crop_path,
+        page_image_path=chunk.page_image_path,
+        bbox=chunk.bbox,
+        audio_path=chunk.audio_path,
+        start_sec=chunk.start_sec,
+        end_sec=chunk.end_sec,</code></pre><p class="arch-path">fieldnote/answer/citations.py</p></div></div><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/fieldnote">View code</a></div></div>
   </div>
 </article><article class="station" id="w-orbitory" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-orbitory"><img src="cover-orbitory.svg" alt="Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: an industry map that zooms down to one company and keeps its sources beside each claim.</figcaption></figure><div class="views" role="group" aria-label="Orbitory screenshots" data-figure="#figure-orbitory" hidden><button type="button" aria-pressed="true" data-src="cover-orbitory.svg" data-alt="Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list.">Cover</button><button type="button" aria-pressed="false" data-src="orbitory-universe-720.webp" data-srcset="orbitory-universe-720.webp 720w, orbitory-universe.webp 1440w" data-alt="Real screenshot: Orbitory’s map of industries and companies.">Universe</button><button type="button" aria-pressed="false" data-src="orbitory-galaxy-720.webp" data-srcset="orbitory-galaxy-720.webp 720w, orbitory-galaxy.webp 1440w" data-alt="Real screenshot: a closer look at the financial technology industry.">Industry</button><button type="button" aria-pressed="false" data-src="orbitory-planet-720.webp" data-srcset="orbitory-planet-720.webp 720w, orbitory-planet.webp 1440w" data-alt="Real screenshot: a company page inside Orbitory.">Company</button></div><noscript><p class="stack"><a href="orbitory-galaxy.webp">Industry screenshot</a> <a href="orbitory-planet.webp">Company screenshot</a></p></noscript></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">03</span> Web product</p><h3>Orbitory</h3>
     <p>I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p><p class="station-proof"><span>an industry on one map</span><span>sources beside every claim</span><span>gaps left visible</span></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Choose an industry</li><li><b aria-hidden="true">02</b>Explore its companies</li><li><b aria-hidden="true">03</b>Read the sources</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I show sources next to claims and leave gaps visible when the data is missing.</p><p><b>My part:</b> I planned the company profiles, the map and how you move between them.</p></details>
-    <div class="station-link"><a class="button" href="https://orbitory-omega.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/orbitory">View code</a></div></div>
+    <div class="arch"><p class="arch-label">Architecture <span>· pick a part</span></p><div class="arch-parts" role="tablist" aria-label="Parts of this project"><button type="button" class="arch-part" role="tab" aria-selected="true" data-i="0">Schema</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="1">Login</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="2">Universe endpoint</button></div><div class="arch-panel" data-i="0"><p class="arch-note">A company is a row with research state, ownership and business model.</p><pre><code>model Company {
+  id               String         @id @default(cuid())
+  slug             String         @unique
+  name             String
+  description      String?
+  shortDescription String?
+  foundedAt        DateTime?
+  headquarters     String?
+  website          String?
+  logoUrl          String?
+  companyStatus    CompanyStatus  @default(UNKNOWN)
+  ownershipType    OwnershipType  @default(PRIVATE)
+  businessModel    BusinessModel  @default(OTHER)
+  researchStatus   ResearchStatus @default(UNRESEARCHED)
+  lastResearchedAt DateTime?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt</code></pre><p class="arch-path">prisma/schema.prisma</p></div><div class="arch-panel" data-i="1" hidden><p class="arch-note">Rate limited, origin checked, password compared against the hash.</p><pre><code>export async function POST(req: NextRequest) {
+  return handleApi(async () =&gt; {
+    assertTrustedOrigin(req);
+    enforceRate(`login:${clientIp(req)}`, 30, 600_000);
+    const body = await req.json().catch(() =&gt; null);
+    const parsed = loginSchema.safeParse(body);
+    if (!parsed.success) throw badRequest(&quot;Invalid login payload.&quot;);
+
+    const { identifier, password } = parsed.data;
+    if (process.env.NODE_ENV === &quot;production&quot; &amp;&amp; !(process.env.ORBITORY_ENABLE_LOCAL_DEMO === &quot;1&quot; &amp;&amp; [&quot;localhost&quot;, &quot;127.0.0.1&quot;, &quot;[::1]&quot;].includes(req.nextUrl.hostname)) &amp;&amp; [&quot;pm@orbitory.demo&quot;, &quot;pm_demo&quot;].includes(identifier.toLowerCase())) throw unauthorized(&quot;Invalid email/username or password.&quot;);
+    const user = await prisma.user.findFirst({
+      where: { OR: [{ email: identifier }, { username: identifier }] },
+    });
+    if (!user) throw unauthorized(&quot;Invalid email/username or password.&quot;);
+
+    const valid = await bcrypt.compare(password, user.passwordHash);
+    if (!valid) throw unauthorized(&quot;Invalid email/username or password.&quot;);
+
+    // create session via server module
+    const { createSession, sessionCookieOptions } = await import(&quot;@/server/session&quot;);
+    const { token, expiresAt } = await createSession(user.id, {</code></pre><p class="arch-path">src/app/api/auth/route.ts</p></div><div class="arch-panel" data-i="2" hidden><p class="arch-note">One endpoint returns the whole map the page draws.</p><pre><code>export async function GET() {
+  return handleApi(async () =&gt; {
+    const universe = await getUniverse();
+    return NextResponse.json(universe);
+  });
+}</code></pre><p class="arch-path">src/app/api/universe/route.ts</p></div></div><div class="station-link"><a class="button" href="https://orbitory-omega.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/orbitory">View code</a></div></div>
   </div>
 </article><article class="station" id="w-pathforge" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-pathforge"><img src="cover-pathforge.svg" alt="Cover illustration: a lesson card, a checked quiz and an open padlock with a progress bar." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a lesson, a quiz, then the next step unlocking.</figcaption></figure></div>
@@ -472,7 +687,70 @@ html.js .reveal.in{opacity:1;transform:none}
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">05</span> Web analytics</p><h3>TrackPulse</h3>
     <p>GitHub throws your traffic away after two weeks. I made a dashboard that keeps it, and shows who followed you or left.</p><p class="station-proof"><span>traffic kept past GitHub's <b>14-day</b> cutoff</span><span>health grade from <b>6</b> checks</span><span>follows matched by numeric ID</span></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Recharts</li><li>GitHub API</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Open a profile</li><li><b aria-hidden="true">02</b>Keep the history</li><li><b aria-hidden="true">03</b>See what changed</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> Nothing goes to a server. Your access token stays in your browser, and the archive is a file you download and keep.</p><p><b>My part:</b> I built the archive, the scoring and every screen. Each repo gets a health grade out of 100 from six checks, and a renamed handle is matched by GitHub's numeric ID, so it is not counted as one person leaving and a stranger arriving.</p></details>
-    <div class="station-link"><a class="button" href="https://git-trackpulse.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/Git-trackpulse">View code</a></div></div>
+    <div class="arch"><p class="arch-label">Architecture <span>· pick a part</span></p><div class="arch-parts" role="tablist" aria-label="Parts of this project"><button type="button" class="arch-part" role="tab" aria-selected="true" data-i="0">Snapshot diff</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="1">Health grade</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="2">GitHub sync</button></div><div class="arch-panel" data-i="0"><p class="arch-note">Two snapshots are compared by numeric id, so a rename is not a new person.</p><pre><code> */
+export function diffSnapshots(
+  previous: ProfileSnapshot | null,
+  current: ProfileSnapshot
+): AudienceEvent[] {
+  if (!previous) return [];
+  const events: AudienceEvent[] = [];
+  const ts = current.capturedAt;
+
+  // --- Followers diff (keyed by numeric ID) ---
+  const prevFollowers = new Map&lt;number, GitHubIdentity&gt;(
+    previous.followers.map((u) =&gt; [u.id, u])
+  );
+  const currFollowers = new Map&lt;number, GitHubIdentity&gt;(
+    current.followers.map((u) =&gt; [u.id, u])
+  );
+
+  for (const [id, user] of currFollowers) {
+    const old = prevFollowers.get(id);
+    if (!old) {
+      events.push({
+        id: `follow-${id}-${ts}`,
+        timestamp: ts,
+        type: &quot;followed&quot;,</code></pre><p class="arch-path">src/lib/snapshot-engine.ts</p></div><div class="arch-panel" data-i="1" hidden><p class="arch-note">Six checks, weighted, turned into an A to D grade.</p><pre><code>export function evaluateRepoHealth(repo: RepoSummary): RepoHealth {
+  const daysInactive = daysSince(repo.pushed_at);
+
+  const checks = [
+    {
+      key: &quot;description&quot;,
+      label: &quot;Description&quot;,
+      passed: Boolean(repo.description &amp;&amp; repo.description.trim().length &gt;= 12),
+      hint: &quot;Add a clear summary of what the repository solves.&quot;,
+    },
+    {
+      key: &quot;license&quot;,
+      label: &quot;License&quot;,
+      passed: Boolean(repo.license),
+      hint: &quot;Include an open-source license file (e.g., MIT, Apache-2.0).&quot;,
+    },
+    {
+      key: &quot;topics&quot;,
+      label: &quot;Topics&quot;,
+      passed: repo.topics.length &gt;= 2,
+      hint: &quot;Tag at least 2 discovery topics for GitHub search.&quot;,
+    },
+    {
+      key: &quot;homepage&quot;,
+      label: &quot;Live URL&quot;,</code></pre><p class="arch-path">src/lib/health.ts</p></div><div class="arch-panel" data-i="2" hidden><p class="arch-note">The username is validated before any GitHub call is made.</p><pre><code>export async function GET(req: NextRequest) {
+  const rawUsername = req.nextUrl.searchParams.get(&quot;username&quot;) ?? &quot;&quot;;
+  const parsed = querySchema.safeParse({ username: rawUsername });
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: &quot;Please enter a valid GitHub username (letters, numbers, hyphens).&quot; },
+      { status: 400 }
+    );
+  }
+
+  const username = parsed.data.username;
+  const userToken = req.headers.get(&quot;x-github-token&quot;)?.trim() || null;
+  const effectiveToken = userToken || process.env.GITHUB_TOKEN || null;
+  const headers = buildHeaders(effectiveToken);
+
+  const profileRes = await fetch(
+    `${GITHUB_API}/users/${encodeURIComponent(username)}`,</code></pre><p class="arch-path">src/app/api/github/sync/route.ts</p></div></div><div class="station-link"><a class="button" href="https://git-trackpulse.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/Git-trackpulse">View code</a></div></div>
   </div>
 </article><article class="station" id="w-insync" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-insync"><img src="cover-insync.svg" alt="Cover illustration: a call being listened to, an answer with a small diagram, and notes kept on the device." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a call being listened to, an answer with a diagram, and the notes kept on your own machine.</figcaption></figure></div>
@@ -918,4 +1196,50 @@ html.js .reveal.in{opacity:1;transform:none}
     onScroll();
   }
 })();</script>
+
+<script>
+/* ---------- shipping heatmap ---------- */
+(function () {
+  var HEAT = {"total": "849 contributions in the last year", "start": "2025-12-21", "end": "2026-12-19", "levels": "1111011011001101110011121111111001111111101110000000000011111011110100111011011111100011111000011000000000111111101111100101000111111101111011100001022000000011001011010111121102111210111101011101111000200000000011101111111111201120011111000100110001141014200010044101111001110012100000010111111111100111411011010000410111111011101121101101010011111011111111011100000004"};
+  var grid = document.getElementById('heat');
+  if (!grid) return;
+  var levels = HEAT.levels.split('');
+  var start = new Date(HEAT.start + 'T00:00:00Z');
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var frag = document.createDocumentFragment();
+  levels.forEach(function (l, i) {
+    var d = new Date(start.getTime() + i * 86400000);
+    var cell = document.createElement('i');
+    cell.setAttribute('data-l', l);
+    cell.title = d.getUTCDate() + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' \u00b7 ' + (l === '0' ? 'no commits' : 'commits');
+    frag.appendChild(cell);
+  });
+  grid.appendChild(frag);
+  grid.setAttribute('aria-label', 'Contribution calendar: ' + HEAT.total + ', ' + HEAT.start + ' to ' + HEAT.end);
+  var total = document.getElementById('heat-total');
+  if (total) total.textContent = (HEAT.total.match(/^\d+/) || [''])[0];
+})();
+
+/* ---------- clickable architecture ---------- */
+(function () {
+  var blocks = [].slice.call(document.querySelectorAll('.arch'));
+  blocks.forEach(function (block) {
+    var parts = [].slice.call(block.querySelectorAll('.arch-part'));
+    var panels = [].slice.call(block.querySelectorAll('.arch-panel'));
+    function pick(n) {
+      parts.forEach(function (b, i) { b.setAttribute('aria-selected', String(i === n)); });
+      panels.forEach(function (p, i) { p.hidden = i !== n; });
+    }
+    parts.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(i); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var n = (i + (e.key === 'ArrowRight' ? 1 : parts.length - 1)) % parts.length;
+        pick(n); parts[n].focus();
+      });
+    });
+  });
+})();
+</script>
 </body></html>
