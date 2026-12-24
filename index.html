@@ -594,6 +594,12 @@ html.quick header.top .rail.nav{width:100%;max-width:none;padding-inline:var(--g
 /* ---------- phone: stop the project card overflowing ---------- */
 @media (max-width:760px){
   .stations{grid-template-columns:minmax(0,1fr);min-width:0}
+  .station{grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:18px}
+  .station-visual{order:1}
+  .station-summary{order:2}
+  .station-actions{order:3}
+  .station-more{order:4}
+  .station-visual,.station-summary,.station-actions,.station-more{grid-column:1}
   .station{min-width:0;max-width:100%}
   .station-visual,.station-summary,.station-detail,.station-copy{min-width:0;max-width:100%}
   .station img,.project-media img,.station figure{max-width:100%;height:auto}
