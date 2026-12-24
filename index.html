@@ -469,14 +469,15 @@ body{font-size:17px;line-height:1.7}
 .arch-part[aria-selected='true']{border-color:rgba(111,227,189,.44);background:var(--accent-soft);color:var(--accent)}
 .arch-note{margin:0 0 10px;color:var(--sub);font-size:.88rem;line-height:1.6}
 .arch-panel[hidden]{display:none}
-.arch pre{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#06080b;overflow:auto;max-height:320px}
-.arch code{font:400 .74rem/1.65 var(--mono);color:#c7d2d9;white-space:pre;tab-size:2}
+.arch,.arch-panels,.arch-panel{min-width:0}
+.arch pre{margin:0;max-width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#06080b;overflow-x:hidden;overflow-y:auto;max-height:330px}
+.arch code{display:block;font:400 .74rem/1.7 var(--mono);color:#c7d2d9;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
 .arch-path{margin:10px 0 0;color:var(--quiet);font:400 .68rem/1.4 var(--mono);letter-spacing:.02em;word-break:break-all}
 @media (max-width:760px){
   body{font-size:17px}
   .chapter{padding-block:clamp(56px,12vw,88px)}
   .shipping-head{grid-template-columns:1fr;gap:14px}
-  .heat{min-width:560px;gap:3px}
+  .heat{min-width:520px;gap:3px;-webkit-overflow-scrolling:touch}
   .arch{padding:14px}
   .arch-part{min-height:40px;font-size:.84rem}
   .arch pre{max-height:260px;padding:12px}
