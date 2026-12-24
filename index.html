@@ -504,6 +504,90 @@ body{font-size:17px;line-height:1.7}
   .demo-load{min-height:46px;width:100%}
   .demo-frame iframe{height:460px}
 }
+
+/* ---------- 30-second view ---------- */
+.quick-toggle{margin-left:auto;min-height:36px;padding:0 14px;border:1px solid rgba(111,227,189,.34);border-radius:999px;background:var(--accent-soft);color:var(--accent);font:500 .63rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:border-color .16s,color .16s,background .16s}
+.quick-toggle:hover{border-color:rgba(111,227,189,.6);background:rgba(111,227,189,.14)}
+.quick-toggle[aria-pressed='true']{background:var(--paper);border-color:var(--paper);color:#05060a}
+.quick{display:flex;align-items:center;min-height:calc(100vh - 72px);padding:clamp(28px,6vw,72px) var(--gutter)}
+.quick[hidden]{display:none}
+.quick-inner{width:100%;max-width:760px;margin:0 auto}
+.quick .eyebrow{margin:0 0 18px}
+.quick h1{margin:0;font:600 clamp(2.4rem,6vw,3.6rem)/1.02 var(--head);letter-spacing:-.045em;color:var(--paper)}
+.quick-pitch{margin:18px 0 0;max-width:60ch;font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.6;color:var(--sub)}
+.quick-pitch b{color:var(--paper);font-weight:500}
+.quick-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}
+.quick-proof li{padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.024),rgba(255,255,255,0) 60%),var(--surface)}
+.quick-proof b{display:block;font:600 1.5rem/1.1 var(--head);letter-spacing:-.03em;color:var(--accent)}
+.quick-proof span{display:block;margin-top:7px;font-size:.9rem;line-height:1.45;color:var(--paper)}
+.quick-proof small{display:block;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font:400 .66rem/1.5 var(--mono);letter-spacing:.02em;color:var(--quiet)}
+.quick-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.quick-where{margin:20px 0 0;font:400 .72rem/1.7 var(--mono);letter-spacing:.02em;color:var(--quiet)}
+.quick-where a{color:var(--sub)}
+.quick-more{margin:18px 0 0}
+.linkish{padding:0;border:0;background:none;color:var(--accent);font:500 .78rem/1.5 var(--body);cursor:pointer}
+.linkish:hover{text-decoration:underline}
+
+/* ---------- live proof ---------- */
+.live{margin:12px 0 0;color:var(--quiet);font:400 .67rem/1.55 var(--mono);letter-spacing:.02em}
+.live b{color:var(--sub);font-weight:500}
+.live[data-source='live']::before{content:'';display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--accent);vertical-align:middle}
+.live[data-source='saved']::before{content:'';display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--quiet);vertical-align:middle}
+
+/* ---------- ask my work ---------- */
+.ask{margin:0 0 22px;padding:clamp(14px,2vw,22px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 60%),var(--surface)}
+.ask-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ask-head .eyebrow{margin:0}
+.ask-hint{margin:0;color:var(--quiet);font:400 .68rem/1.5 var(--mono);letter-spacing:.02em}
+.ask-field{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ask-field input{flex:1;min-width:0;min-height:46px;padding:0 14px;border:1px solid var(--line-2);border-radius:12px;background:#070a0d;color:var(--paper);font:400 .95rem/1 var(--body)}
+.ask-field input::placeholder{color:var(--quiet)}
+.ask-field input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ask-results{display:grid;gap:8px;margin-top:12px}
+.ask-results[hidden]{display:none}
+.ask-hit{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--paper);text-align:left;font:inherit;transition:border-color .16s,transform .16s}
+.ask-hit:hover{border-color:rgba(111,227,189,.4);transform:translateY(-1px)}
+.ask-hit .ask-name{display:flex;align-items:baseline;gap:8px;font:600 .92rem/1.3 var(--head);letter-spacing:-.015em}
+.ask-hit .ask-name i{font:500 .6rem/1 var(--mono);letter-spacing:.1em;color:var(--accent);font-style:normal}
+.ask-hit .ask-ev{margin:6px 0 0;color:var(--sub);font-size:.83rem;line-height:1.55}
+.ask-hit .ask-open{margin:8px 0 0;color:var(--quiet);font:500 .6rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ask-empty{margin:12px 0 0;color:var(--sub);font-size:.86rem;line-height:1.55}
+@media (max-width:760px){
+  .quick-toggle{min-height:40px;padding:0 10px;font-size:.58rem;letter-spacing:.06em}
+  .quick{min-height:0;padding:24px var(--gutter) 40px}
+  .quick-proof{grid-template-columns:1fr;gap:9px;margin-top:22px}
+  .quick-proof li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;padding:13px 14px}
+  .quick-proof b{grid-row:1;font-size:1.25rem}
+  .quick-proof span{grid-row:1;margin:0;font-size:.86rem}
+  .quick-proof small{grid-column:1/-1;margin-top:4px;padding-top:7px}
+  .quick-actions{gap:8px;margin-top:22px}
+  .quick-actions .button{flex:1 1 46%}
+  .ask-field input{min-height:48px;font-size:16px}
+  .ask-hit .ask-ev{font-size:.86rem}
+}
+html.quick main.rail>section:not(#quick){display:none!important}
+html.quick .mobile-bar{display:none!important}
+html.quick .route-nav{display:none!important}
+html.quick .nav-toggle{display:none!important}
+html.quick .progress{display:none!important}
+
+/* ---------- decode slot ---------- */
+.decode{margin:20px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.014)}
+.decode>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;color:var(--paper);font:500 .82rem/1.4 var(--body)}
+.decode>summary::-webkit-details-marker{display:none}
+.decode>summary::before{content:'\25b6';color:var(--accent);font-size:.6rem;line-height:1;transition:transform .18s var(--ease)}
+.decode[open]>summary::before{transform:rotate(90deg)}
+.decode>summary span{color:var(--quiet);font:400 .7rem/1.4 var(--mono);letter-spacing:.06em}
+.decode-body{margin-top:14px}
+.decode-script{margin:0;color:var(--sub);font-size:.98rem;line-height:1.7}
+.decode-script b{color:var(--paper);font-weight:500}
+.decode-slot{display:flex;align-items:center;gap:9px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--quiet);font:400 .68rem/1.5 var(--mono);letter-spacing:.02em}
+.decode-slot::before{content:'';width:7px;height:7px;border-radius:50%;border:1px solid var(--quiet)}
+@media (max-width:760px){
+  .decode{padding:14px}
+  .decode>summary{min-height:44px;font-size:.88rem}
+  .decode-script{font-size:1rem}
+}
 </style><script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunjan Jain","jobTitle":"Gen AI Developer","url":"https://gunjannnn30.github.io/","image":"https://gunjannnn30.github.io/portrait.jpg","email":"mailto:gunjan.workbusiness@gmail.com","description":"Gen AI developer building search that cites its source and guardrails that keep AI agents inside the rules.","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Graphic Era"},"sameAs":["https://github.com/Gunjannnn30","https://gunjannnn30.substack.com/","https://www.instagram.com/gunjan.decodes"],"knowsAbout":["Retrieval-augmented generation","LLM evaluation","AI agent guardrails","Python","FastAPI","Next.js","PostgreSQL"]}</script>
 </head><body>
@@ -511,8 +595,8 @@ body{font-size:17px;line-height:1.7}
 
 <a class="button skip" href="#main">Skip to content</a>
 <header class="top"><div class="rail nav"><a class="brand" href="#origin"><span class="monogram" aria-hidden="true">GJ</span>Gunjan Jain</a>
-<nav class="route-nav" id="top-nav" aria-label="Portfolio stops"><a href="#origin">Start</a><a href="#worlds">Projects</a><a href="#orbit">Experience</a><a href="#channels">Writing</a><a href="#signal">Contact</a><a class="nav-resume" href="Gunjan_Jain_Resume.pdf">Résumé ↗</a><a class="nav-email" href="mailto:gunjan.workbusiness@gmail.com?subject=Role%20at%20your%20team">Email me</a></nav><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="top-nav" aria-label="Open menu"><span></span></button></div><div class="progress" aria-hidden="true"></div></header>
-<main id="main" class="rail">
+<button class="quick-toggle" id="quick-toggle" type="button" aria-pressed="false" aria-controls="quick">30-second view</button><nav class="route-nav" id="top-nav" aria-label="Portfolio stops"><a href="#origin">Start</a><a href="#worlds">Projects</a><a href="#orbit">Experience</a><a href="#channels">Writing</a><a href="#signal">Contact</a><a class="nav-resume" href="Gunjan_Jain_Resume.pdf">Résumé ↗</a><a class="nav-email" href="mailto:gunjan.workbusiness@gmail.com?subject=Role%20at%20your%20team">Email me</a></nav><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="top-nav" aria-label="Open menu"><span></span></button></div><div class="progress" aria-hidden="true"></div></header>
+<main id="main" class="rail"><section class="quick" id="quick" hidden aria-labelledby="quick-name"><div class="quick-inner"><p class="eyebrow">30-second view</p><h1 id="quick-name">Gunjan Jain</h1><p class="quick-pitch"><b>Gen AI developer.</b> I build search that answers from your own documents and shows where each answer came from, and guardrails that keep an AI agent inside the rules. Graduating June 2027.</p><ul class="quick-proof"><li><b>100%</b><span>on a 40-question test</span><small>Fieldnote · against a 60% caption-only baseline</small></li><li><b>124</b><span>backend tests passing</span><small>SentinelAI · 84% coverage of the app</small></li><li><b>45s → 8s</b><span>rerank time</span><small>Document Search · 59 tests holding the pipeline</small></li></ul><div class="quick-actions"><a class="button primary" href="Gunjan_Jain_Resume.pdf">Open résumé (PDF) ↗</a><a class="button" href="mailto:gunjan.workbusiness@gmail.com?subject=Role%20at%20your%20team">Email me</a><a class="button" href="https://github.com/Gunjannnn30">GitHub ↗</a></div><p class="quick-where">Dehradun, India · open to jobs and internships · can start now<br><a href="mailto:gunjan.workbusiness@gmail.com">gunjan.workbusiness@gmail.com</a></p><p class="quick-more"><button type="button" class="linkish" id="quick-full">See all 13 projects on the full site →</button></p></div></section>
 <section class="hero" id="origin">
 <div class="hero-orbits" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none"><g class="ring"><ellipse cx="200" cy="200" rx="176" ry="70" stroke="#3f6d72" stroke-width="1.2" stroke-dasharray="4 7"/><circle cx="376" cy="200" r="4.5" fill="#a4f6d7"/></g><g class="ring b"><ellipse cx="200" cy="200" rx="132" ry="132" stroke="#315a63" stroke-width="1" stroke-dasharray="3 9"/><circle cx="200" cy="68" r="3.4" fill="#84acd5"/></g><g class="ring c"><ellipse cx="200" cy="200" rx="88" ry="34" stroke="#4d7f74" stroke-width="1.2" stroke-dasharray="5 6"/><circle cx="288" cy="200" r="5" fill="#a4f6d7"/></g><circle cx="200" cy="200" r="26" fill="#123039" stroke="#578b80" stroke-width="1.4"/><circle cx="200" cy="200" r="9" fill="#a4f6d7" opacity=".85"/></svg></div>
 <div class="hero-content"><p class="eyebrow"><span class="point"></span> 01 / PORTFOLIO</p><h1>Gunjan Jain</h1><p class="roles">Gen AI Developer</p>
@@ -528,10 +612,10 @@ body{font-size:17px;line-height:1.7}
 <li><b>Web and data</b>I build the screens, store the data and test the paths you rely on.<span>TypeScript · Next.js · PostgreSQL · Prisma · pytest</span></li>
 </ul></aside></section>
 <section class="shipping" id="shipping" aria-labelledby="shipping-title"><div class="shipping-head"><div><p class="eyebrow">Shipping proof</p><h2 id="shipping-title"><span id="heat-total">849</span> contributions in the last year</h2></div><p>Read from my GitHub on 25 Dec 2026. Each column is a week and each square a day; brighter means more work that day.</p></div><div class="heat-wrap"><div class="heat" id="heat" role="img" aria-label="Contribution calendar from December 2025 to December 2026"></div></div><p class="heat-legend" aria-hidden="true"><span>Less</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>More</span></p></section><section class="chapter" id="worlds"><div class="chapter-head"><div><p class="eyebrow"><span class="num">02</span> / Projects</p><h2>See <span>the work.</span></h2></div><p>Most of this is Gen AI work: search that cites its source, and rules for what an agent may do. Each stop shows what I made and the choice behind it.</p></div>
-<div class="panel"><div class="diagram-toolbar" id="diagram-toolbar" hidden><span>PROJECT TOUR</span><div class="toolbar-actions"><button type="button" id="explorer-toggle" class="diagram-mode explorer-toggle" aria-pressed="false" aria-controls="explorer-grid">See all 13</button><button type="button" id="diagram-mode" class="diagram-mode" aria-pressed="false">Compact view</button></div></div><div id="station-tabs" class="station-tabs" role="tablist" aria-label="Choose a project" hidden></div><div class="station-picker" hidden><label class="skip" for="project-picker" style="position:absolute;left:-9999px">Choose a project</label><select id="project-picker"></select><span class="picker-count" id="picker-count" aria-hidden="true"></span></div><div class="tour-meter" id="tour-meter" hidden><p class="tour-count"><b id="explored-count">0</b> of <span id="explored-total">13</span> explored</p><ol class="tour-dots" id="tour-dots" aria-hidden="true"></ol><button type="button" class="tour-next" id="tour-next">Next unseen →</button></div><div class="explorer-grid" id="explorer-grid" hidden></div><div class="stations"><article class="station" id="w-rag" tabindex="-1">
+<section class="ask" id="ask" aria-labelledby="ask-label"><div class="ask-head"><p class="eyebrow" id="ask-label">Ask my work</p><p class="ask-hint">Try: RAG · tests · Postgres · voice · deploy</p></div><div class="ask-field"><input id="ask-input" type="search" autocomplete="off" spellcheck="false" placeholder="has she done RAG?" aria-describedby="ask-hint-text" aria-controls="ask-results"><span class="skip" id="ask-hint-text" hidden>A search over her projects and their READMEs</span></div><div class="ask-results" id="ask-results" role="status" aria-live="polite" hidden></div><noscript><p class="ask-empty">Search needs JavaScript. All thirteen projects are listed below anyway.</p></noscript></section><div class="panel"><div class="diagram-toolbar" id="diagram-toolbar" hidden><span>PROJECT TOUR</span><div class="toolbar-actions"><button type="button" id="explorer-toggle" class="diagram-mode explorer-toggle" aria-pressed="false" aria-controls="explorer-grid">See all 13</button><button type="button" id="diagram-mode" class="diagram-mode" aria-pressed="false">Compact view</button></div></div><div id="station-tabs" class="station-tabs" role="tablist" aria-label="Choose a project" hidden></div><div class="station-picker" hidden><label class="skip" for="project-picker" style="position:absolute;left:-9999px">Choose a project</label><select id="project-picker"></select><span class="picker-count" id="picker-count" aria-hidden="true"></span></div><div class="tour-meter" id="tour-meter" hidden><p class="tour-count"><b id="explored-count">0</b> of <span id="explored-total">13</span> explored</p><ol class="tour-dots" id="tour-dots" aria-hidden="true"></ol><button type="button" class="tour-next" id="tour-next">Next unseen →</button></div><div class="explorer-grid" id="explorer-grid" hidden></div><div class="stations"><article class="station" id="w-rag" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-rag"><img src="cover-rag.svg" alt="Cover illustration: stacked pages turning into passages, then an answer card with a numbered citation." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: your files become passages, and every answer carries its source.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">01</span> Gen AI search</p><h3>Document Search</h3>
-    <p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p><p class="station-proof"><span><b>59 tests</b> hold the pipeline</span><span>rerank <b>45s → 8s</b></span><span>weak answers refused</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Find useful passages</li><li><b aria-hidden="true">03</b>Check the answer</li></ol></div>
+    <p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p><p class="station-proof"><span><b>59 tests</b> hold the pipeline</span><span>rerank <b>45s → 8s</b></span><span>weak answers refused</span></p><p class="live" data-repo="RAG-Pipeline-Hybrid-Search"></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Find useful passages</li><li><b aria-hidden="true">03</b>Check the answer</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I match both exact words and meaning, then check each answer against the source. If there is not enough proof, the tool says so.</p><p><b>My part:</b> I designed the search, tests and checks for weak answers. Rerank time fell from about 45s to about 8s once the 20 candidates were scored on 6 parallel threads, answers under 0.30 confidence are refused rather than guessed, and 59 tests hold the pipeline.</p></details>
     <p class="demo-plain">No hosted demo. This one runs on your own machine with your own files.</p><div class="arch"><p class="arch-label">Architecture <span>· pick a part</span></p><div class="arch-parts" role="tablist" aria-label="Parts of this project"><button type="button" class="arch-part" role="tab" aria-selected="true" data-i="0">Hybrid retrieval</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="1">Rank fusion</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="2">Reranker</button></div><div class="arch-panel" data-i="0"><p class="arch-note">Dense vectors and BM25 keyword search run at the same time, then fuse.</p><pre><code>def retrieve(
     self, query: str, use_reranker: bool | None = None
@@ -585,12 +669,12 @@ body{font-size:17px;line-height:1.7}
     return [
         RetrievalResult(
             chunk_id=c.chunk_id,
-            content=c.content,</code></pre><p class="arch-path">src/retrieval/reranker.py</p></div></div><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">View code</a></div></div>
+            content=c.content,</code></pre><p class="arch-path">src/retrieval/reranker.py</p></div></div><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">I wanted answers from my own files that I could check. So two searches run at once, one by meaning and one by exact words, then the best passages are scored again. Every answer shows the passage it came from.</p><p class="decode-slot" data-audio="decode-rag.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">View code</a></div></div>
   </div>
 </article><article class="station" id="w-fieldnote" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-fieldnote"><img src="cover-fieldnote.svg" alt="Cover illustration: a search box over manual, photo and call tiles, feeding an answer card with a page reference." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: one question, three sources, and the page that proves the answer.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">02</span> Gen AI search</p><h3>Fieldnote</h3>
-    <p>If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p><p class="station-proof"><span><b>100%</b> on a 40-question test</span><span>caption-only baseline <b>60%</b></span><span>every answer shows its crop</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>CLIP</li><li>CLAP</li><li>Whisper</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Search three sources</li><li><b aria-hidden="true">03</b>Show the proof</li></ol></div>
+    <p>If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p><p class="station-proof"><span><b>100%</b> on a 40-question test</span><span>caption-only baseline <b>60%</b></span><span>every answer shows its crop</span></p><p class="live" data-repo="fieldnote"></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>CLIP</li><li>CLAP</li><li>Whisper</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Ask a question</li><li><b aria-hidden="true">02</b>Search three sources</li><li><b aria-hidden="true">03</b>Show the proof</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I show the original page and the exact part of the image that supports the answer.</p><p><b>My part:</b> I built the search across all three kinds of sources and designed how the answer cites them. On its 40-question evaluation it answered 100% correctly, where a caption-only baseline managed 60%, and every answer comes back with the crop it was read from.</p></details>
     <p class="demo-plain">No hosted demo. It runs locally over manuals, photos and call notes you point it at.</p><div class="arch"><p class="arch-label">Architecture <span>· pick a part</span></p><div class="arch-parts" role="tablist" aria-label="Parts of this project"><button type="button" class="arch-part" role="tab" aria-selected="true" data-i="0">Three spaces, one search</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="1">Rerank without re-encoding</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="2">Citation with the crop</button></div><div class="arch-panel" data-i="0"><p class="arch-note">Text, images and audio are searched in parallel and fused once.</p><pre><code>class Retriever:
     &quot;&quot;&quot;Parallel multi-space search with late fusion and cross-encoder reranking.&quot;&quot;&quot;
@@ -647,12 +731,12 @@ body{font-size:17px;line-height:1.7}
         bbox=chunk.bbox,
         audio_path=chunk.audio_path,
         start_sec=chunk.start_sec,
-        end_sec=chunk.end_sec,</code></pre><p class="arch-path">fieldnote/answer/citations.py</p></div></div><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/fieldnote">View code</a></div></div>
+        end_sec=chunk.end_sec,</code></pre><p class="arch-path">fieldnote/answer/citations.py</p></div></div><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">A technician on a roof does not need a document, they need the right diagram. So I search manuals, photos and call notes together, and show the crop the answer was read from. On forty questions it got every one right, against sixty percent for captions alone.</p><p class="decode-slot" data-audio="decode-fieldnote.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/fieldnote">View code</a></div></div>
   </div>
 </article><article class="station" id="w-orbitory" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-orbitory"><img src="cover-orbitory.svg" alt="Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: an industry map that zooms down to one company and keeps its sources beside each claim.</figcaption></figure><div class="views" role="group" aria-label="Orbitory screenshots" data-figure="#figure-orbitory" hidden><button type="button" aria-pressed="true" data-src="cover-orbitory.svg" data-alt="Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list.">Cover</button><button type="button" aria-pressed="false" data-src="orbitory-universe-720.webp" data-srcset="orbitory-universe-720.webp 720w, orbitory-universe.webp 1440w" data-alt="Real screenshot: Orbitory’s map of industries and companies.">Universe</button><button type="button" aria-pressed="false" data-src="orbitory-galaxy-720.webp" data-srcset="orbitory-galaxy-720.webp 720w, orbitory-galaxy.webp 1440w" data-alt="Real screenshot: a closer look at the financial technology industry.">Industry</button><button type="button" aria-pressed="false" data-src="orbitory-planet-720.webp" data-srcset="orbitory-planet-720.webp 720w, orbitory-planet.webp 1440w" data-alt="Real screenshot: a company page inside Orbitory.">Company</button></div><noscript><p class="stack"><a href="orbitory-galaxy.webp">Industry screenshot</a> <a href="orbitory-planet.webp">Company screenshot</a></p></noscript></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">03</span> Web product</p><h3>Orbitory</h3>
-    <p>I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p><p class="station-proof"><span>an industry on one map</span><span>sources beside every claim</span><span>gaps left visible</span></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Choose an industry</li><li><b aria-hidden="true">02</b>Explore its companies</li><li><b aria-hidden="true">03</b>Read the sources</li></ol></div>
+    <p>I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p><p class="station-proof"><span>an industry on one map</span><span>sources beside every claim</span><span>gaps left visible</span></p><p class="live" data-repo="orbitory"></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Choose an industry</li><li><b aria-hidden="true">02</b>Explore its companies</li><li><b aria-hidden="true">03</b>Read the sources</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I show sources next to claims and leave gaps visible when the data is missing.</p><p><b>My part:</b> I planned the company profiles, the map and how you move between them.</p></details>
     <p class="demo-plain"><b>Live demo:</b> Orbitory blocks being shown inside another page, so it opens in a new tab. <a href="https://orbitory-omega.vercel.app" target="_blank" rel="noopener">Open it \u2197</a></p><div class="arch"><p class="arch-label">Architecture <span>· pick a part</span></p><div class="arch-parts" role="tablist" aria-label="Parts of this project"><button type="button" class="arch-part" role="tab" aria-selected="true" data-i="0">Schema</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="1">Login</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="2">Universe endpoint</button></div><div class="arch-panel" data-i="0"><p class="arch-note">A company is a row with research state, ownership and business model.</p><pre><code>model Company {
   id               String         @id @default(cuid())
@@ -695,19 +779,19 @@ body{font-size:17px;line-height:1.7}
     const universe = await getUniverse();
     return NextResponse.json(universe);
   });
-}</code></pre><p class="arch-path">src/app/api/universe/route.ts</p></div></div><div class="station-link"><a class="button" href="https://orbitory-omega.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/orbitory">View code</a></div></div>
+}</code></pre><p class="arch-path">src/app/api/universe/route.ts</p></div></div><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">Orbitory is a map of companies, so you can see how an industry fits together and then zoom into one business. Every claim sits next to its source, and gaps stay visible instead of being filled in.</p><p class="decode-slot" data-audio="decode-orbitory.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://orbitory-omega.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/orbitory">View code</a></div></div>
   </div>
 </article><article class="station" id="w-pathforge" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-pathforge"><img src="cover-pathforge.svg" alt="Cover illustration: a lesson card, a checked quiz and an open padlock with a progress bar." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a lesson, a quiz, then the next step unlocking.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">04</span> Learning design</p><h3>Pathforge</h3>
-    <p>I made a learning game where you unlock the next step by showing what you learned, not by clicking through a lesson.</p><p class="station-proof"><span>next step unlocks only after a correct answer</span><span>lessons, quizzes and notes in one wiki</span></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Read a lesson</li><li><b aria-hidden="true">02</b>Try a quiz</li><li><b aria-hidden="true">03</b>Unlock more</li></ol></div>
+    <p>I made a learning game where you unlock the next step by showing what you learned, not by clicking through a lesson.</p><p class="station-proof"><span>next step unlocks only after a correct answer</span><span>lessons, quizzes and notes in one wiki</span></p><p class="live" data-repo="pathforge"></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Read a lesson</li><li><b aria-hidden="true">02</b>Try a quiz</li><li><b aria-hidden="true">03</b>Unlock more</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> The site checks your answer before it gives you points. The wiki puts lessons, quizzes and your notes in one place.</p><p><b>My part:</b> I worked on the learning rules, quests, points and launch.</p></details>
-    <p class="demo-plain"><b>Live demo:</b> Pathforge blocks being shown inside another page, so it opens in a new tab. <a href="https://pathforge-orcin.vercel.app" target="_blank" rel="noopener">Open it \u2197</a></p><div class="station-link"><a class="button" href="https://pathforge-orcin.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/pathforge">View code</a></div></div>
+    <p class="demo-plain"><b>Live demo:</b> Pathforge blocks being shown inside another page, so it opens in a new tab. <a href="https://pathforge-orcin.vercel.app" target="_blank" rel="noopener">Open it \u2197</a></p><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">Pathforge is a learning game where you cannot skip ahead. You read a lesson, answer a question, and only then does the next step open. The wiki behind it holds 837 questions across 221 entries.</p><p class="decode-slot" data-audio="decode-pathforge.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://pathforge-orcin.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/pathforge">View code</a></div></div>
   </div>
 </article><article class="station" id="w-trackpulse" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-trackpulse"><img src="cover-trackpulse.svg" alt="Cover illustration: a small dashboard with a rising traffic line, a health grade and a list of people who followed or left." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: two weeks of traffic kept, and a note of who came and who left.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">05</span> Web analytics</p><h3>TrackPulse</h3>
-    <p>GitHub throws your traffic away after two weeks. I made a dashboard that keeps it, and shows who followed you or left.</p><p class="station-proof"><span>traffic kept past GitHub's <b>14-day</b> cutoff</span><span>health grade from <b>6</b> checks</span><span>follows matched by numeric ID</span></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Recharts</li><li>GitHub API</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Open a profile</li><li><b aria-hidden="true">02</b>Keep the history</li><li><b aria-hidden="true">03</b>See what changed</li></ol></div>
+    <p>GitHub throws your traffic away after two weeks. I made a dashboard that keeps it, and shows who followed you or left.</p><p class="station-proof"><span>traffic kept past GitHub's <b>14-day</b> cutoff</span><span>health grade from <b>6</b> checks</span><span>follows matched by numeric ID</span></p><p class="live" data-repo="Git-trackpulse"></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Recharts</li><li>GitHub API</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Open a profile</li><li><b aria-hidden="true">02</b>Keep the history</li><li><b aria-hidden="true">03</b>See what changed</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> Nothing goes to a server. Your access token stays in your browser, and the archive is a file you download and keep.</p><p><b>My part:</b> I built the archive, the scoring and every screen. Each repo gets a health grade out of 100 from six checks, and a renamed handle is matched by GitHub's numeric ID, so it is not counted as one person leaving and a stranger arriving.</p></details>
     <div class="demo" data-src="https://git-trackpulse.vercel.app"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://git-trackpulse.vercel.app" target="_blank" rel="noopener">Open TrackPulse dashboard in a new tab \u2197</a></p></div><div class="arch"><p class="arch-label">Architecture <span>· pick a part</span></p><div class="arch-parts" role="tablist" aria-label="Parts of this project"><button type="button" class="arch-part" role="tab" aria-selected="true" data-i="0">Snapshot diff</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="1">Health grade</button><button type="button" class="arch-part" role="tab" aria-selected="false" data-i="2">GitHub sync</button></div><div class="arch-panel" data-i="0"><p class="arch-note">Two snapshots are compared by numeric id, so a rename is not a new person.</p><pre><code> */
 export function diffSnapshots(
@@ -772,63 +856,63 @@ export function diffSnapshots(
   const headers = buildHeaders(effectiveToken);
 
   const profileRes = await fetch(
-    `${GITHUB_API}/users/${encodeURIComponent(username)}`,</code></pre><p class="arch-path">src/app/api/github/sync/route.ts</p></div></div><div class="station-link"><a class="button" href="https://git-trackpulse.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/Git-trackpulse">View code</a></div></div>
+    `${GITHUB_API}/users/${encodeURIComponent(username)}`,</code></pre><p class="arch-path">src/app/api/github/sync/route.ts</p></div></div><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">GitHub deletes your traffic after two weeks, so I snapshot it every day and keep the history. Then I diff the snapshots, which is how you see who followed you and who left.</p><p class="decode-slot" data-audio="decode-trackpulse.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://git-trackpulse.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/Git-trackpulse">View code</a></div></div>
   </div>
 </article><article class="station" id="w-insync" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-insync"><img src="cover-insync.svg" alt="Cover illustration: a call being listened to, an answer with a small diagram, and notes kept on the device." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a call being listened to, an answer with a diagram, and the notes kept on your own machine.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">06</span> AI copilot</p><h3>InSync</h3>
-    <p>A copilot that listens to a call and answers while it happens. Your notes never leave your laptop.</p><p class="station-proof"><span>live transcript</span><span>answers draw a diagram</span><span>notes stay in your browser</span></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Mermaid</li><li>Web Speech</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Listen to the call</li><li><b aria-hidden="true">02</b>Answer with proof</li><li><b aria-hidden="true">03</b>Keep the notes</li></ol></div>
+    <p>A copilot that listens to a call and answers while it happens. Your notes never leave your laptop.</p><p class="station-proof"><span>live transcript</span><span>answers draw a diagram</span><span>notes stay in your browser</span></p><p class="live" data-repo="insync-ai-copilot"></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Mermaid</li><li>Web Speech</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Listen to the call</li><li><b aria-hidden="true">02</b>Answer with proof</li><li><b aria-hidden="true">03</b>Keep the notes</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> Nothing goes to a server. Your key, the transcript and the notes stay in your browser, and no bot joins the meeting.</p><p><b>My part:</b> I built the live transcript, the small window that floats over other apps, answers that draw a diagram, and a search that reads your own files. It runs on your own key or a local model.</p></details>
-    <p class="demo-plain"><b>Live demo:</b> InSync blocks being shown inside another page, so it opens in a new tab. <a href="https://insync-ai-copilot.vercel.app" target="_blank" rel="noopener">Open it \u2197</a></p><div class="station-link"><a class="button" href="https://insync-ai-copilot.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/insync-ai-copilot">View code</a></div></div>
+    <p class="demo-plain"><b>Live demo:</b> InSync blocks being shown inside another page, so it opens in a new tab. <a href="https://insync-ai-copilot.vercel.app" target="_blank" rel="noopener">Open it \u2197</a></p><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">InSync listens to a call and answers while it is happening, then draws the answer as a diagram. Your key, the transcript and the notes never leave your browser.</p><p class="decode-slot" data-audio="decode-insync.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://insync-ai-copilot.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/insync-ai-copilot">View code</a></div></div>
   </div>
 </article><article class="station" id="w-composio" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-composio"><img src="cover-composio.svg" alt="Cover illustration: a grid of app tiles, some allowed and some locked, under a magnifier." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: 100 apps checked for what an assistant can actually reach.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">07</span> AI research</p><h3>100 Apps Research</h3>
-    <p>I researched 100 apps to find out which ones an AI assistant can connect to, and what gets in the way.</p><p class="station-proof"><span><b>100</b> apps checked</span><span><b>15</b> verified by hand</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>Public documentation</li><li>Manual checks</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Find the docs</li><li><b aria-hidden="true">02</b>Check who gets access</li><li><b aria-hidden="true">03</b>Verify a sample</li></ol></div>
+    <p>I researched 100 apps to find out which ones an AI assistant can connect to, and what gets in the way.</p><p class="station-proof"><span><b>100</b> apps checked</span><span><b>15</b> verified by hand</span></p><p class="live" data-repo="composio-app-research"></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>Public documentation</li><li>Manual checks</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Find the docs</li><li><b aria-hidden="true">02</b>Check who gets access</li><li><b aria-hidden="true">03</b>Verify a sample</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> When the first run guessed too often, I switched to finding official docs and checking them against other pages.</p><p><b>My part:</b> I designed the research, checked a sample of 15 apps by hand and wrote up what went wrong.</p></details>
-    <div class="demo" data-src="https://gunjannnn30.github.io/composio-app-research/"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://gunjannnn30.github.io/composio-app-research/" target="_blank" rel="noopener">Open 100 Apps research page in a new tab \u2197</a></p></div><div class="station-link"><a class="button" href="https://gunjannnn30.github.io/composio-app-research/">Case study</a><a class="button" href="https://github.com/Gunjannnn30/composio-app-research">View code</a></div></div>
+    <div class="demo" data-src="https://gunjannnn30.github.io/composio-app-research/"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://gunjannnn30.github.io/composio-app-research/" target="_blank" rel="noopener">Open 100 Apps research page in a new tab \u2197</a></p></div><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">I checked a hundred apps to see which ones an AI assistant can actually connect to. It comes down to three things: how you sign in, whether you can get access, and whether a real API exists behind the marketing page.</p><p class="decode-slot" data-audio="decode-100apps.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://gunjannnn30.github.io/composio-app-research/">Case study</a><a class="button" href="https://github.com/Gunjannnn30/composio-app-research">View code</a></div></div>
   </div>
 </article><article class="station" id="w-skill2career" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-skill2career"><img src="cover-skill2career.svg" alt="Cover illustration: skill chips pointing to role cards and a rising plan line." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: skills in, roles out, then a plan for what to learn.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">08</span> Gen AI tool</p><h3>Skill2Career</h3>
-    <p>I made a tool that turns your skills or résumé into a list of roles to explore and a plan for what to learn next.</p><p class="station-proof"><span>keeps matching with the model down</span><span><b>30</b> skills, <b>4</b> role templates</span><span>second model after <b>1.5s</b></span></p><ul class="stack" aria-label="Tools used"><li>JavaScript</li><li>React</li><li>Node.js</li><li>MongoDB</li><li>Gemini</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Add your skills</li><li><b aria-hidden="true">02</b>Find related roles</li><li><b aria-hidden="true">03</b>Plan what to learn</li></ol></div>
+    <p>I made a tool that turns your skills or résumé into a list of roles to explore and a plan for what to learn next.</p><p class="station-proof"><span>keeps matching with the model down</span><span><b>30</b> skills, <b>4</b> role templates</span><span>second model after <b>1.5s</b></span></p><p class="live" data-repo="skill2career-engine"></p><ul class="stack" aria-label="Tools used"><li>JavaScript</li><li>React</li><li>Node.js</li><li>MongoDB</li><li>Gemini</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Add your skills</li><li><b aria-hidden="true">02</b>Find related roles</li><li><b aria-hidden="true">03</b>Plan what to learn</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> If the AI is down, the app still compares your skills with role requirements.</p><p><b>My part:</b> I worked on role matching, learning plans and the backup method. When the model is unavailable it keeps matching: 30 skills and 4 role templates carry the fallback, and a second model takes over after 1.5s.</p></details>
-    <div class="demo" data-src="https://skill2career-frontend.vercel.app/"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://skill2career-frontend.vercel.app/" target="_blank" rel="noopener">Open Skill2Career app in a new tab \u2197</a></p></div><div class="station-link"><a class="button" href="https://skill2career-frontend.vercel.app/">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/skill2career-engine">View code</a></div></div>
+    <div class="demo" data-src="https://skill2career-frontend.vercel.app/"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://skill2career-frontend.vercel.app/" target="_blank" rel="noopener">Open Skill2Career app in a new tab \u2197</a></p></div><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">Skill2Career takes your skills or your resume and tells you which roles you are closest to, what you are missing, and what to learn next.</p><p class="decode-slot" data-audio="decode-skill2career.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://skill2career-frontend.vercel.app/">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/skill2career-engine">View code</a></div></div>
   </div>
 </article><article class="station" id="w-sentinelai" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-sentinelai"><img src="cover-sentinelai.svg" alt="Cover illustration: an app request passing through a shield, with allow and block outcomes and a decision log." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a request checked against rules before it reaches the model.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">09</span> AI safety</p><h3>SentinelAI</h3>
-    <p>I built a checkpoint that decides what an app may send to a model, what gets blanked out, and which model answers, and keeps a record you can check for edits.</p><p class="station-proof"><span>rules, redaction and routing</span><span>a log you can check for edits</span><span>stops if a check cannot run</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Alembic</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>App makes a request</li><li><b aria-hidden="true">02</b>Check the rules</li><li><b aria-hidden="true">03</b>Record the decision</li></ol></div>
+    <p>I built a checkpoint that decides what an app may send to a model, what gets blanked out, and which model answers, and keeps a record you can check for edits.</p><p class="station-proof"><span>rules, redaction and routing</span><span>a log you can check for edits</span><span>stops if a check cannot run</span></p><p class="live" data-repo="sentinelai"></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Alembic</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>App makes a request</li><li><b aria-hidden="true">02</b>Check the rules</li><li><b aria-hidden="true">03</b>Record the decision</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> If a check cannot run, the request stops rather than going through. Every decision is written down, and the log shows if anyone edited it afterwards.</p><p><b>My part:</b> I built the rules, the model routing, the decision log and the screen for reviewing it.</p></details>
-    <div class="demo" data-src="https://sentinelai-iota-swart.vercel.app"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://sentinelai-iota-swart.vercel.app" target="_blank" rel="noopener">Open SentinelAI console in a new tab \u2197</a></p></div><div class="station-link"><a class="button" href="https://sentinelai-iota-swart.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/sentinelai">View code</a></div></div>
+    <div class="demo" data-src="https://sentinelai-iota-swart.vercel.app"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://sentinelai-iota-swart.vercel.app" target="_blank" rel="noopener">Open SentinelAI console in a new tab \u2197</a></p></div><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">SentinelAI sits between an app and a model. It masks personal data before anything is sent, blocks what policy says is out of bounds, picks which model answers, and keeps a log you can verify.</p><p class="decode-slot" data-audio="decode-sentinelai.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://sentinelai-iota-swart.vercel.app">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/sentinelai">View code</a></div></div>
   </div>
 </article><article class="station" id="w-mcp" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-mcp"><img src="cover-mcp.svg" alt="Cover illustration: an assistant sending a tool call through a policy shield into allow, warn and block rows." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a tool call checked, then allowed, warned or blocked.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">10</span> Agent guardrails</p><h3>MCP Security Gateway</h3>
-    <p>For my college project, I built a checkpoint for AI assistants that use other tools.</p><p class="station-proof"><span>rules plus anomaly flags</span><span>allow, warn or block every call</span></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>MCP</li><li>Isolation Forest</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Assistant asks</li><li><b aria-hidden="true">02</b>Check the call</li><li><b aria-hidden="true">03</b>Allow, warn or block</li></ol></div>
+    <p>For my college project, I built a checkpoint for AI assistants that use other tools.</p><p class="station-proof"><span>rules plus anomaly flags</span><span>allow, warn or block every call</span></p><p class="live" data-repo="mcp-security-gateway"></p><ul class="stack" aria-label="Tools used"><li>Python</li><li>MCP</li><li>Isolation Forest</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Assistant asks</li><li><b aria-hidden="true">02</b>Check the call</li><li><b aria-hidden="true">03</b>Allow, warn or block</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> It uses rules and flags unusual activity, so teams can decide what to allow or block.</p><p><b>My part:</b> I put together the prototype, tests and project report.</p></details>
-    <p class="demo-plain">No hosted demo. It is a Python gateway you run next to your own agent.</p><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/mcp-security-gateway">View code</a></div></div>
+    <p class="demo-plain">No hosted demo. It is a Python gateway you run next to your own agent.</p><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">This is my final-year project: a checkpoint between an AI agent and the tools it wants to use. It checks a tool before the call and during it, and it caught every unsafe case in my test suite.</p><p class="decode-slot" data-audio="decode-mcp.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/mcp-security-gateway">View code</a></div></div>
   </div>
 </article><article class="station" id="w-nexa" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-nexa"><img src="cover-nexa.svg" alt="Cover illustration: a message bubble passing an access check into a group of bubbles." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: a message checked against group access before it is delivered.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">11</span> Messaging</p><h3>Nexa</h3>
-    <p>I built a chat app for groups that want to host their own messages, files and discussions.</p><p class="station-proof"><span>group access checked before delivery</span><span>messages and files hosted by the group</span></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Socket.IO</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Send a message</li><li><b aria-hidden="true">02</b>Check group access</li><li><b aria-hidden="true">03</b>Deliver to the group</li></ol></div>
+    <p>I built a chat app for groups that want to host their own messages, files and discussions.</p><p class="station-proof"><span>group access checked before delivery</span><span>messages and files hosted by the group</span></p><p class="live" data-repo="nexa"></p><ul class="stack" aria-label="Tools used"><li>TypeScript</li><li>Next.js</li><li>Socket.IO</li><li>PostgreSQL</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Send a message</li><li><b aria-hidden="true">02</b>Check group access</li><li><b aria-hidden="true">03</b>Deliver to the group</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I check that a person belongs to a group before showing them its messages. The assistant only reads the thread it’s asked about.</p><p><b>My part:</b> I worked on the database, live delivery and access rules.</p></details>
-    <p class="demo-plain">No hosted demo yet. The repo runs the whole stack locally with one command.</p><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/nexa">View code</a></div></div>
+    <p class="demo-plain">No hosted demo yet. The repo runs the whole stack locally with one command.</p><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">Nexa is a group chat you host yourself, with messages, files and threads updating live. One Node process serves the app, the API and the socket connection.</p><p class="decode-slot" data-audio="decode-nexa.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/nexa">View code</a></div></div>
   </div>
 </article><article class="station" id="w-kafal-house" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-kafal-house"><img src="cover-kafal-house.svg" alt="Cover illustration: a phone showing a cafe site with a booking button, and a chat bubble beside it." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: hours, menu and a booking that opens a message.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">12</span> Web demo</p><h3>Kafal House</h3>
-    <p>I made a sample website for a local café, where visitors can find hours, see the menu and start a booking from their phones.</p><p class="station-proof"><span>built mobile-first</span><span>booking opens a WhatsApp message</span></p><ul class="stack" aria-label="Tools used"><li>HTML</li><li>CSS</li><li>WhatsApp</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Find the hours</li><li><b aria-hidden="true">02</b>Read the menu</li><li><b aria-hidden="true">03</b>Message the café</li></ol></div>
+    <p>I made a sample website for a local café, where visitors can find hours, see the menu and start a booking from their phones.</p><p class="station-proof"><span>built mobile-first</span><span>booking opens a WhatsApp message</span></p><p class="live" data-repo="kafal-house-demo"></p><ul class="stack" aria-label="Tools used"><li>HTML</li><li>CSS</li><li>WhatsApp</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Find the hours</li><li><b aria-hidden="true">02</b>Read the menu</li><li><b aria-hidden="true">03</b>Message the café</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> The booking opens a message in WhatsApp. The site doesn’t take payments or confirm bookings.</p><p><b>My part:</b> I designed the mobile page and booking path.</p></details>
-    <div class="demo" data-src="https://gunjannnn30.github.io/kafal-house-demo/"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://gunjannnn30.github.io/kafal-house-demo/" target="_blank" rel="noopener">Open Kafal House site in a new tab \u2197</a></p></div><div class="station-link"><a class="button" href="https://gunjannnn30.github.io/kafal-house-demo/">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/kafal-house-demo">View code</a></div></div>
+    <div class="demo" data-src="https://gunjannnn30.github.io/kafal-house-demo/"><div class="demo-head"><p class="eyebrow">Live demo</p><p class="demo-note">This runs the real app inside this page. It loads only when you press the button, so nothing slows down before that.</p></div><button type="button" class="demo-load">Load the live demo</button><div class="demo-frame" hidden></div><p class="demo-foot"><a href="https://gunjannnn30.github.io/kafal-house-demo/" target="_blank" rel="noopener">Open Kafal House site in a new tab \u2197</a></p></div><details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">Kafal House is a one-page site for a small cafe: are you open, what is on, where are you, can I book. It is built to be read on a phone in a hurry, so the buttons are thumb sized and the contrast holds up in daylight.</p><p class="decode-slot" data-audio="decode-kafal.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://gunjannnn30.github.io/kafal-house-demo/">Open demo</a><a class="button" href="https://github.com/Gunjannnn30/kafal-house-demo">View code</a></div></div>
   </div>
 </article><article class="station" id="w-this-site" tabindex="-1">
   <div class="station-visual"><figure class="project-media" id="figure-this-site"><img src="cover-this-site.svg" alt="Cover illustration: a dashed route through five numbered stops with one highlighted." width="800" height="400" loading="lazy" decoding="async"><figcaption>Cover: five stops on one page, readable with motion off.</figcaption></figure></div>
   <div class="station-copy"><div class="station-summary"><p class="eyebrow"><span class="num">13</span> Web project</p><h3>This Portfolio</h3>
-    <p>I made this site as a short tour. You can walk through my work or jump straight to the part you need.</p><p class="station-proof"><span>one HTML file, no framework</span><span>reads without JavaScript</span><span>one request for the GitHub list</span></p><ul class="stack" aria-label="Tools used"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Pick a stop</li><li><b aria-hidden="true">02</b>Read a project</li><li><b aria-hidden="true">03</b>Get in touch</li></ol></div>
+    <p>I made this site as a short tour. You can walk through my work or jump straight to the part you need.</p><p class="station-proof"><span>one HTML file, no framework</span><span>reads without JavaScript</span><span>one request for the GitHub list</span></p><p class="live" data-repo="gunjannnn30.github.io"></p><ul class="stack" aria-label="Tools used"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul></div><div class="station-detail"><div class="workflow"><p class="workflow-label" aria-hidden="true">WORKFLOW <span>3 STEPS</span></p><ol class="flow" aria-label="How it works"><li><b aria-hidden="true">01</b>Pick a stop</li><li><b aria-hidden="true">02</b>Read a project</li><li><b aria-hidden="true">03</b>Get in touch</li></ol></div>
     <details class="story-more"><summary>My choices</summary><p><b>My decision:</b> I kept the content readable with motion off or JavaScript disabled.</p><p><b>My part:</b> I shaped the tour around projects, experience and ways to get in touch.</p><p><b>How it is built:</b> One HTML file with hand-written CSS and three small scripts. The tabs, the count, the all-projects view and the tool map are all built from the project blocks themselves, so adding a project is one block of markup. The GitHub list is a single public request, cached for an hour, with a saved list underneath it if the request fails.</p></details>
-    <div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/gunjannnn30.github.io">View code</a></div></div>
+    <details class="decode"><summary>Read this in 20 seconds <span>the script</span></summary><div class="decode-body"><p class="decode-script">This site is one HTML file with no build step. It reads with JavaScript off, it tracks nobody, and every project is written as a story you can leave at any point.</p><p class="decode-slot" data-audio="decode-portfolio.mp3">Voice version: not recorded yet</p></div></details><div class="station-link"><a class="button" href="https://github.com/Gunjannnn30/gunjannnn30.github.io">View code</a></div></div>
   </div>
 </article><div id="station-controls" class="station-controls" hidden><button type="button" class="button" id="previous">← Back</button><p id="station-position" class="station-position" aria-live="polite"></p><button type="button" class="button primary" id="next">Next project →</button></div><details class="skill-map" id="skill-map" hidden open><summary><span class="eyebrow">How the work connects</span><span class="map-title" id="skill-map-title">Tools that show up more than once</span></summary><p class="lead">Every tool below is used in more than one project. Pick a project to open that stop.</p><ul class="map-rows" id="map-rows"></ul></details></div>
 <details class="archive" id="github-activity"><summary>What’s new on GitHub</summary><div class="archive-body"><p>See my latest public projects, with their GitHub descriptions and stars.</p><p id="repo-status" role="status">Saved list from 24 Dec 2026. <a href="https://github.com/Gunjannnn30">Open GitHub for the latest.</a></p><ul id="repo-list" class="repo-list"><li><a href="https://github.com/Gunjannnn30/Git-trackpulse">Git-trackpulse</a><p>I made a dashboard that keeps your GitHub traffic after the two weeks GitHub keeps it, and shows who followed you or left.</p><small>TypeScript · 0 stars · Updated 23 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/pathforge">pathforge</a><p>I made a learning game where you unlock the next step by showing what you learned, not by clicking through a lesson.</p><small>TypeScript · 0 stars · Updated 17 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/gunjannnn30.github.io">gunjannnn30.github.io</a><p>I made this site as a short tour. You can walk through my work or jump straight to the part you need.</p><small>HTML · 0 stars · Updated 17 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/kafal-house-demo">kafal-house-demo</a><p>I made a sample website for a local café, where visitors can find hours, see the menu and start a booking from their phones.</p><small>HTML · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/composio-app-research">composio-app-research</a><p>I researched 100 apps to find out which ones an AI assistant can connect to, and what gets in the way.</p><small>HTML · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/orbitory">orbitory</a><p>I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p><small>TypeScript · 0 stars · Updated 16 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/sentinelai">sentinelai</a><p>I built a checkpoint that decides what an app may send to a model, what gets blanked out and which model answers.</p><small>Python · 0 stars · Updated 19 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/mcp-security-gateway">mcp-security-gateway</a><p>For my college project, I built a checkpoint for AI assistants that use other tools.</p><small>Python · 0 stars · Updated 14 Dec 2026</small></li><li><a href="https://github.com/Gunjannnn30/nexa">nexa</a><p>I built a chat app for groups that want to host their own messages, files and discussions.</p><small>TypeScript · 0 stars · Updated 29 Oct 2026</small></li><li><a href="https://github.com/Gunjannnn30/fieldnote">fieldnote</a><p>If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p><small>Python · 0 stars · Updated 25 Oct 2026</small></li><li><a href="https://github.com/Gunjannnn30/skill2career-engine">skill2career-engine</a><p>I made a tool that turns your skills or résumé into a list of roles to explore and a plan for what to learn next.</p><small>JavaScript · 1 star · Updated 24 Sep 2026</small></li><li><a href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">RAG-Pipeline-Hybrid-Search</a><p>I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p><small>Python · 0 stars · Updated 24 Sep 2026</small></li></ul></div></details>
@@ -1284,6 +1368,244 @@ export function diffSnapshots(
       frame.hidden = false;
       btn.hidden = true;
     });
+  });
+})();
+</script>
+
+<script>
+/* ---------- 1. the 30-second view ---------- */
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('quick-toggle');
+  var quick = document.getElementById('quick');
+  var full = document.getElementById('quick-full');
+  if (!btn || !quick) return;
+  function setQuick(on) {
+    root.classList.toggle('quick', on);
+    quick.hidden = !on;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Full site' : '30-second view';
+    try { sessionStorage.setItem('portfolio-quick', on ? '1' : '0'); } catch (e) {}
+    if (on) { window.scrollTo(0, 0); document.title = 'Gunjan Jain - 30-second view'; }
+    else { document.title = 'Gunjan Jain | Gen AI Developer'; }
+  }
+  var start = false;
+  try { start = sessionStorage.getItem('portfolio-quick') === '1'; } catch (e) {}
+  setQuick(start);
+  btn.addEventListener('click', function () { setQuick(!root.classList.contains('quick')); });
+  if (full) full.addEventListener('click', function () {
+    setQuick(false);
+    if (location.hash !== '#worlds') location.hash = '#worlds';
+  });
+})();
+
+/* ---------- 2. live proof from GitHub ---------- */
+(function () {
+  var KEY = 'portfolio-live-v1';
+  var TTL = 60 * 60 * 1000;
+  var SAVED = {"at": "2026-12-25T00:00:00Z", "repos": {"RAG-Pipeline-Hybrid-Search": {"pushed": "2026-09-24T10:31:51Z", "stars": 0, "lang": "Python"}, "fieldnote": {"pushed": "2026-10-25T06:56:42Z", "stars": 0, "lang": "Python"}, "orbitory": {"pushed": "2026-12-19T13:02:31Z", "stars": 0, "lang": "TypeScript"}, "pathforge": {"pushed": "2026-12-19T12:37:17Z", "stars": 0, "lang": "TypeScript"}, "Git-trackpulse": {"pushed": "2026-12-23T20:18:00Z", "stars": 0, "lang": "TypeScript"}, "insync-ai-copilot": {"pushed": "2026-12-24T15:25:32Z", "stars": 0, "lang": "TypeScript"}, "composio-app-research": {"pushed": "2026-12-19T13:06:15Z", "stars": 0, "lang": "HTML"}, "skill2career-engine": {"pushed": "2026-09-24T12:26:16Z", "stars": 1, "lang": "JavaScript"}, "sentinelai": {"pushed": "2026-12-24T19:22:32Z", "stars": 0, "lang": "Python"}, "mcp-security-gateway": {"pushed": "2026-12-14T04:18:16Z", "stars": 0, "lang": "Python"}, "nexa": {"pushed": "2026-10-29T01:32:29Z", "stars": 0, "lang": "TypeScript"}, "kafal-house-demo": {"pushed": "2026-12-19T12:38:08Z", "stars": 0, "lang": "HTML"}, "gunjannnn30.github.io": {"pushed": "2026-12-23T21:39:58Z", "stars": 0, "lang": "HTML"}}};
+  var slots = [].slice.call(document.querySelectorAll('.live[data-repo]'));
+  if (!slots.length) return;
+  function ago(iso) {
+    var d = (Date.now() - new Date(iso).getTime()) / 86400000;
+    if (!isFinite(d) || d < 0) return 'today';
+    if (d < 1) return 'today';
+    if (d < 2) return 'yesterday';
+    if (d < 60) return Math.round(d) + ' days ago';
+    return Math.round(d / 30) + ' months ago';
+  }
+  function stamp(ms) {
+    var d = new Date(ms);
+    return d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function paint(map, label, source) {
+    slots.forEach(function (el) {
+      var r = map[el.dataset.repo];
+      if (!r) { el.hidden = true; return; }
+      var bits = ['pushed ' + ago(r.pushed)];
+      if (typeof r.stars === 'number') bits.push(r.stars + (r.stars === 1 ? ' star' : ' stars'));
+      if (r.lang) bits.push(r.lang);
+      el.dataset.source = source;
+      el.textContent = '';
+      var b = document.createElement('b');
+      b.textContent = label;
+      el.appendChild(b);
+      el.appendChild(document.createTextNode(' \u00b7 ' + bits.join(' \u00b7 ')));
+    });
+  }
+  var cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (cached && cached.at && (Date.now() - cached.at) < TTL) {
+    paint(cached.repos, 'live', 'live');
+    slots.forEach(function (el) { el.title = 'GitHub data read at ' + stamp(cached.at); });
+    return;
+  }
+  fetch('https://api.github.com/users/Gunjannnn30/repos?per_page=100&type=owner', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (list) {
+      var map = {};
+      list.forEach(function (x) { map[x.name] = { pushed: x.pushed_at, stars: x.stargazers_count, lang: x.language }; });
+      var at = Date.now();
+      try { sessionStorage.setItem(KEY, JSON.stringify({ at: at, repos: map })); } catch (e) {}
+      paint(map, 'live', 'live');
+      slots.forEach(function (el) { el.title = 'GitHub data read at ' + stamp(at); });
+    })
+    .catch(function () {
+      paint(SAVED.repos, 'as read ' + stamp(new Date(SAVED.at).getTime()), 'saved');
+      slots.forEach(function (el) { el.title = 'GitHub could not be reached, so this is the saved copy.'; });
+    });
+})();
+
+/* ---------- 3. ask my work ---------- */
+(function () {
+  var input = document.getElementById('ask-input');
+  var box = document.getElementById('ask-results');
+  if (!input || !box) return;
+  var EVIDENCE = {"w-rag": ["Hybrid retrieval: dense embeddings and BM25 keyword search, fused with Reciprocal Rank Fusion.", "A cross-encoder reranker reorders the passages before an answer is written.", "59 of 59 tests passing across chunking, retrieval metrics, citations and confidence scoring.", "Every answer carries a numbered citation back to the passage it came from."], "w-fieldnote": ["40-question eval: 100%, against a 60% caption-only baseline.", "15 of those 40 questions are provably unanswerable from text alone.", "Answers show the crop they were read from, not just a page number.", "p95 latency of 2.4s, inside a 6s budget."], "w-orbitory": ["Real Postgres, real migrations, real auth, real PDF generation, real tests on the formulas.", "Session tokens are stored as SHA-256 hashes, so a database leak does not hand out live sessions.", "Missing metrics and unresearched companies are normal states in the schema, not errors.", "Prisma 6 with PostgreSQL 17, Zod validation and bcrypt password hashing."], "w-pathforge": ["837 questions across 221 entries, generated from the entries themselves.", "The next step unlocks only after a correct answer.", "PostgreSQL full-text search with a generated tsvector column and a GIN index.", "38 Prisma models; a deploy reseeds only when the content hash changes."], "w-trackpulse": ["Keeps GitHub traffic past the two weeks GitHub keeps it.", "Upkeep health grades A to D from push freshness, docs, license and activity.", "Logs who followed or left, from snapshots GitHub does not keep.", "Compacts to the latest 10 snapshots when localStorage fills up."], "w-insync": ["Zero-dependency node --test suite with 6 tests.", "A hardened /api/chat proxy: rate limit, size limits, SSRF guard, 25s timeout.", "True SSE streaming to Gemini, Claude, OpenAI, Groq or a local Ollama model.", "The key, transcript and notes stay in the browser; no bot joins the call."], "w-composio": ["100 apps checked for authentication, access and whether a real API exists.", "In-sample 100% against 15 apps and 45 judgements read by hand, and the page says it is in-sample.", "A browser fallback for 403s, 202 challenges and JavaScript-only pages.", "Every run is reproducible offline from a cached search response."], "w-skill2career": ["Turns skills or a resume into roles to aim at and a plan to get there.", "JWT auth with bcrypt-hashed passwords; MongoDB through Mongoose.", "Backend deployed on Render, frontend on Vercel."], "w-sentinelai": ["pytest: 124 passed, 84% coverage of the app.", "Guardrails mask PII, API keys and passwords before a provider call, and block on policy.", "A hash-chained audit log you can verify and export.", "Rate limiting and a model router that picks the provider."], "w-mcp": ["A checkpoint between an AI agent and its tools, before and during a call.", "100% detection accuracy on the evaluated scenarios in the test suite.", "B.Tech project at Graphic Era, supervised by Ms. Anamika Sharma.", "Unit tests for every gateway component in tests/test_gateway.py."], "w-nexa": ["Next.js App Router, REST handlers and Socket.IO served from one Node process.", "Vitest integration suite against a real embedded Postgres; no mocks on authorization paths.", "Optional embeddings for semantic search, with a lexical fallback the UI explains.", "Session tokens stored only as SHA-256 hashes; bcrypt cost 12."], "w-kafal-house": ["A one-page site for a made-up cafe: hours, menu, location, booking.", "44px touch targets, 4.5:1 contrast, visible focus, described illustrations.", "Prices are text inside the row, so there is no second place to update them."], "w-this-site": ["One HTML file, no framework, no build step.", "All thirteen stories are in the HTML; the script only hides the ones you are not reading.", "Reduced motion, keyboard navigation, 44px targets, no tracking.", "One GitHub API request, cached for an hour, with a saved list as fallback."]};
+  var STOP = {};
+  ('a an the and or of to in on at for with about is are was were be been do does did done has have had she her hers he him his it its i me my you your we us they them this that these those any anything something what which who how can could would should will shall may might must please tell show give find there here work works worked working project projects built build made make use used using thing things thing like also just only very really more most some such than then them via per etc').split(' ').forEach(function (w) { if (w) STOP[w] = 1; });
+  var SYN = {
+    rag: ['retrieval', 'embedding', 'vector', 'rerank', 'citation', 'chroma', 'bm25', 'semantic'],
+    llm: ['model', 'gpt', 'ollama', 'provider', 'openai', 'claude', 'gemini', 'prompt'],
+    ai: ['model', 'llm', 'agent', 'genai'],
+    test: ['tests', 'pytest', 'vitest', 'suite', 'coverage', 'assert'],
+    tests: ['test', 'pytest', 'vitest', 'suite', 'coverage'],
+    testing: ['test', 'pytest', 'vitest', 'suite', 'coverage'],
+    quality: ['test', 'coverage', 'eval', 'accuracy', 'audit'],
+    postgres: ['postgresql', 'sql', 'prisma', 'database', 'gin', 'tsvector'],
+    postgresql: ['postgres', 'sql', 'prisma', 'database'],
+    sql: ['postgres', 'postgresql', 'prisma', 'query'],
+    database: ['postgres', 'postgresql', 'sql', 'mongo', 'prisma', 'mongodb'],
+    voice: ['whisper', 'speech', 'transcript', 'audio', 'call', 'realtime'],
+    speech: ['whisper', 'voice', 'transcript', 'audio'],
+    deploy: ['deployed', 'vercel', 'render', 'production', 'ci'],
+    deployed: ['deploy', 'vercel', 'render', 'production'],
+    security: ['guardrail', 'injection', 'pii', 'mask', 'audit', 'auth', 'ssrf', 'rate limit'],
+    safe: ['guardrail', 'pii', 'mask', 'audit', 'policy'],
+    agent: ['mcp', 'tool', 'tools', 'guardrail', 'checkpoint'],
+    agents: ['agent', 'mcp', 'tool', 'guardrail'],
+    auth: ['jwt', 'bcrypt', 'session', 'token', 'oauth', 'password'],
+    login: ['auth', 'jwt', 'session', 'bcrypt'],
+    python: ['fastapi', 'flask', 'pytest'],
+    typescript: ['next.js', 'nextjs', 'react', 'prisma'],
+    react: ['next.js', 'typescript'],
+    realtime: ['socket.io', 'websocket', 'streaming', 'sse'],
+    streaming: ['sse', 'socket.io', 'stream'],
+    accessibility: ['contrast', 'focus', '44px', 'screen reader', 'reduced motion'],
+    performance: ['latency', 'p95', 'cache', 'budget', 'fast'],
+    speed: ['latency', 'p95', 'cache'],
+    eval: ['evaluation', 'accuracy', 'baseline', 'benchmark', 'judgement'],
+    evaluation: ['eval', 'accuracy', 'baseline', 'benchmark'],
+    accuracy: ['eval', 'baseline', '100%', 'score'],
+    search: ['retrieval', 'bm25', 'vector', 'full-text', 'semantic'],
+    internship: ['project', 'b.tech', 'graphic era'],
+    production: ['deploy', 'deployed', 'render', 'vercel', 'docker']
+  };
+  var items = [].slice.call(document.querySelectorAll('.station')).map(function (st) {
+    var nameEl = st.querySelector('h3');
+    var sum = st.querySelector('.station-summary > p:not(.eyebrow):not(.station-proof)');
+    var proof = st.querySelector('.station-proof');
+    var kind = st.querySelector('.station-summary .eyebrow');
+    return {
+      id: st.id,
+      name: nameEl ? nameEl.textContent.trim() : st.id,
+      kind: kind ? kind.textContent.replace(/^[^A-Za-z]+/, '').trim() : '',
+      stack: [].slice.call(st.querySelectorAll('.stack li')).map(function (l) { return l.textContent.trim(); }),
+      text: (sum ? sum.textContent : '') + ' ' + (proof ? proof.textContent : ''),
+      ev: EVIDENCE[st.id] || []
+    };
+  });
+  function tokens(q) {
+    var seen = {}, out = [];
+    q.toLowerCase().replace(/[^a-z0-9+#.\- ]/g, ' ').split(/\s+/).forEach(function (t) {
+      t = t.replace(/^\.+|\.+$/g, '');
+      if (t.length < 2 || STOP[t] || seen[t]) return;
+      seen[t] = 1; out.push(t);
+    });
+    return out;
+  }
+  function scoreItem(item, toks) {
+    var total = 0;
+    var lines = item.ev.map(function () { return 0; });
+    var name = item.name.toLowerCase(), stack = item.stack.join(' ').toLowerCase(), text = item.text.toLowerCase();
+    toks.forEach(function (t) {
+      var vars = [t].concat(SYN[t] || []);
+      var hit = false;
+      vars.forEach(function (v) {
+        if (name.indexOf(v) > -1) { total += 8; hit = true; }
+        if (stack.indexOf(v) > -1) { total += 4; hit = true; }
+        if (text.indexOf(v) > -1) { total += 2; hit = true; }
+        item.ev.forEach(function (line, i) { if (line.toLowerCase().indexOf(v) > -1) { lines[i] += 1; total += 3; hit = true; } });
+      });
+      if (!hit) total -= 2;
+    });
+    var best = -1, bestScore = 0;
+    lines.forEach(function (n, i) { if (n > bestScore) { bestScore = n; best = i; } });
+    return { total: total, line: best > -1 ? item.ev[best] : null };
+  }
+  var timer = null;
+  function run() {
+    var q = input.value.trim();
+    box.textContent = '';
+    if (!q) { box.hidden = true; return; }
+    var toks = tokens(q);
+    if (!toks.length) { box.hidden = true; return; }
+    var hits = items.map(function (it) { var r = scoreItem(it, toks); return { it: it, total: r.total, line: r.line }; })
+      .filter(function (h) { return h.total > 0; })
+      .sort(function (a, b) { return b.total - a.total; })
+      .slice(0, 3);
+    box.hidden = false;
+    if (!hits.length) {
+      var p = document.createElement('p');
+      p.className = 'ask-empty';
+      p.textContent = 'Nothing on this page matches "' + q + '". Try RAG, tests, Postgres, voice, security or deploy.';
+      box.appendChild(p);
+      return;
+    }
+    hits.forEach(function (h) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ask-hit';
+      var top = document.createElement('span');
+      top.className = 'ask-name';
+      var num = document.createElement('i');
+      var idx = items.indexOf(h.it) + 1;
+      num.textContent = (idx < 10 ? '0' : '') + idx;
+      top.appendChild(num);
+      top.appendChild(document.createTextNode(h.it.name));
+      b.appendChild(top);
+      if (h.line) {
+        var ev = document.createElement('p');
+        ev.className = 'ask-ev';
+        ev.textContent = '\u201c' + h.line + '\u201d';
+        b.appendChild(ev);
+      }
+      var open = document.createElement('span');
+      open.className = 'ask-open';
+      open.textContent = 'Open this project \u2192';
+      b.appendChild(open);
+      b.addEventListener('click', function () {
+        if (location.hash === '#' + h.it.id) {
+          var el = document.getElementById(h.it.id);
+          if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        } else {
+          location.hash = '#' + h.it.id;
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(run, 120);
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var first = box.querySelector('.ask-hit');
+      if (first) first.click();
+    }
+    if (e.key === 'Escape') { input.value = ''; box.hidden = true; }
   });
 })();
 </script>
