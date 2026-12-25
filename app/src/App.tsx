@@ -1,7 +1,9 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { caseStudies, historySheet, quickSheet } from './data/caseStudies';
+import { projects } from './data/projects';
 import { contributionFallback } from './data/contributions';
 import { Contact } from './components/Contact';
+import { CoverLightbox } from './components/CoverLightbox';
 import { Contributions } from './components/Contributions';
 import { Experience } from './components/Experience';
 import { Hero } from './components/Hero';
@@ -20,6 +22,21 @@ export default function App() {
     year: contributionFallback.year,
   });
   const [openSheet, setOpenSheet] = useState<string | null>(null);
+  const [coverIndex, setCoverIndex] = useState<number | null>(null);
+  const coverTrigger = useRef<HTMLElement | null>(null);
+
+  const openCover = useCallback((id: string, trigger: HTMLElement) => {
+    const index = projects.filter((project) => project.cover).findIndex((project) => project.id === id);
+    if (index < 0) return;
+    coverTrigger.current = trigger;
+    setCoverIndex(index);
+  }, []);
+
+  const closeCover = useCallback(() => {
+    const trigger = coverTrigger.current;
+    setCoverIndex(null);
+    window.requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+  }, []);
 
   const onTotal = useCallback((total: number, year: number) => {
     setContribution((prev) => (prev.total === total && prev.year === year ? prev : { total, year }));
@@ -41,7 +58,7 @@ export default function App() {
         <Nav />
         <main>
           <Hero contribution={contribution} onOpenQuick={() => setOpenSheet('quick')} />
-          <WorkSection onOpenCase={setOpenSheet} />
+          <WorkSection onOpenCase={setOpenSheet} onOpenCover={openCover} />
           <Contributions onTotal={onTotal} />
           <Experience onOpenHistory={() => setOpenSheet('history')} />
           <Writing />
@@ -50,6 +67,7 @@ export default function App() {
       </div>
       <MobileBar />
       <Sheet html={sheetHtml} label={label} onClose={() => setOpenSheet(null)} />
+      <CoverLightbox index={coverIndex} onClose={closeCover} onIndex={setCoverIndex} />
     </>
   );
 }
