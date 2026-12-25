@@ -6,7 +6,7 @@
 [![Accessibility](https://img.shields.io/badge/works%20without%20JavaScript-yes-brightgreen.svg)](#accessibility)
 [![Hosting](https://img.shields.io/badge/hosting-GitHub%20Pages-222.svg?style=flat&logo=github&logoColor=white)](#deploying)
 
-> A five-stop tour of my work: start, projects, experience, writing, contact. The project tour opens one story at a time, and each story shows the problem, a short diagram, the choice behind it, the tools used, and the code or demo where one exists. One HTML file, no framework, no build step, and the same content is readable with JavaScript turned off.
+> A dark portfolio with fifteen project cards, audio walkthroughs, project search, experience, writing and contact sections. One HTML file, no framework, no build step, and the same content is readable with JavaScript turned off.
 
 **Live:** https://gunjannnn30.github.io/
 
@@ -25,7 +25,7 @@ The usual answers to that are a template site, a Notion page, or a React app. Ea
 So the constraint I set was: **one static file, no framework, no build step, and every project told as a decision rather than a thumbnail.** That constraint produced the interesting parts of this codebase:
 
 1. **A tour, not a list.** Projects open one at a time, with a workflow strip, the choice I made, my part in the build, and the stack. The reader can also walk the tour with Previous/Next or jump from the tab strip.
-2. **It works with JavaScript off.** The same thirteen stories are all present in the HTML in order; the script only hides the ones you are not looking at. Nothing is fetched to render a project.
+2. **It works with JavaScript off.** The same fifteen stories are all present in the HTML in order; the script only hides the ones you are not looking at. Nothing is fetched to render a project.
 3. **It respects the reader.** Reduced motion, keyboard navigation, visible focus, 44px targets, and no tracking of any kind.
 4. **It stays current by itself.** The "What's new on GitHub" list asks GitHub's public API for my repositories, so a new project appears without me editing the page. If that request fails, a saved list is still there to read.
 
@@ -35,17 +35,17 @@ That last one is the only network call the page makes on its own, and the reason
 
 ## What is in it
 
-Five chapters, in this order:
+Five sections, in this order:
 
 | Stop | Section id | What it holds |
 | :--- | :--- | :--- |
 | 01 Portfolio | `#origin` | Name, roles, one-paragraph intro, three focus areas, availability, and a "what I work on" card with the tools behind each area. |
-| 02 Projects | `#worlds` | Thirteen project stations, a tab strip built from them, Previous/Next controls, a compact/flat workflow toggle, and a collapsible live GitHub list. |
+| 02 Projects | `#worlds` | Fifteen project cards, a tab strip built from them, Previous/Next controls, a compact/flat workflow toggle, and a collapsible live GitHub list. |
 | 03 Experience | `#orbit` | Three highlight cards (leading a team, keeping work moving, testing the answer), the full role list, and the résumé. |
 | 04 Writing | `#channels` | Gunjan Decodes on Instagram, the Substack, and six article cards that link out. |
 | 05 Contact | `#signal` | Availability, email, GitHub and Substack. |
 
-Each project station has the same anatomy, which is what makes the tour feel like one thing rather than thirteen pages:
+Each project card has the same anatomy, which is what makes the tour feel like one thing rather than fifteen pages:
 
 ```text
 .station
@@ -66,7 +66,7 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 | --- | --- | --- |
 | Document Search | Finds answers in local documents and checks their sources | Python, FastAPI, ChromaDB, Ollama |
 | Fieldnote | Finds an answer in service manuals, photos and call notes, then shows the source | Python, CLIP, CLAP, Whisper, PostgreSQL |
-| Orbitory | Map of industries and companies with sources behind claims | TypeScript, Next.js, Prisma, PostgreSQL |
+| Orbitory | Two solar systems with ten sourced company books and downloadable PDFs | TypeScript, Next.js, Prisma, PostgreSQL |
 | Pathforge | Learning game that rewards showing what you learned; wiki with lessons, quizzes and notes | TypeScript, Next.js, Prisma, PostgreSQL |
 | TrackPulse | Keeps GitHub traffic past the two weeks GitHub keeps it, and logs who followed or left | TypeScript, Next.js, React, Recharts, GitHub API |
 | InSync | Listens to a call, answers while it happens with a diagram, and keeps every note on your own machine | TypeScript, React, Vite, Tailwind, Mermaid, Web Speech |
@@ -77,6 +77,8 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 | Nexa | Group chat, files and threads that teams can host themselves | TypeScript, Next.js, Socket.IO, PostgreSQL |
 | Kafal House | Sample café site with a menu, hours and a way to message the business | HTML, CSS, WhatsApp |
 | This Portfolio | A short tour of projects and experience | HTML, CSS, JavaScript, GitHub Pages |
+| Rampart | Practice app for explainable payment-risk checks, case review and account holds | Python, FastAPI, SQLite, HTML, CSS, JavaScript |
+| Headspace | Shortens prompts with server-side AI or local browser-based trimming | TypeScript, React, Vite, localStorage |
 
 ---
 
@@ -93,7 +95,7 @@ Each project station has the same anatomy, which is what makes the tour feel lik
 | **`aria-live="polite"`** | Marks a region whose text changes ("Project 4 of 11") so a screen reader announces it without stealing focus. |
 | **`hidden`** | The HTML attribute that removes an element from rendering and from the accessibility tree. The tour hides the other ten panels with it. |
 | **Hash routing** | Using the part of the URL after `#` (`#w-orbitory`) to mean "this project". It survives a refresh, can be shared, and needs no router library. |
-| **`history.replaceState`** | Updates the URL without adding a history entry per tab click, so the back button does not walk through thirteen projects. |
+| **`history.replaceState`** | Updates the URL without adding a history entry per tab click, so the back button does not walk through fifteen projects. |
 | **`matchMedia('(prefers-reduced-motion: reduce)')`** | The reader's operating-system setting for less motion. When it is on, this page drops the slide, the reveal, the orbit spin and the parallax. |
 | **`IntersectionObserver`** | A browser API that reports when an element scrolls into view. Used to reveal sections once, instead of animating on every scroll event. |
 | **`requestAnimationFrame`** | Runs a visual update just before the next paint. Used to keep scroll handlers from doing work more than once per frame. |
@@ -131,7 +133,7 @@ index.html  (~88 KB, 500 lines)
 ├── <body>
 │   ├── skip link, sticky header with progress bar
 │   ├── #origin   hero + "what I work on" card
-│   ├── #worlds   13 stations + tabs + controls + GitHub list
+│   ├── #worlds   15 project cards + rail controls + GitHub list
 │   ├── #orbit    experience
 │   ├── #channels writing + reading list
 │   ├── #signal   contact
@@ -191,7 +193,7 @@ function select(i, update = false) {
 }
 ```
 
-`tabIndex` is the detail that makes the tablist keyboard-correct: only the selected tab is in the tab order, so Tab moves *out* of the strip instead of through thirteen buttons.
+`tabIndex` is the detail that makes the tablist keyboard-correct: only the selected tab is in the tab order, so Tab moves *out* of the strip instead of through fifteen buttons.
 
 **Keyboard support** follows the ARIA pattern, including Home and End:
 
@@ -380,10 +382,10 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 - **Skip link** at the top of the document, hidden until focused.
 - **Landmarks:** `<header>`, `<main>`, `<section>`, `<footer>`, and one `<h1>` (the name).
-- **The tour is a real tablist:** `role="tablist"` / `role="tab"` / `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby`, roving `tabIndex`, Arrow/Home/End keys, and a polite live region that announces "Project 4 of 13".
+- **The tour is a real tablist:** `role="tablist"` / `role="tab"` / `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby`, roving `tabIndex`, Arrow/Home/End keys, and a polite live region that announces "Project 4 of 15".
 - **Focus is always visible:** `:focus-visible` draws a 2px accent outline with a 4px offset on links, buttons and summaries.
 - **Touch targets are at least 44px** tall, including the tab strip and the small screenshot buttons.
-- **Every project is visible in the strip:** the tabs wrap onto a second row rather than hiding thirteen names behind a horizontal scroll, so nothing on the page is reachable only by dragging.
+- **Every project is visible in the strip:** the tabs wrap onto a second row rather than hiding fifteen names behind a horizontal scroll, so nothing on the page is reachable only by dragging.
 - **`prefers-reduced-motion` is honoured** for the slide, the reveal, the orbit spin and the parallax, and the reduced-motion block also neutralises transitions and hover transforms.
 - **Without JavaScript** every station is visible in order, the tabs and controls stay hidden, the extra Orbitory screenshots are offered as `<noscript>` links, and the saved GitHub list is readable with its date.
 - **Colour:** body text is `#eef1f4` on `#05060a`, secondary text `#a2aab4`; the accent `#6fe3bd` is used for emphasis and never as the only signal for state. The primary button is a filled off-white, so the loudest thing on the page is an action, not a decoration.
@@ -450,15 +452,15 @@ The cap matters: without it the rings drift far off their layout position on a l
 
 ### Why one file instead of React or a static site generator?
 
-Because the page has five sections, thirteen stories and three small scripts, and it changes once a month. A framework would add a dependency tree, a build step and a deploy pipeline to buy component reuse I do not need. One file also means the page can be read as source: a reader who opens view-source sees the whole thing, which for a portfolio is a feature.
+Because the page has five sections, fifteen stories and three small scripts, and it changes once a month. A framework would add a dependency tree, a build step and a deploy pipeline to buy component reuse I do not need. One file also means the page can be read as source: a reader who opens view-source sees the whole thing, which for a portfolio is a feature.
 
 ### How does the tour work with JavaScript turned off?
 
-All thirteen stations are in the HTML, in order, with `hidden` applied by the script rather than by the markup. With no script, nothing is hidden: the reader scrolls through every project. The tabs and the Previous/Next controls are also hidden until the script reveals them, so there are no dead buttons. The one loss is the screenshot switcher, which is replaced by plain links inside `<noscript>`.
+All fifteen cards are in the HTML, in order, with `hidden` applied by the script rather than by the markup. With no script, nothing is hidden: the reader scrolls through every project. The tabs and the Previous/Next controls are also hidden until the script reveals them, so there are no dead buttons. The one loss is the screenshot switcher, which is replaced by plain links inside `<noscript>`.
 
 ### Why does the URL change when I click a project?
 
-So a project can be linked to and survives a refresh. The script uses `history.replaceState`, so clicking through the tour does not fill the back button with thirteen entries; pressing back leaves the site rather than walking the tour backwards. A `hashchange` listener means a pasted `#w-nexa` link opens that project even in an already-loaded tab.
+So a project can be linked to and survives a refresh. The script uses `history.replaceState`, so clicking through the tour does not fill the back button with fifteen entries; pressing back leaves the site rather than walking the tour backwards. A `hashchange` listener means a pasted `#w-nexa` link opens that project even in an already-loaded tab.
 
 ### Why fetch the repository list from GitHub instead of writing it into the page?
 
@@ -543,7 +545,7 @@ Same content, same tour order, same words. This pass was about how the page beha
 **What changed**
 
 - **One-row header on phones.** Brand, then a menu button that opens the five section links plus Email me. The old header stacked the brand and a six-link row and took about 90px of an 844px screen the whole way down. With JavaScript off the links stay visible in a normal row, so nothing is lost.
-- **A project picker instead of the tab wall.** On phones the thirteen tabs are replaced by a native select ("01 · Document Search") with a "01 / 13" counter. One tap opens the whole list, nothing is hidden behind a sideways drag, and the control is 48px tall. Back and Next stay at the bottom, and Next now scrolls back to the picker.
+- **A project picker instead of the tab wall.** On phones the fifteen project tabs are replaced by a native select ("01 · Document Search") with a "01 / 15" counter. One tap opens the whole list, nothing is hidden behind a sideways drag, and the control is 48px tall. Back and Next stay at the bottom, and Next now scrolls back to the picker.
 - **A quieter hero.** The research/build/test diagram and the three "what I work on" rows are hidden below 760px, since the chips and the summary line above already cover that ground. The portrait card becomes a compact ID card. Projects now start around 1,080px down instead of 1,631px.
 - **A bottom action bar.** After the hero, a two-button bar (Email me, Resume) follows the reader on phones, so the next step is always one tap away on a seven-screen page.
 - **Bigger type where it matters.** Project summaries, experience copy and the proof line go up to 16px and 12px; the workflow steps become a single column so each step is one line instead of three wrapped fragments.
@@ -557,8 +559,8 @@ The third pass on the same day. The question was how the sections are shown, and
 
 **What changed**
 
-- **A progress meter on the tour.** "N of 13 explored" with thirteen small bars, one per project, plus a "Next unseen" button. Opening a project marks it. The count is stored in the browser only, never sent anywhere, and it resets if the reader clears site data. Nothing is scored and nothing is awarded: it is a reading position, the same idea as a progress bar in a long article.
-- **An all-projects view.** A "See all 13" button swaps the tour for a grid of all thirteen projects with their number, name and kind, and a tick on any project already opened. It answers the question the tab row used to answer badly: what is the range here, at a glance. Picking a card opens that stop.
+- **A progress meter on the tour.** "N of 15 explored" with fifteen small bars, one per project, plus a "Next unseen" button. Opening a project marks it. The count is stored in the browser only, never sent anywhere, and it resets if the reader clears site data. Nothing is scored and nothing is awarded: it is a reading position, the same idea as a progress bar in a long article.
+- **An all-projects view.** A "See all 15" button swaps the tour for a grid of all fifteen projects with their number, name and kind, and a tick on any project already opened. It answers the question the tab row used to answer badly: what is the range here, at a glance. Picking a card opens that stop.
 - **A tool map under the tour.** Every tool that appears in more than one project, listed with the projects that use it, built by reading the tool lists already in each project block. It shows how the work connects instead of asserting that it does, and every chip jumps to its stop. It sits behind a one-line summary on phones so the page stays short there, and it leaves out HTML, CSS and JavaScript, which say nothing about the work.
 - **Section labels.** The toolbar now says "Project tour" rather than "Project explorer", so the two views are told apart by what they do.
 
@@ -592,7 +594,7 @@ Five projects embed their deployed app in an iframe: TrackPulse, SentinelAI, Ski
 
 ### 4. Decode clips
 
-Thirteen clips, one per project, each a 20-second spoken walkthrough of what the project does and the one decision behind it. The words are the same script the card prints, so a reader can read or listen. Files live in `audio/` as mono 64 kbps MP3, loudness-normalised to -16 LUFS, 10-19 seconds each, 1.4 MB for all thirteen. Each player uses `preload="metadata"`, so nothing downloads until the reader presses play. Playback was checked on desktop and at 390px wide, with the audio clock advancing in both.
+Fifteen clips, one per project, each a 20-second spoken walkthrough of what the project does and the one decision behind it. The words are the same script the card prints, so a reader can read or listen. Files live in `audio/` as mono 64 kbps MP3, loudness-normalised to -16 LUFS, 10-19 seconds each, 1.63 MB for all fifteen. Each player uses `preload="metadata"`, so nothing downloads until the reader presses play. Playback was checked on desktop and at 390px wide, with the audio clock advancing in both.
 
 The voice is an Indian English neural voice. It is a synthetic voice, not a recording of her, and the page does not claim otherwise.
 

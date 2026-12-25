@@ -7,7 +7,7 @@
 <meta name="description" content="I'm Gunjan Jain, a Gen AI developer building retrieval systems with source-linked answers and guardrails for AI agents that use tools. Open to jobs and internships. Ready to start now.">
 <meta name="theme-color" content="#07080b">
 <meta property="og:title" content="Gunjan Jain | Gen AI Developer">
-<meta property="og:description" content="Thirteen projects, each one explained out loud in under twenty seconds.">
+<meta property="og:description" content="Fifteen projects, each one explained out loud in under twenty seconds.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gunjannnn30.github.io/">
 <meta property="og:image" content="https://gunjannnn30.github.io/og-card.png">
@@ -728,6 +728,41 @@ header,main,footer{position:relative;z-index:2}
 }
 @media(prefers-reduced-motion:reduce){.space-fallback,.space-canvas{transition:none!important}}
 
+
+/* Laptop project rail: one full, readable card with its own image panel. */
+@media (min-width:981px){
+  .projects{grid-auto-flow:column;grid-auto-columns:100%;grid-template-rows:1fr;align-items:stretch}
+  .pcard{height:auto;min-height:min(760px,calc(100vh - 190px));display:flex;overflow:visible;padding:clamp(22px,3vw,38px)!important;border-radius:4px;background:linear-gradient(145deg,#070a0f,#080b10)!important}
+  .pcard-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:clamp(24px,3.4vw,48px)}
+  .pcard-main{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;min-width:0;min-height:0;grid-template-rows:none;row-gap:0}
+  .pcard .pcard-num{height:auto;margin:0;color:var(--green);font:600 13px/1.2 var(--mono);letter-spacing:.22em}
+  .pcard h3{height:auto;min-height:0;max-height:none;margin:0;font-size:clamp(2.1rem,3.1vw,3.15rem);line-height:1.02;overflow-wrap:anywhere}
+  .pcard .kind{height:auto;min-height:0;margin:0;overflow:visible;font-size:15px;line-height:1.35}
+  .pcard .line{height:auto;min-height:0;max-height:none;max-width:54ch;margin:0;overflow:visible;font-size:16px!important;line-height:1.55!important}
+  .pcard .listen{width:100%;height:64px;min-height:64px;margin:0;padding:10px 14px;gap:12px}
+  .pcard .listen .txt{flex:0 1 auto;min-width:0;white-space:normal;overflow:visible;font-size:15px!important}
+  .pcard .listen .dur{flex:0 0 auto;width:auto;min-width:42px;margin:0;text-align:right}
+  .pcard .listen .wave{flex:1 1 90px;min-width:70px;height:24px}
+  .pcard .steps{height:auto;min-height:0;max-height:none;margin:0;overflow:visible;opacity:1;transition:none}
+  .pcard .steps ol{margin:0;gap:0;border-left:1px solid var(--line);padding:0}
+  .pcard .steps li{height:auto;min-height:38px;padding:8px 0 8px 22px;white-space:normal;overflow:visible;font-size:15px!important;line-height:1.4!important}
+  .pcard .steps li:before{left:0;top:15px}
+  .pcard .steps .n{flex:0 0 24px;width:24px}
+  .pcard .steps .t{flex:1 1 auto;min-width:0;max-width:none;overflow:visible;text-overflow:clip;white-space:normal}
+  .pcard .steps .tc{flex:0 0 auto;width:auto;min-width:42px;max-width:none;text-align:right;white-space:nowrap}
+  .pcard .pfoot{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:12px;margin:0;padding-top:12px}
+  .pcard .pfoot .proof{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(58px,auto);gap:8px 10px}
+  .pcard .pfoot .proof-stat{min-height:58px;padding:7px 9px}
+  .pcard .pfoot .stat-lead{font-size:15px!important;line-height:1.2!important}
+  .pcard .pfoot .stat-detail{font-size:13px!important;line-height:1.3!important}
+  .pcard .links-row{height:auto;min-height:0;grid-template-columns:repeat(3,max-content);grid-template-rows:none;gap:8px 20px;align-items:center}
+  .pcard .link,.pcard .case-btn{font-size:14px!important;white-space:normal}
+  .pcard .live{height:auto;min-height:0;margin:0;padding:10px 0 0;font-size:13px!important;line-height:1.4!important}
+  .pcard .margin-note{height:auto;min-height:0;max-height:none;margin:0!important;font-size:14px!important;line-height:1.4!important}
+  .pcard .cover{width:100%;height:100%;min-height:0;aspect-ratio:auto;align-self:stretch;overflow:hidden;border:1px solid var(--line-2);border-radius:4px;transform:none}
+  .pcard .cover img{width:100%;height:100%;max-height:none;object-fit:cover;filter:none}
+}
+
 </style>
 <script defer src="space-scene.js"></script>
 </head>
@@ -737,6 +772,15 @@ header,main,footer{position:relative;z-index:2}
   <canvas class="space-canvas" id="space-scene" aria-hidden="true"></canvas>
   <div class="space-scrim"></div>
 </div>
+<header class="top">
+  <div class="top-in wrap">
+    <a class="mark" href="#top" aria-label="Gunjan Jain, back to top">Gunjan Jain<span> / portfolio</span></a>
+    <button class="burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#proof">Proof</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 <main id="main">
   <section class="hero wrap" id="top">
     <div class="hero-grid">
@@ -747,7 +791,7 @@ header,main,footer{position:relative;z-index:2}
         <p class="role"><b>Gen AI developer.</b> I build retrieval systems with source-linked answers and guardrails for AI agents that use tools.</p>
         <p class="availability">Open to jobs and internships. Ready to start now.</p>
         <div class="stats">
-          <div><b>13</b><span>projects<br>with audio</span></div>
+          <div><b>15</b><span>projects<br>with audio</span></div>
           <div><b id="hero-contribution-total">876</b><span>contributions<br>in 2026</span></div>
           <div><b>124</b><span>tests passing<br>in SentinelAI</span></div>
         </div>
@@ -773,7 +817,7 @@ header,main,footer{position:relative;z-index:2}
       <div class="sec-head rv">
         <div>
           <p class="label">01 / engineering projects</p>
-          <h2>Thirteen projects.<br>Press <em>play</em> on any of them.</h2>
+          <h2>Fifteen projects.<br>Press <em>play</em> on any of them.</h2>
         </div>
         <p>Each project has a short audio walkthrough, with the steps highlighted as it plays. The case file has the code and the choices behind it.</p>
       </div>
@@ -798,12 +842,12 @@ header,main,footer{position:relative;z-index:2}
           <button class="chip" type="button" data-q="what did she build with python">python</button>
         </div>
         <div class="results" id="ask-results" role="status" aria-live="polite" hidden></div>
-        <noscript><p class="empty">All thirteen project stories and recordings are listed below. JavaScript adds project search.</p></noscript>
+        <noscript><p class="empty">All fifteen project stories and recordings are listed below. JavaScript adds project search.</p></noscript>
       </div>
 
       <div class="rail-controls" aria-label="Project navigation">
         <button class="rail-arrow" type="button" data-rail-prev aria-label="Previous project" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5 5 8l5.5 4.5"/></svg></button>
-        <span class="rail-count" data-rail-count role="status" aria-live="polite">01 / 13</span>
+        <span class="rail-count" data-rail-count role="status" aria-live="polite">01 / 15</span>
         <button class="rail-arrow" type="button" data-rail-next aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3.5 5.5 4.5-5.5 4.5"/></svg></button>
       </div>
       <div class="projects" tabindex="0" role="region" aria-label="Project cards. Use the controls, swipe or scroll sideways to move.">
@@ -904,23 +948,23 @@ header,main,footer{position:relative;z-index:2}
           </figure>
         </div>
       </article>
-      <article class="pcard rv" id="p-orbitory" data-answer="Orbitory maps companies and keeps every claim next to its source, with the gaps left visible.">
+      <article class="pcard rv" id="p-orbitory" data-answer="Orbitory now covers two solar systems with ten company books. Each book has twelve chapters, source citations and a downloadable PDF.">
         <div class="pcard-grid">
           <div class="pcard-main">
             <p class="pcard-num">04</p>
             <h3>Orbitory</h3>
             <p class="kind">Web product</p>
-            <p class="line">A company map shows how an industry fits together, then lets you inspect the decisions behind a business.</p>
-            <button class="listen" type="button" data-audio="audio/decode-orbitory.mp3" data-dur="12.76" aria-pressed="false" aria-label="Listen to Orbitory explained, 0:13">
+            <p class="line">Two solar systems open into ten sourced company books, with downloadable PDFs and citations beside the story.</p>
+            <button class="listen" type="button" data-audio="audio/decode-orbitory.mp3" data-dur="16.48" aria-pressed="false" aria-label="Listen to Orbitory explained, 0:16">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Play walkthrough</span>
               <span class="dur">0:13</span>
               <span class="wave" aria-hidden="true"><i style="height:8%"></i><i style="height:100%"></i><i style="height:80%"></i><i style="height:99%"></i><i style="height:88%"></i><i style="height:84%"></i><i style="height:74%"></i><i style="height:56%"></i><i style="height:66%"></i><i style="height:52%"></i><i style="height:10%"></i><i style="height:8%"></i><i style="height:74%"></i><i style="height:77%"></i><i style="height:78%"></i><i style="height:78%"></i><i style="height:85%"></i><i style="height:86%"></i><i style="height:76%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:57%"></i><i style="height:63%"></i><i style="height:11%"></i><i style="height:41%"></i><i style="height:86%"></i><i style="height:89%"></i><i style="height:83%"></i><i style="height:93%"></i><i style="height:81%"></i><i style="height:64%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:80%"></i><i style="height:78%"></i><i style="height:86%"></i><i style="height:58%"></i><i style="height:75%"></i><i style="height:64%"></i><i style="height:65%"></i><i style="height:51%"></i><i style="height:34%"></i><i style="height:8%"></i><i style="height:62%"></i><i style="height:97%"></i><i style="height:53%"></i><i style="height:69%"></i><i style="height:79%"></i><i style="height:64%"></i><i style="height:63%"></i><i style="height:70%"></i><i style="height:70%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:8%"></i></span>
             </button>
-            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Mark key gaps</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">One map request</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Login stays active</span><span class="tc">0:09</span></li></ol></div>
+            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Pick a solar system</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Open a company book</span><span class="tc">0:06</span></li><li><span class="n">03</span><span class="t">Read citations, save a PDF</span><span class="tc">0:12</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-orbitory.mp3" style="width:100%;margin-top:14px" aria-label="Orbitory, 0:13"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span class="proof-stat"><strong class="stat-lead">One map</strong><span class="stat-detail">for each industry</span></span><span class="proof-stat"><strong class="stat-lead">Source beside</strong><span class="stat-detail">every claim</span></span><span class="proof-stat"><strong class="stat-lead">Research gaps</strong><span class="stat-detail">stay visible</span></span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">2</strong><span class="stat-detail">solar systems</span></span><span class="proof-stat"><strong class="stat-lead">10</strong><span class="stat-detail">company books</span></span><span class="proof-stat"><strong class="stat-lead">12 chapters</strong><span class="stat-detail">in each book</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://orbitory-omega.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/orbitory">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-orbitory">Case file
@@ -1208,7 +1252,7 @@ header,main,footer{position:relative;z-index:2}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Play, steps follow</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Search locally</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">One HTML file</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-portfolio.mp3" style="width:100%;margin-top:14px" aria-label="This Portfolio, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span class="proof-stat"><strong class="stat-lead">One HTML</strong><span class="stat-detail">CSS + JavaScript</span></span><span class="proof-stat"><strong class="stat-lead">13</strong><span class="stat-detail">project stories in HTML</span></span><span class="proof-stat"><strong class="stat-lead">GitHub list</strong><span class="stat-detail">cached for 1 hour</span></span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">One HTML</strong><span class="stat-detail">CSS + JavaScript</span></span><span class="proof-stat"><strong class="stat-lead">15</strong><span class="stat-detail">project stories in HTML</span></span><span class="proof-stat"><strong class="stat-lead">GitHub list</strong><span class="stat-detail">cached for 1 hour</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/gunjannnn30.github.io">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-this-site">Case file
@@ -1222,6 +1266,46 @@ header,main,footer{position:relative;z-index:2}
           <figure class="cover">
             <img src="cover-this-site.svg" alt="Cover illustration: a dashed route through five numbered stops with one highlighted." width="800" height="400" loading="lazy" decoding="async">
           </figure>
+        </div>
+      </article>
+      <article class="pcard rv" id="p-rampart" data-answer="Rampart is a practice app for checking fake payments with explainable risk rules, human case review and a database-backed account hold. No real money moves.">
+        <div class="pcard-grid">
+          <div class="pcard-main">
+            <p class="pcard-num">14</p><h3>Rampart</h3><p class="kind">Payment review practice app</p>
+            <p class="line">A transparent practice app for scoring fictional payments, reviewing suspicious cases and recording decisions. Nothing connects to a real bank or moves real money.</p>
+            <button class="listen" type="button" data-audio="audio/decode-rampart.mp3" data-dur="16.88" aria-pressed="false" aria-label="Listen to Rampart explained, 0:17"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span><span class="txt">Play walkthrough</span><span class="dur">0:17</span><span class="wave" aria-hidden="true"><i style="height:22%"></i><i style="height:68%"></i><i style="height:87%"></i><i style="height:42%"></i><i style="height:75%"></i><i style="height:34%"></i><i style="height:91%"></i><i style="height:61%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:30%"></i><i style="height:72%"></i><i style="height:55%"></i><i style="height:94%"></i><i style="height:40%"></i><i style="height:66%"></i><i style="height:28%"></i><i style="height:78%"></i><i style="height:52%"></i><i style="height:18%"></i></span></button>
+            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Score with clear rules</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Review a paused payment</span><span class="tc">0:06</span></li><li><span class="n">03</span><span class="t">Record the decision</span><span class="tc">0:12</span></li></ol></div>
+            <noscript><audio controls preload="none" src="audio/decode-rampart.mp3" style="width:100%;margin-top:14px" aria-label="Rampart, 0:17"></audio></noscript>
+            <div class="pfoot"><div class="proof">
+              <span class="proof-stat"><strong class="stat-lead">0-100</strong><span class="stat-detail">explainable risk score</span></span>
+              <span class="proof-stat"><strong class="stat-lead">Human review</strong><span class="stat-detail">approve, decline or confirm fraud</span></span>
+              <span class="proof-stat"><strong class="stat-lead">SQLite trigger</strong><span class="stat-detail">backs active account holds</span></span>
+              <span class="proof-stat"><strong class="stat-lead">Fictional data</strong><span class="stat-detail">no real money moves</span></span>
+            </div><div class="spacer"></div><div class="links-row"><a class="link" href="https://rampart-production-bed0a908.up.railway.app" target="_blank" rel="noopener">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/rampart" target="_blank" rel="noopener">View code ↗</a></div></div>
+            <p class="live" data-repo="rampart"></p>
+            <ul class="stack-ref" hidden><li>Python</li><li>FastAPI</li><li>SQLite</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <figure class="cover"><img src="cover-rampart.svg" alt="Illustration of a fictional payment moving through risk scoring, human case review and an audit trail." width="760" height="1200" loading="lazy" decoding="async"></figure>
+        </div>
+      </article>
+      <article class="pcard rv" id="p-headspace" data-answer="Headspace shortens prompts through server-side AI or Quick Local Trim, which runs in the browser without uploading text. It saves up to 25 original backups and 100 history runs in localStorage.">
+        <div class="pcard-grid">
+          <div class="pcard-main">
+            <p class="pcard-num">15</p><h3>Headspace</h3><p class="kind">Prompt compression studio</p>
+            <p class="line">Shorten a long prompt and compare the result. Use a server-side AI rewrite or Quick Local Trim, which runs in the browser without uploading your text.</p>
+            <button class="listen" type="button" data-audio="audio/decode-headspace.mp3" data-dur="17.68" aria-pressed="false" aria-label="Listen to Headspace explained, 0:18"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span><span class="txt">Play walkthrough</span><span class="dur">0:18</span><span class="wave" aria-hidden="true"><i style="height:18%"></i><i style="height:61%"></i><i style="height:84%"></i><i style="height:42%"></i><i style="height:72%"></i><i style="height:32%"></i><i style="height:93%"></i><i style="height:58%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:29%"></i><i style="height:74%"></i><i style="height:53%"></i><i style="height:88%"></i><i style="height:36%"></i><i style="height:69%"></i><i style="height:25%"></i><i style="height:78%"></i><i style="height:48%"></i><i style="height:16%"></i></span></button>
+            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Keep the prompt's goal</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Choose AI or local trim</span><span class="tc">0:06</span></li><li><span class="n">03</span><span class="t">Compare before and after</span><span class="tc">0:12</span></li></ol></div>
+            <noscript><audio controls preload="none" src="audio/decode-headspace.mp3" style="width:100%;margin-top:14px" aria-label="Headspace, 0:18"></audio></noscript>
+            <div class="pfoot"><div class="proof">
+              <span class="proof-stat"><strong class="stat-lead">2 modes</strong><span class="stat-detail">AI rewrite or local trim</span></span>
+              <span class="proof-stat"><strong class="stat-lead">No upload</strong><span class="stat-detail">when you use local trim</span></span>
+              <span class="proof-stat"><strong class="stat-lead">25 backups</strong><span class="stat-detail">original texts in browser storage</span></span>
+              <span class="proof-stat"><strong class="stat-lead">100 runs</strong><span class="stat-detail">saved history items</span></span>
+            </div><div class="spacer"></div><div class="links-row"><a class="link" href="https://headspace-ai.vercel.app" target="_blank" rel="noopener">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/headspace" target="_blank" rel="noopener">View code ↗</a></div></div>
+            <p class="live" data-repo="headspace"></p>
+            <ul class="stack-ref" hidden><li>TypeScript</li><li>React</li><li>Vite</li><li>Browser localStorage</li></ul>
+          </div>
+          <figure class="cover"><img src="cover-headspace.svg" alt="Illustration showing a long prompt compressed through either a local browser trim or server-side AI mode." width="760" height="1200" loading="lazy" decoding="async"></figure>
         </div>
       </article>
       </div>
@@ -1553,7 +1637,7 @@ header,main,footer{position:relative;z-index:2}
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p>
+        <p class="line" style="margin-top:16px">I built an interactive universe of sourced company stories. Choose food delivery or urban mobility, then open one of ten company books.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>Choose an industry</li><li><b>02</b>Explore its companies</li><li><b>03</b>Read the sources</li></ol>
@@ -1564,37 +1648,34 @@ header,main,footer{position:relative;z-index:2}
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
-          <div class="tabs" role="tablist" aria-label="Parts of Orbitory"><button class="tab" type="button" role="tab" aria-selected="true" aria-controls="orbitory-0" id="t-orbitory-0">Gaps are a state</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="orbitory-1" id="t-orbitory-1">One call for the map</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="orbitory-2" id="t-orbitory-2">A login that holds</button></div>
-          <div class="panel" role="tabpanel" id="orbitory-0" aria-labelledby="t-orbitory-0"><p class="note">Each company row records research status, ownership and business model; unknown fields stay visibly marked.</p><pre><code>model Company {
-  id            String   @id @default(cuid())
-  name          String
-  slug          String   @unique
-  sector        String?
-  businessModel String?
-  researchState ResearchState @default(UNRESEARCHED)
-  ownerId       String?
-  metrics       Metric[]
-  claims        Claim[]
-  updatedAt     DateTime @updatedAt
-}</code></pre><p class="path">prisma/schema.prisma</p></div><div class="panel" role="tabpanel" id="orbitory-1" aria-labelledby="t-orbitory-1" hidden><p class="note">One endpoint returns the whole map the page draws.</p><pre><code>export async function GET() {
-  const nodes = await prisma.company.findMany({
-    select: { id: true, name: true, slug: true, sector: true, researchState: true, _count: { select: { claims: true } } },
-    orderBy: { name: &quot;asc&quot; },
+          <div class="tabs" role="tablist" aria-label="Parts of Orbitory"><button class="tab" type="button" role="tab" aria-selected="true" aria-controls="orbitory-0" id="t-orbitory-0">Source-led chapters</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="orbitory-1" id="t-orbitory-1">Typed book data</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="orbitory-2" id="t-orbitory-2">Books as PDFs</button></div>
+          <div class="panel" role="tabpanel" id="orbitory-0" aria-labelledby="t-orbitory-0"><p class="note">Each book is a typed structure with chapters, cited paragraphs, timelines, metrics and source records.</p><pre><code>export interface ParagraphBlock {
+  text: string;
+  citeIds?: string[];
+  kind?: ClaimKind;
+}
+
+export interface BookChapter {
+  id: string;
+  number: string; // "01".."12"
+  title: string;
+  eyebrow: string;
+  lead: string;
+  paragraphs: ParagraphBlock[];
+}</code></pre><p class="path">src/content/types.ts</p></div><div class="panel" role="tabpanel" id="orbitory-1" aria-labelledby="t-orbitory-1" hidden><p class="note">The web reader and solar-system map use the same typed book data, keeping citations and numbers together.</p><pre><code>// Both the web reader and PDF generator use this structure.
+export interface CompanyBook {
+  slug: string;
+  name: string;
+  subtitle: string;
+  chapters: BookChapter[];
+  sources: SourceEntry[];
+}</code></pre><p class="path">src/content/types.ts</p></div><div class="panel" role="tabpanel" id="orbitory-2" aria-labelledby="t-orbitory-2" hidden><p class="note">The PDF generator reads the same CompanyBook used by the web reader.</p><pre><code>export function renderBookPdf(book: CompanyBook): Promise&lt;Buffer&gt; {
+  return new Promise((resolve, reject) =&gt; {
+    const sourceIndex = new Map&lt;string, number&gt;();
+    book.sources.forEach((source, i) =&gt; sourceIndex.set(source.id, i + 1));
+    // The PDF renders the same book data and citation list.
   });
-  const edges = await prisma.relation.findMany({ select: { fromId: true, toId: true, kind: true } });
-  return NextResponse.json({ nodes, edges, generatedAt: new Date().toISOString() });
-}</code></pre><p class="path">src/app/api/universe/route.ts</p></div><div class="panel" role="tabpanel" id="orbitory-2" aria-labelledby="t-orbitory-2" hidden><p class="note">Rate limited, origin checked, password compared against the hash.</p><pre><code>export async function POST(req: NextRequest) {
-  if (!allowAttempt(clientKey(req))) return NextResponse.json({ error: &quot;Too many attempts&quot; }, { status: 429 });
-  if (!sameOrigin(req)) return NextResponse.json({ error: &quot;Bad origin&quot; }, { status: 403 });
-
-  const { email, password } = await body.parseAsync(await req.json());
-  const user = await prisma.user.findUnique({ where: { email } });
-  const ok = user ? await bcrypt.compare(password, user.passwordHash) : false;
-  if (!user || !ok) return NextResponse.json({ error: &quot;Wrong email or password&quot; }, { status: 401 });
-
-  const { token, expiresAt } = await createSession(user.id, { hours: 12 });
-  return NextResponse.json({ ok: true }, { headers: { &quot;set-cookie&quot;: sessionCookie(token, expiresAt) } });
-}</code></pre><p class="path">src/app/api/auth/route.ts</p></div>
+}</code></pre><p class="path">src/lib/book-pdf.ts</p></div>
         </div>
         <p class="demo-note">Live demo: Orbitory blocks being shown inside another page, so it opens in a new tab. Open it ↗</p><p class="demo-note"><a href="https://orbitory-omega.vercel.app" target="_blank" rel="noopener">Open it ↗</a></p>
         <div class="sheet-foot"><a class="btn" href="https://orbitory-omega.vercel.app">Open demo ↗</a><a class="btn" href="https://github.com/Gunjannnn30/orbitory">View code ↗</a></div>
@@ -2280,7 +2361,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
   &lt;/div&gt;
 &lt;/article&gt;
 
-&lt;noscript&gt;&lt;p class=&quot;empty&quot;&gt;Search needs JavaScript. All thirteen projects are listed above with their recordings.&lt;/p&gt;&lt;/noscript&gt;</code></pre><p class="path">index.html</p></div>
+&lt;noscript&gt;&lt;p class=&quot;empty&quot;&gt;Search needs JavaScript. All fifteen projects are listed above with their recordings.&lt;/p&gt;&lt;/noscript&gt;</code></pre><p class="path">index.html</p></div>
         </div>
 
         <div class="sheet-foot"><a class="btn" href="https://github.com/Gunjannnn30/gunjannnn30.github.io">View code ↗</a></div>
@@ -2441,7 +2522,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
 
   /* ---------- live repo line ---------- */
   (() => {
-    const SAVED = {"at":"2026-12-25T00:00:00Z","repos":{"RAG-Pipeline-Hybrid-Search":{"pushed":"2026-09-24T10:31:51Z","stars":0,"lang":"Python"},"fieldnote":{"pushed":"2026-10-25T06:56:42Z","stars":0,"lang":"Python"},"orbitory":{"pushed":"2026-12-19T13:02:31Z","stars":0,"lang":"TypeScript"},"pathforge":{"pushed":"2026-12-19T12:37:17Z","stars":0,"lang":"TypeScript"},"Git-trackpulse":{"pushed":"2026-12-23T20:18:00Z","stars":0,"lang":"TypeScript"},"insync-ai-copilot":{"pushed":"2026-12-24T15:25:32Z","stars":0,"lang":"TypeScript"},"composio-app-research":{"pushed":"2026-12-19T13:06:15Z","stars":0,"lang":"HTML"},"skill2career-engine":{"pushed":"2026-09-24T12:26:16Z","stars":1,"lang":"JavaScript"},"sentinelai":{"pushed":"2026-12-24T19:22:32Z","stars":0,"lang":"Python"},"mcp-security-gateway":{"pushed":"2026-12-14T04:18:16Z","stars":0,"lang":"Python"},"nexa":{"pushed":"2026-10-29T01:32:29Z","stars":0,"lang":"TypeScript"},"kafal-house-demo":{"pushed":"2026-12-19T12:38:08Z","stars":0,"lang":"HTML"},"gunjannnn30.github.io":{"pushed":"2026-12-25T10:20:00Z","stars":0,"lang":"HTML"}}};
+    const SAVED = {"at":"2026-12-25T17:16:00Z","repos":{"RAG-Pipeline-Hybrid-Search":{"pushed":"2026-09-24T10:31:51Z","stars":0,"lang":"Python"},"fieldnote":{"pushed":"2026-10-25T06:56:42Z","stars":0,"lang":"Python"},"orbitory":{"pushed":"2026-12-25T17:14:49Z","stars":0,"lang":"TypeScript"},"pathforge":{"pushed":"2026-12-19T12:37:17Z","stars":0,"lang":"TypeScript"},"Git-trackpulse":{"pushed":"2026-12-23T20:18:00Z","stars":0,"lang":"TypeScript"},"insync-ai-copilot":{"pushed":"2026-12-24T15:25:32Z","stars":0,"lang":"TypeScript"},"composio-app-research":{"pushed":"2026-12-19T13:06:15Z","stars":0,"lang":"HTML"},"skill2career-engine":{"pushed":"2026-09-24T12:26:16Z","stars":1,"lang":"JavaScript"},"sentinelai":{"pushed":"2026-12-24T19:22:32Z","stars":0,"lang":"Python"},"mcp-security-gateway":{"pushed":"2026-12-14T04:18:16Z","stars":0,"lang":"Python"},"nexa":{"pushed":"2026-10-29T01:32:29Z","stars":0,"lang":"TypeScript"},"kafal-house-demo":{"pushed":"2026-12-19T12:38:08Z","stars":0,"lang":"HTML"},"gunjannnn30.github.io":{"pushed":"2026-12-25T10:20:00Z","stars":0,"lang":"HTML"},"rampart":{"pushed":"2026-12-24T21:30:46Z","stars":0,"lang":"Python"},"headspace":{"pushed":"2026-12-24T18:25:45Z","stars":0,"lang":"TypeScript"}}};
     const slots = $$('.live[data-repo]');
     if (!slots.length) return;
     const ago = iso => {
@@ -2548,7 +2629,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
   (() => {
     const input = $('#ask-input'), box = $('#ask-results');
     if (!input || !box) return;
-    const EVIDENCE = {"rag":["Hybrid retrieval: dense embeddings and BM25 keyword search, fused with Reciprocal Rank Fusion.","A cross-encoder reranker reorders the passages before an answer is written.","59 of 59 tests passing across chunking, retrieval metrics, citations and confidence scoring.","Every answer carries a numbered citation back to the passage it came from."],"fieldnote":["100% across 40 questions; caption-only search scored 60%.","The evaluation includes 15 questions that test evidence beyond plain text.","Each answer shows its source crop and page.","p95 latency of 2.4s, inside a 6s budget."],"orbitory":["Real Postgres, real migrations, real auth, real PDF generation, real tests on the formulas.","Session tokens use SHA-256 hashes to protect sessions if a database is exposed.","The schema marks missing metrics and unresearched companies as research states.","Prisma 6 with PostgreSQL 17, Zod validation and bcrypt password hashing."],"pathforge":["837 questions across 221 entries, generated from the entries themselves.","A correct answer opens the next step.","PostgreSQL full-text search with a generated tsvector column and a GIN index.","38 Prisma models; a deploy reseeds only when the content hash changes."],"trackpulse":["Keeps a longer GitHub traffic history and tracks follower changes over time.","Upkeep health grades A to D from push freshness, docs, license and activity.","Tracks follower changes from saved snapshots.","Compacts to the latest 10 snapshots when localStorage fills up."],"insync":["Zero-dependency node --test suite with 6 tests.","A hardened /api/chat proxy: rate limit, size limits, SSRF guard, 25s timeout.","True SSE streaming to Gemini, Claude, OpenAI, Groq or a local Ollama model.","Session notes are stored in browser storage; Ollama answers locally, while BYOK calls use /api/chat and your chosen provider."],"composio":["100 apps checked for authentication, access and whether a real API exists.","100% on 45 hand-checked judgments across 15 apps; this is an in-sample result.","A browser fallback for 403s, 202 challenges and JavaScript-only pages.","Every run is reproducible offline from a cached search response."],"skill2career":["Turns skills or a resume into roles to aim at and a plan to get there.","JWT auth with bcrypt-hashed passwords; MongoDB through Mongoose.","Backend deployed on Render, frontend on Vercel."],"sentinelai":["pytest: 124 passed, 84% coverage of the app.","Guardrails mask PII, API keys and passwords before a provider call, and block on policy.","A hash-chained audit log you can verify and export.","Rate limiting and a model router that picks the provider."],"mcp":["A checkpoint between an AI agent and its tools, before and during a call.","Tests exercise the gateway’s allow, warn and block decisions across the included scenarios.","B.Tech project at Graphic Era, supervised by Ms. Anamika Sharma.","Unit tests for every gateway component in tests/test_gateway.py."],"nexa":["Next.js App Router, REST handlers and Socket.IO served from one Node process.","Vitest integration tests cover authorization against a real embedded Postgres.","Optional embeddings for semantic search, with a lexical fallback the UI explains.","Session tokens stored only as SHA-256 hashes; bcrypt cost 12."],"kafal":["A one-page site for a made-up cafe: hours, menu, location, booking.","44px touch targets, 4.5:1 contrast, visible focus, described illustrations.","Each dish keeps its price in the row, giving the menu one clear place to update it."],"this-site":["One HTML file powers the site, with CSS and scripts embedded.","All thirteen stories are in the HTML; the script only adds the listening.","Keyboard-ready controls, reduced-motion support and 44px touch targets make the page easier to use.","One GitHub API request, cached for an hour, with a saved list as fallback."]};
+    const EVIDENCE = {"rag":["Hybrid retrieval: dense embeddings and BM25 keyword search, fused with Reciprocal Rank Fusion.","A cross-encoder reranker reorders the passages before an answer is written.","59 of 59 tests passing across chunking, retrieval metrics, citations and confidence scoring.","Every answer carries a numbered citation back to the passage it came from."],"fieldnote":["100% across 40 questions; caption-only search scored 60%.","The evaluation includes 15 questions that test evidence beyond plain text.","Each answer shows its source crop and page.","p95 latency of 2.4s, inside a 6s budget."],"orbitory":["Two solar systems contain ten sourced company books.","Each book follows a 12-chapter editorial structure and includes source citations.","Orbitory generates downloadable company-book PDFs from the same structured book data.","The live visual journey supports reduced motion and a 2D view."],"pathforge":["837 questions across 221 entries, generated from the entries themselves.","A correct answer opens the next step.","PostgreSQL full-text search with a generated tsvector column and a GIN index.","38 Prisma models; a deploy reseeds only when the content hash changes."],"trackpulse":["Keeps a longer GitHub traffic history and tracks follower changes over time.","Upkeep health grades A to D from push freshness, docs, license and activity.","Tracks follower changes from saved snapshots.","Compacts to the latest 10 snapshots when localStorage fills up."],"insync":["Zero-dependency node --test suite with 6 tests.","A hardened /api/chat proxy: rate limit, size limits, SSRF guard, 25s timeout.","True SSE streaming to Gemini, Claude, OpenAI, Groq or a local Ollama model.","Session notes are stored in browser storage; Ollama answers locally, while BYOK calls use /api/chat and your chosen provider."],"composio":["100 apps checked for authentication, access and whether a real API exists.","100% on 45 hand-checked judgments across 15 apps; this is an in-sample result.","A browser fallback for 403s, 202 challenges and JavaScript-only pages.","Every run is reproducible offline from a cached search response."],"skill2career":["Turns skills or a resume into roles to aim at and a plan to get there.","JWT auth with bcrypt-hashed passwords; MongoDB through Mongoose.","Backend deployed on Render, frontend on Vercel."],"sentinelai":["pytest: 124 passed, 84% coverage of the app.","Guardrails mask PII, API keys and passwords before a provider call, and block on policy.","A hash-chained audit log you can verify and export.","Rate limiting and a model router that picks the provider."],"mcp":["A checkpoint between an AI agent and its tools, before and during a call.","Tests exercise the gateway’s allow, warn and block decisions across the included scenarios.","B.Tech project at Graphic Era, supervised by Ms. Anamika Sharma.","Unit tests for every gateway component in tests/test_gateway.py."],"nexa":["Next.js App Router, REST handlers and Socket.IO served from one Node process.","Vitest integration tests cover authorization against a real embedded Postgres.","Optional embeddings for semantic search, with a lexical fallback the UI explains.","Session tokens stored only as SHA-256 hashes; bcrypt cost 12."],"kafal":["A one-page site for a made-up cafe: hours, menu, location, booking.","44px touch targets, 4.5:1 contrast, visible focus, described illustrations.","Each dish keeps its price in the row, giving the menu one clear place to update it."],"this-site":["One HTML file powers the site, with CSS and scripts embedded.","All 15 project stories and recordings are in the HTML.","Keyboard-ready controls, reduced-motion support and touch targets make the page easier to use.","The GitHub list uses a one-hour cache and a saved fallback."],"rampart":["Risk scores run from 0 to 100 and use transparent point rules, not AI or machine learning.","Suspicious fictional payments pause for a human case decision.","A SQLite database trigger backs an active account hold.","The demo uses fake data and never moves real money."],"headspace":["Choose a server-side AI rewrite or Quick Local Trim in the browser.","Quick Local Trim works without uploading prompt text.","The app caps saved original backups at 25 and history runs at 100 in browser storage.","Review each output because compression can change meaning or details."]};
     const STOP = {};
     ('a an the and or of to in on at for with about is are was were be been do does did done has have had she her hers he him his it its i me my you your we us they them this that these those any anything something what which who how can could would should will shall may might must please tell show give find there here work works worked working project projects built build made make use used using thing things thing like also just only very really more most some such than then them via per etc').split(' ').forEach(w => { if (w) STOP[w] = 1; });
     const SYN = {rag:['retrieval','embedding','vector','rerank','citation','chroma','bm25','semantic'],llm:['model','gpt','ollama','provider','openai','claude','gemini','prompt'],ai:['model','llm','agent','genai'],test:['tests','pytest','vitest','suite','coverage','assert'],tests:['test','pytest','vitest','suite','coverage'],testing:['test','pytest','vitest','suite','coverage'],quality:['test','coverage','eval','accuracy','audit'],postgres:['postgresql','sql','prisma','database','gin','tsvector'],postgresql:['postgres','sql','prisma','database'],sql:['postgres','postgresql','prisma','query'],database:['postgres','postgresql','sql','mongo','prisma','mongodb'],voice:['whisper','speech','transcript','audio','call','realtime'],speech:['whisper','voice','transcript','audio'],deploy:['deployed','vercel','render','production','ci'],deployed:['deploy','vercel','render','production'],security:['guardrail','injection','pii','mask','audit','auth','ssrf','rate limit'],safe:['guardrail','pii','mask','audit','policy'],agent:['mcp','tool','tools','guardrail','checkpoint'],agents:['agent','mcp','tool','guardrail'],auth:['jwt','bcrypt','session','token','oauth','password'],login:['auth','jwt','session','bcrypt'],python:['fastapi','flask','pytest'],typescript:['next.js','nextjs','react','prisma'],react:['next.js','typescript'],realtime:['socket.io','websocket','streaming','sse'],streaming:['sse','socket.io','stream'],accessibility:['contrast','focus','44px','screen reader','reduced motion'],performance:['latency','p95','cache','budget','fast'],speed:['latency','p95','cache'],eval:['evaluation','accuracy','baseline','benchmark','judgement'],evaluation:['eval','accuracy','baseline','benchmark'],accuracy:['eval','baseline','100%','score'],search:['retrieval','bm25','vector','full-text','semantic'],internship:['project','b.tech','graphic era'],production:['deploy','deployed','render','vercel','docker']};
