@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gunjan Jain | Gen AI Developer</title>
-<meta name="description" content="I'm Gunjan Jain, a Gen AI developer. I build search that answers from your own documents and shows the source, and checkpoints that keep AI agents inside the rules. Open to jobs and internships. I can start now.">
+<meta name="description" content="I'm Gunjan Jain, a Gen AI developer building retrieval systems with source-linked answers and guardrails for AI agents that use tools. Open to jobs and internships. Ready to start now.">
 <meta name="theme-color" content="#07080b">
 <meta property="og:title" content="Gunjan Jain | Gen AI Developer">
 <meta property="og:description" content="Thirteen projects, each one explained out loud in under twenty seconds.">
@@ -514,12 +514,13 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
 @media(max-width:980px){.projects{grid-auto-columns:calc((100% - var(--space-4))/2)}}
 @media(max-width:760px){.projects{grid-auto-columns:calc(100% - var(--space-4));padding-inline:var(--space-4);scroll-padding-inline:var(--space-4);overflow-y:hidden}}
 .pcard .pfoot .proof{display:grid;grid-template-columns:1fr;gap:var(--space-2);font-variant-numeric:tabular-nums;flex:1 0 100%}
-.pcard .pfoot .proof span{white-space:nowrap;line-height:1.3}
+.pcard .pfoot .proof span{white-space:normal;line-height:1.3}
 .projects{overflow-y:hidden}
 .projects::-webkit-scrollbar,.tabs::-webkit-scrollbar,.sheet-in::-webkit-scrollbar,pre::-webkit-scrollbar,.heat::-webkit-scrollbar,.chart-fig::-webkit-scrollbar{height:8px;width:8px}
 .projects::-webkit-scrollbar-track,.tabs::-webkit-scrollbar-track,.sheet-in::-webkit-scrollbar-track,pre::-webkit-scrollbar-track,.heat::-webkit-scrollbar-track,.chart-fig::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:99px}
 .projects::-webkit-scrollbar-thumb,.tabs::-webkit-scrollbar-thumb,.sheet-in::-webkit-scrollbar-thumb,pre::-webkit-scrollbar-thumb,.heat::-webkit-scrollbar-thumb,.chart-fig::-webkit-scrollbar-thumb{background:rgba(126,231,193,.48);border-radius:99px}
 @media(prefers-reduced-motion:reduce){.projects{scroll-behavior:auto}}
+@media(max-width:760px){.chips{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08);padding-bottom:var(--space-2)}.chip{flex:0 0 auto;white-space:nowrap}.chips::-webkit-scrollbar{height:8px}.chips::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:99px}.chips::-webkit-scrollbar-thumb{background:rgba(126,231,193,.48);border-radius:99px}}
 </style>
 </head>
 <body>
@@ -562,10 +563,10 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
         <p class="kicker"><span class="dot" aria-hidden="true"></span><span class="label">Dehradun, India · open to jobs and internships</span></p>
         <h1>Gunjan <em>Jain</em></h1>
 
-        <p class="role"><b>Gen AI developer.</b> I build search that answers from your own documents and shows where each answer came from. And the guardrails that keep an AI agent inside the rules.</p>
+        <p class="role"><b>Gen AI developer.</b> I build retrieval systems with source-linked answers and guardrails for AI agents that use tools.</p>
         <div class="stats">
           <div><b>13</b><span>projects<br>with audio</span></div>
-          <div><b>838</b><span>commits in<br>2026</span></div>
+          <div><b>838</b><span>contributions<br>in 2026</span></div>
           <div><b>124</b><span>tests passing<br>in SentinelAI</span></div>
         </div>
         <div class="cta">
@@ -589,10 +590,10 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <p class="label">01 / the work</p>
+          <p class="label">01 / engineering projects</p>
           <h2>Thirteen projects.<br>Press <em>play</em> on any of them.</h2>
         </div>
-        <p>Each one has a short recording where I say what it does and the one decision that made it work. The steps under the player follow what I am saying. If you would rather read, every project has a case file with the real code.</p>
+        <p>Each project has a short audio walkthrough, with the steps highlighted as it plays. The case file has the code and the choices behind it.</p>
       </div>
 
       <div class="ask rv" id="ask">
@@ -604,7 +605,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.3"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
           <input id="ask-input" type="search" autocomplete="off" spellcheck="false" placeholder="has she done RAG?" aria-label="Search the projects">
         </div>
-        <div class="chips">
+        <div class="chips" tabindex="0" role="region" aria-label="Project search topics">
           <button class="chip" type="button" data-q="RAG">RAG</button>
           <button class="chip" type="button" data-q="tests">tests</button>
           <button class="chip" type="button" data-q="Postgres">Postgres</button>
@@ -631,7 +632,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <p class="pcard-num">01</p>
             <h3>Document Search</h3>
             <p class="kind">Gen AI search</p>
-            <p class="line">I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p>
+            <p class="line">Local document search combines semantic and keyword retrieval, reranks the best passages and cites each answer.</p>
             <button class="listen" type="button" data-audio="audio/decode-rag.mp3" data-dur="15.12" aria-pressed="false" aria-label="Listen to Document Search explained, 0:15">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -663,7 +664,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <p class="pcard-num">02</p>
             <h3>Fieldnote</h3>
             <p class="kind">Gen AI search</p>
-            <p class="line">If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p>
+            <p class="line">Searches manuals, photos and call audio, then attaches the relevant page, image region or audio span to each answer.</p>
             <button class="listen" type="button" data-audio="audio/decode-fieldnote.mp3" data-dur="19.12" aria-pressed="false" aria-label="Listen to Fieldnote explained, 0:19">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -673,7 +674,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Three spaces, one search</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Rerank with existing vectors</span><span class="tc">0:06</span></li><li><span class="n">03</span><span class="t">Citation with the crop</span><span class="tc">0:13</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-fieldnote.mp3" style="width:100%;margin-top:14px" aria-label="Fieldnote, 0:19"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>100% across 40 questions</span><span>Caption-only search: 60%</span><span>Answer shows its source crop</span></div>
+              <div class="proof"><span>100% on 40 eval questions</span><span>15 picture-only questions: 100%</span><span>Caption-only baseline: 60% overall</span><span>Each answer shows its crop</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/fieldnote">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-fieldnote">Case file
@@ -689,13 +690,45 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
           </figure>
         </div>
       </article>
-      <article class="pcard rv" id="p-orbitory" data-answer="Orbitory maps companies and keeps every claim next to its source, with the gaps left visible.">
+      <article class="pcard rv" id="p-sentinelai" data-answer="SentinelAI checks model requests against PII rules and policy, selects the model and logs decisions in a hash-chained record.">
         <div class="pcard-grid">
           <div class="pcard-main">
             <p class="pcard-num">03</p>
+            <h3>SentinelAI</h3>
+            <p class="kind">AI safety</p>
+            <p class="line">A model gateway with PII checks, policy-based routing and a hash-chained audit log.</p>
+            <button class="listen" type="button" data-audio="audio/decode-sentinelai.mp3" data-dur="14.72" aria-pressed="false" aria-label="Listen to SentinelAI explained, 0:15">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
+              <span class="txt">Listen to how I built it</span>
+              <span class="dur">0:15</span>
+              <span class="wave" aria-hidden="true"><i style="height:8%"></i><i style="height:77%"></i><i style="height:84%"></i><i style="height:74%"></i><i style="height:85%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:55%"></i><i style="height:73%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:89%"></i><i style="height:92%"></i><i style="height:21%"></i><i style="height:70%"></i><i style="height:61%"></i><i style="height:78%"></i><i style="height:57%"></i><i style="height:72%"></i><i style="height:86%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:10%"></i><i style="height:8%"></i><i style="height:95%"></i><i style="height:83%"></i><i style="height:74%"></i><i style="height:21%"></i><i style="height:98%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:74%"></i><i style="height:64%"></i><i style="height:63%"></i><i style="height:10%"></i><i style="height:8%"></i><i style="height:79%"></i><i style="height:60%"></i><i style="height:78%"></i><i style="height:79%"></i><i style="height:68%"></i><i style="height:63%"></i><i style="height:12%"></i><i style="height:79%"></i><i style="height:82%"></i><i style="height:73%"></i><i style="height:100%"></i><i style="height:64%"></i><i style="height:87%"></i><i style="height:87%"></i><i style="height:48%"></i><i style="height:8%"></i></span>
+            </button>
+            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Mask before sending</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Policy decides</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">A log you can check</span><span class="tc">0:10</span></li></ol></div>
+            <noscript><audio controls preload="none" src="audio/decode-sentinelai.mp3" style="width:100%;margin-top:14px" aria-label="SentinelAI, 0:15"></audio></noscript>
+            <div class="pfoot">
+              <div class="proof"><span>PII filters + model routing</span><span>Audit log flags edits</span><span>Policy checks before model requests</span></div>
+              <div class="spacer"></div>
+              <div class="links-row"><a class="link" href="https://sentinelai-iota-swart.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/sentinelai">View code ↗</a>
+              <button class="case-btn" type="button" data-open="case-sentinelai">Case file
+                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button></div>
+            </div>
+            <p class="live" data-repo="sentinelai"></p>
+            <p class="margin-note" style="margin-top:14px">124 tests, 84% coverage</p>
+            <ul class="stack-ref" hidden><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Alembic</li></ul>
+          </div>
+          <figure class="cover">
+            <img src="cover-sentinelai.svg" alt="Cover illustration: an app request passing through a shield, with allow and block outcomes and a decision log." width="800" height="400" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </article>
+      <article class="pcard rv" id="p-orbitory" data-answer="Orbitory maps companies and keeps every claim next to its source, with the gaps left visible.">
+        <div class="pcard-grid">
+          <div class="pcard-main">
+            <p class="pcard-num">04</p>
             <h3>Orbitory</h3>
             <p class="kind">Web product</p>
-            <p class="line">I made a map of companies so you can see how an industry fits together, then zoom in on the decisions that shaped a business.</p>
+            <p class="line">A company map shows how an industry fits together, then lets you inspect the decisions behind a business.</p>
             <button class="listen" type="button" data-audio="audio/decode-orbitory.mp3" data-dur="12.76" aria-pressed="false" aria-label="Listen to Orbitory explained, 0:13">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -724,7 +757,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <article class="pcard rv" id="p-pathforge" data-answer="Pathforge is a learning game where a correct answer opens the next step.">
         <div class="pcard-grid">
           <div class="pcard-main">
-            <p class="pcard-num">04</p>
+            <p class="pcard-num">05</p>
             <h3>Pathforge</h3>
             <p class="kind">Learning design</p>
             <p class="line">A learning game where a correct answer opens the next step.</p>
@@ -756,10 +789,10 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <article class="pcard rv" id="p-trackpulse" data-answer="TrackPulse keeps GitHub traffic and follower history in an archive you control.">
         <div class="pcard-grid">
           <div class="pcard-main">
-            <p class="pcard-num">05</p>
+            <p class="pcard-num">06</p>
             <h3>TrackPulse</h3>
             <p class="kind">Web analytics</p>
-            <p class="line">TrackPulse keeps a longer GitHub traffic history and records follower changes over time.</p>
+            <p class="line">TrackPulse keeps GitHub traffic beyond the API's 14-day window and tracks follower changes by numeric ID.</p>
             <button class="listen" type="button" data-audio="audio/decode-trackpulse.mp3" data-dur="10.84" aria-pressed="false" aria-label="Listen to TrackPulse explained, 0:11">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -769,7 +802,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Diff the snapshots</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Grade the upkeep</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Read GitHub once</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-trackpulse.mp3" style="width:100%;margin-top:14px" aria-label="TrackPulse, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>GitHub traffic beyond 14 days</span><span>Health grade from 6 checks</span><span>Followers matched by numeric ID</span></div>
+              <div class="proof"><span>GitHub traffic beyond 14 days</span><span>Repository maintenance: 6 indicators</span><span>Followers matched by numeric ID</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://git-trackpulse.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/Git-trackpulse">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-trackpulse">Case file
@@ -788,7 +821,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <article class="pcard rv" id="p-insync" data-answer="InSync adds live microphone transcription, browser-stored session notes and AI answers with a provider you choose.">
         <div class="pcard-grid">
           <div class="pcard-main">
-            <p class="pcard-num">06</p>
+            <p class="pcard-num">07</p>
             <h3>InSync</h3>
             <p class="kind">AI copilot</p>
             <p class="line">A call copilot for live microphone transcription, AI answers and browser-stored session notes.</p>
@@ -820,10 +853,10 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <article class="pcard rv" id="p-composio" data-answer="100 Apps Research checked which of 100 apps an AI assistant can really connect to, and what blocks the rest.">
         <div class="pcard-grid">
           <div class="pcard-main">
-            <p class="pcard-num">07</p>
+            <p class="pcard-num">08</p>
             <h3>100 Apps Research</h3>
             <p class="kind">AI research</p>
-            <p class="line">I researched 100 apps to find out which ones an AI assistant can connect to, and what gets in the way.</p>
+            <p class="line">I reviewed official documentation for 100 apps, then hand-checked 15.</p>
             <button class="listen" type="button" data-audio="audio/decode-100apps.mp3" data-dur="15.12" aria-pressed="false" aria-label="Listen to 100 Apps Research explained, 0:15">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -833,7 +866,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">How you sign in</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Whether you can get access</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">The verdict</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-100apps.mp3" style="width:100%;margin-top:14px" aria-label="100 Apps Research, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>100 apps checked</span><span>15 apps hand-checked</span></div>
+              <div class="proof"><span>100 app docs reviewed</span><span>15 apps hand-checked</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://gunjannnn30.github.io/composio-app-research/">Case study ↗</a><a class="link" href="https://github.com/Gunjannnn30/composio-app-research">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-composio">Case file
@@ -852,10 +885,10 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <article class="pcard rv" id="p-skill2career" data-answer="Skill2Career turns skills or a resume into the roles you are closest to and what to learn next.">
         <div class="pcard-grid">
           <div class="pcard-main">
-            <p class="pcard-num">08</p>
+            <p class="pcard-num">09</p>
             <h3>Skill2Career</h3>
             <p class="kind">Gen AI tool</p>
-            <p class="line">I made a tool that turns your skills or résumé into a list of roles to explore and a plan for what to learn next.</p>
+            <p class="line">Matches skills and résumés to roles with Gemini, backed by deterministic rules for the fallback.</p>
             <button class="listen" type="button" data-audio="audio/decode-skill2career.mp3" data-dur="9.92" aria-pressed="false" aria-label="Listen to Skill2Career explained, 0:10">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -865,7 +898,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Read the resume</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Match the roles</span><span class="tc">0:03</span></li><li><span class="n">03</span><span class="t">Guard the session</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-skill2career.mp3" style="width:100%;margin-top:14px" aria-label="Skill2Career, 0:10"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>Matching with fallback rules</span><span>30 skills, 4 role templates</span><span>Second model at 1.5s</span></div>
+              <div class="proof"><span>Matching with fallback rules</span><span>30 skills, 4 role templates</span><span>Deterministic rules fallback</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://skill2career-frontend.vercel.app/">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/skill2career-engine">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-skill2career">Case file
@@ -881,45 +914,13 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
           </figure>
         </div>
       </article>
-      <article class="pcard rv" id="p-sentinelai" data-answer="SentinelAI sits between an app and a model: it masks personal data, applies policy, picks the model and keeps a log you can verify.">
-        <div class="pcard-grid">
-          <div class="pcard-main">
-            <p class="pcard-num">09</p>
-            <h3>SentinelAI</h3>
-            <p class="kind">AI safety</p>
-            <p class="line">I built a checkpoint that decides what an app may send to a model, what gets blanked out, and which model answers, and keeps a record you can check for edits.</p>
-            <button class="listen" type="button" data-audio="audio/decode-sentinelai.mp3" data-dur="14.72" aria-pressed="false" aria-label="Listen to SentinelAI explained, 0:15">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
-              <span class="txt">Listen to how I built it</span>
-              <span class="dur">0:15</span>
-              <span class="wave" aria-hidden="true"><i style="height:8%"></i><i style="height:77%"></i><i style="height:84%"></i><i style="height:74%"></i><i style="height:85%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:55%"></i><i style="height:73%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:89%"></i><i style="height:92%"></i><i style="height:21%"></i><i style="height:70%"></i><i style="height:61%"></i><i style="height:78%"></i><i style="height:57%"></i><i style="height:72%"></i><i style="height:86%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:10%"></i><i style="height:8%"></i><i style="height:95%"></i><i style="height:83%"></i><i style="height:74%"></i><i style="height:21%"></i><i style="height:98%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:74%"></i><i style="height:64%"></i><i style="height:63%"></i><i style="height:10%"></i><i style="height:8%"></i><i style="height:79%"></i><i style="height:60%"></i><i style="height:78%"></i><i style="height:79%"></i><i style="height:68%"></i><i style="height:63%"></i><i style="height:12%"></i><i style="height:79%"></i><i style="height:82%"></i><i style="height:73%"></i><i style="height:100%"></i><i style="height:64%"></i><i style="height:87%"></i><i style="height:87%"></i><i style="height:48%"></i><i style="height:8%"></i></span>
-            </button>
-            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Mask before sending</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Policy decides</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">A log you can check</span><span class="tc">0:10</span></li></ol></div>
-            <noscript><audio controls preload="none" src="audio/decode-sentinelai.mp3" style="width:100%;margin-top:14px" aria-label="SentinelAI, 0:15"></audio></noscript>
-            <div class="pfoot">
-              <div class="proof"><span>PII filters + model routing</span><span>Audit log flags edits</span><span>Checks run before each tool call</span></div>
-              <div class="spacer"></div>
-              <div class="links-row"><a class="link" href="https://sentinelai-iota-swart.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/sentinelai">View code ↗</a>
-              <button class="case-btn" type="button" data-open="case-sentinelai">Case file
-                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button></div>
-            </div>
-            <p class="live" data-repo="sentinelai"></p>
-            <p class="margin-note" style="margin-top:14px">124 tests, 84% coverage</p>
-            <ul class="stack-ref" hidden><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Alembic</li></ul>
-          </div>
-          <figure class="cover">
-            <img src="cover-sentinelai.svg" alt="Cover illustration: an app request passing through a shield, with allow and block outcomes and a decision log." width="800" height="400" loading="lazy" decoding="async">
-          </figure>
-        </div>
-      </article>
       <article class="pcard rv" id="p-mcp" data-answer="MCP Security Gateway is my final-year project: a checkpoint between an AI agent and the tools it calls.">
         <div class="pcard-grid">
           <div class="pcard-main">
             <p class="pcard-num">10</p>
             <h3>MCP Security Gateway</h3>
             <p class="kind">Agent guardrails<span class="tag">final-year project</span></p>
-            <p class="line">For my college project, I built a checkpoint for AI assistants that use other tools.</p>
+            <p class="line">A tool-call gateway prototype that checks permissions and flags anomalous activity, built as a final-year project.</p>
             <button class="listen" type="button" data-audio="audio/decode-mcp.mp3" data-dur="12.96" aria-pressed="false" aria-label="Listen to MCP Security Gateway explained, 0:13">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -1015,7 +1016,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <p class="pcard-num">13</p>
             <h3>This Portfolio</h3>
             <p class="kind">Web project<span class="tag">the page you are reading</span></p>
-            <p class="line">I made this site as a short tour. You can walk through my work or jump straight to the part you need.</p>
+            <p class="line">A one-page portfolio with a project rail, browser search, audio walkthroughs and case files.</p>
             <button class="listen" type="button" data-audio="audio/decode-portfolio.mp3" data-dur="10.88" aria-pressed="false" aria-label="Listen to This Portfolio explained, 0:11">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -1049,7 +1050,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <p class="label">02 / shipping proof</p>
+          <p class="label">02 / GitHub activity</p>
           <h2><em>838</em> contributions in 2026</h2>
         </div>
         <p>Read from my GitHub on 25 Dec 2026. In the grid, each column is a week and each square a day; brighter means more work that day. The chart adds the days up by month.</p>
@@ -1074,7 +1075,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <div class="sec-head rv">
         <div>
           <p class="label">03 / experience</p>
-          <h2>Where I <em>learned</em> it.</h2>
+          <h2>Professional experience.</h2>
         </div>
         <p>I started by testing and grading AI answers. Running teams came next.</p>
       </div>
@@ -1090,7 +1091,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <div class="sec-head rv">
         <div>
           <p class="label">04 / writing</p>
-          <h2>What I <em>share</em>.</h2>
+          <h2>Writing.</h2>
         </div>
         <p>I write about how products and AI actually work, in plain words.</p>
       </div>
@@ -1117,12 +1118,12 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <div class="sec-head rv" style="margin-bottom:24px">
         <div>
           <p class="label">05 / contact</p>
-          <h2>Let's <em>talk</em>.</h2>
+          <h2>Contact.</h2>
         </div>
       </div>
       <div class="contact rv">
         <div>
-          <p class="big">Open to jobs and internships. <em>I can start now.</em></p>
+          <p class="big">Open to jobs and internships. <em>Ready to start now.</em></p>
           <a class="mail" href="mailto:gunjan.workbusiness@gmail.com?subject=Role%20at%20your%20team">gunjan.workbusiness@gmail.com</a>
         </div>
         <div class="side">
@@ -1157,9 +1158,9 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <p class="line" style="margin-top:16px">I build search that answers from your own documents and shows where the answer came from, and the guardrails that keep an AI agent inside the rules. Graduating June 2027, open to jobs and internships, can start now.</p>
+    <p class="line" style="margin-top:16px">I build retrieval systems that combine semantic and keyword search, rerank passages and cite their sources. I also build policy checks for AI agents that use tools. Graduating June 2027, open to jobs and internships and ready to start now.</p>
     <div class="quick-grid">
-      <div><b>100%</b><span>on the 40-question Fieldnote test; caption-only search scored 60%.</span></div>
+      <div><b>100%</b><span>on the 40-question Fieldnote evaluation; 15 questions required image evidence.</span></div>
       <div><b>124</b><span>backend tests passing in SentinelAI, 84% coverage</span></div>
       <div><b>45s → 8s</b><span>rerank time in Document Search, with 59 tests holding the pipeline</span></div>
     </div>
@@ -1195,7 +1196,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">I made a search tool that answers from your documents and shows where the answer came from. It runs on your own machine.</p>
+        <p class="line" style="margin-top:16px">The pipeline fuses semantic and BM25 search, reranks passages, then checks citations and confidence before returning an answer.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Ask a question</li><li><b>02</b>02Find useful passages</li><li><b>03</b>03Check the answer</li></ol>
@@ -1260,14 +1261,14 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">If you’re fixing a unit on a roof, you need the right diagram now. I made a tool that finds it in manuals, photos and call notes.</p>
+        <p class="line" style="margin-top:16px">Fieldnote searches service manuals, job-site photos and call audio, then attaches the relevant page, image region or audio span to each answer.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Ask a question</li><li><b>02</b>02Search three sources</li><li><b>03</b>03Show the proof</li></ol>
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: I show the original page and the exact part of the image that supports the answer.</p><p>I built search across text, images and audio, then designed how answers cite each source. It answered all 40 test questions correctly (100%); caption-only search scored 60%, and each answer includes its source crop.</p>
+          <p>My decision: I show the original page and the exact part of the image that supports the answer.</p><p>The 40-question project evaluation ran CPU-only on an 8-core machine. Fifteen questions required image evidence; Fieldnote answered all 15 and all 40 overall. A caption-only baseline scored 60% overall and 0% on the picture-only set. All answers carried image crops; page citations pointed to the right page in 90% of cases.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1301,14 +1302,14 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
     )</code></pre><p class="path">fieldnote/answer/citations.py</p></div>
         </div>
         <p class="demo-note">Run Fieldnote locally to index and search manuals, photos and call notes; the repository documents Docker and CLI setup.</p>
-        <div class="sheet-foot"><a class="btn" href="https://github.com/Gunjannnn30/fieldnote">View code ↗</a></div>
+        <div class="sheet-foot"><a class="btn" href="https://github.com/Gunjannnn30/fieldnote">View code ↗</a><a class="btn" href="https://github.com/Gunjannnn30/fieldnote/blob/main/data/artifacts/eval_report.md">Evaluation report ↗</a></div>
       </div>
     </dialog>
     <dialog class="sheet" id="case-orbitory" aria-labelledby="case-orbitory-t">
       <div class="sheet-in">
         <div class="sheet-head">
           <div>
-            <p class="label">03 · Web product</p>
+            <p class="label">04 · Web product</p>
             <h3 id="case-orbitory-t">Orbitory</h3>
           </div>
           <button class="sheet-close" type="button" aria-label="Close">
@@ -1366,7 +1367,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
       <div class="sheet-in">
         <div class="sheet-head">
           <div>
-            <p class="label">04 · Learning design</p>
+            <p class="label">05 · Learning design</p>
             <h3 id="case-pathforge-t">Pathforge</h3>
           </div>
           <button class="sheet-close" type="button" aria-label="Close">
@@ -1430,21 +1431,21 @@ export function xpForLevel(level: number): number {
       <div class="sheet-in">
         <div class="sheet-head">
           <div>
-            <p class="label">05 · Web analytics</p>
+            <p class="label">06 · Web analytics</p>
             <h3 id="case-trackpulse-t">TrackPulse</h3>
           </div>
           <button class="sheet-close" type="button" aria-label="Close">
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">TrackPulse keeps a longer GitHub traffic history and tracks follower changes over time.</p>
+        <p class="line" style="margin-top:16px">TrackPulse keeps GitHub traffic beyond the API's 14-day window and tracks follower changes by numeric ID.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Open a profile</li><li><b>02</b>02Keep the history</li><li><b>03</b>03See what changed</li></ol>
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>Your token is stored in browser storage, and the archive downloads as a file you keep.</p><p>I built the archive, scoring and screens. Each repo gets a health grade from six checks; numeric IDs keep renamed accounts tied to the same person in the activity history.</p>
+          <p>Your token is stored in browser storage, and the archive downloads as a file you keep.</p><p>I built the archive, scoring and screens. Its six-factor score summarizes repository-maintenance signals; numeric IDs preserve follower identity across username changes.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1457,7 +1458,7 @@ export function xpForLevel(level: number): number {
   for (const [id, user] of after) if (!before.has(id)) changes.push({ type: &quot;followed&quot;, user, at: current.takenAt });
   for (const [id, user] of before) if (!after.has(id)) changes.push({ type: &quot;unfollowed&quot;, user, at: current.takenAt });
   return changes;
-}</code></pre><p class="path">src/lib/snapshot-engine.ts</p></div><div class="panel" role="tabpanel" id="trackpulse-1" aria-labelledby="t-trackpulse-1" hidden><p class="note">Six checks, weighted, turned into an A to D grade.</p><pre><code>export function evaluateRepoHealth(repo: RepoSummary): RepoHealth {
+}</code></pre><p class="path">src/lib/snapshot-engine.ts</p></div><div class="panel" role="tabpanel" id="trackpulse-1" aria-labelledby="t-trackpulse-1" hidden><p class="note">The weighted score combines six repository-maintenance signals.</p><pre><code>export function evaluateRepoHealth(repo: RepoSummary): RepoHealth {
   const checks: Check[] = [
     { id: &quot;pushed&quot;, label: &quot;Pushed in 30 days&quot;, weight: 25, pass: daysSince(repo.pushedAt) &lt;= 30 },
     { id: &quot;readme&quot;, label: &quot;README&quot;, weight: 15, pass: Boolean(repo.readme?.length) },
@@ -1487,7 +1488,7 @@ export function xpForLevel(level: number): number {
       <div class="sheet-in">
         <div class="sheet-head">
           <div>
-            <p class="label">06 · AI copilot</p>
+            <p class="label">07 · AI copilot</p>
             <h3 id="case-insync-t">InSync</h3>
           </div>
           <button class="sheet-close" type="button" aria-label="Close">
@@ -1553,14 +1554,14 @@ function writeSse(res: VercelRes, payload: Record&lt;string, unknown&gt;) {
       <div class="sheet-in">
         <div class="sheet-head">
           <div>
-            <p class="label">07 · AI research</p>
+            <p class="label">08 · AI research</p>
             <h3 id="case-composio-t">100 Apps Research</h3>
           </div>
           <button class="sheet-close" type="button" aria-label="Close">
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">I researched 100 apps to map their AI assistant integrations, authentication and API access.</p>
+        <p class="line" style="margin-top:16px">I reviewed official documentation for 100 apps to map assistant access, authentication and API support, then hand-checked 15 apps.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Find the docs</li><li><b>02</b>02Check who gets access</li><li><b>03</b>03Verify a sample</li></ol>
@@ -1622,21 +1623,21 @@ function writeSse(res: VercelRes, payload: Record&lt;string, unknown&gt;) {
       <div class="sheet-in">
         <div class="sheet-head">
           <div>
-            <p class="label">08 · Gen AI tool</p>
+            <p class="label">09 · Gen AI tool</p>
             <h3 id="case-skill2career-t">Skill2Career</h3>
           </div>
           <button class="sheet-close" type="button" aria-label="Close">
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">I made a tool that turns your skills or résumé into a list of roles to explore and a plan for what to learn next.</p>
+        <p class="line" style="margin-top:16px">Skill2Career combines Gemini analysis with deterministic skill rules to suggest roles and learning steps from a résumé or skill list.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Add your skills</li><li><b>02</b>02Find related roles</li><li><b>03</b>03Plan what to learn</li></ol>
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>Role matching continues with the app’s skill and role rules when the model service is unavailable.</p><p>I worked on role matching, learning plans and the fallback. Thirty skills and four role templates keep matching available while a second model takes over after 1.5 seconds.</p>
+          <p>Role matching continues with the app’s skill and role rules when the model service is unavailable.</p><p>I worked on role matching, learning plans and the fallback. When Gemini is unavailable, deterministic role rules keep matching available; 30 skills and four templates support the rule engine.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1696,14 +1697,14 @@ matchedRoles.sort((a, b) =&gt; b.match - a.match);</code></pre><p class="path">s
       <div class="sheet-in">
         <div class="sheet-head">
           <div>
-            <p class="label">09 · AI safety</p>
+            <p class="label">03 · AI safety</p>
             <h3 id="case-sentinelai-t">SentinelAI</h3>
           </div>
           <button class="sheet-close" type="button" aria-label="Close">
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">I built a checkpoint that filters sensitive data before an app sends it to a model, selects the model and records each decision.</p>
+        <p class="line" style="margin-top:16px">SentinelAI routes model requests through PII checks, policy rules and model selection. Its hash-chained audit log makes later edits detectable.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01App makes a request</li><li><b>02</b>02Check the rules</li><li><b>03</b>03Record the decision</li></ol>
@@ -1715,7 +1716,7 @@ matchedRoles.sort((a, b) =&gt; b.match - a.match);</code></pre><p class="path">s
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
           <div class="tabs" role="tablist" aria-label="Parts of SentinelAI"><button class="tab" type="button" role="tab" aria-selected="true" aria-controls="sentinelai-0" id="t-sentinelai-0">Mask before sending</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="sentinelai-1" id="t-sentinelai-1">Policy decides</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="sentinelai-2" id="t-sentinelai-2">A log you can check</button></div>
-          <div class="panel" role="tabpanel" id="sentinelai-0" aria-labelledby="t-sentinelai-0"><p class="note">Cards, emails, phones and keys are replaced with tokens before anything leaves for a model.</p><pre><code>def find_pii(text: str, config: PiiConfig | None = None) -&gt; list[PiiMatch]:
+          <div class="panel" role="tabpanel" id="sentinelai-0" aria-labelledby="t-sentinelai-0"><p class="note">Detected card, email, phone and key patterns can be tokenized before provider calls; each match records the rule that triggered it.</p><pre><code>def find_pii(text: str, config: PiiConfig | None = None) -&gt; list[PiiMatch]:
     cfg = config or PiiConfig()
     candidates: list[tuple[str, int, int]] = []
     for type_name, pattern in _PATTERNS:
@@ -1783,7 +1784,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">For my college project, I built a checkpoint for AI assistants that use other tools.</p>
+        <p class="line" style="margin-top:16px">For my final-year project, I built an MCP gateway prototype that checks tool calls against policy and flags unusual activity.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Assistant asks</li><li><b>02</b>02Check the call</li><li><b>03</b>03Allow, warn or block</li></ol>
