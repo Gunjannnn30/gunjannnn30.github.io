@@ -14,9 +14,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237ee7c1'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' fill='%23070a09' text-anchor='middle'%3EGJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="portrait.jpg" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunjan Jain","jobTitle":"Gen AI Developer","url":"https://gunjannnn30.github.io/","image":"https://gunjannnn30.github.io/portrait.jpg","email":"mailto:gunjan.workbusiness@gmail.com","description":"Gen AI developer building search that cites its source and guardrails that keep AI agents inside the rules.","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Graphic Era"},"sameAs":["https://github.com/Gunjannnn30","https://gunjannnn30.substack.com/","https://www.instagram.com/gunjan.decodes"],"knowsAbout":["Retrieval-augmented generation","LLM evaluation","AI agent guardrails","Python","FastAPI","Next.js","PostgreSQL"]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="gunjan-photo-2026-12-25.jpg" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunjan Jain","jobTitle":"Gen AI Developer","url":"https://gunjannnn30.github.io/","image":"https://gunjannnn30.github.io/gunjan-photo-2026-12-25.jpg","email":"mailto:gunjan.workbusiness@gmail.com","description":"Gen AI developer building search that cites its source and guardrails that keep AI agents inside the rules.","address":{"@type":"PostalAddress","addressLocality":"Dehradun","addressRegion":"Uttarakhand","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Graphic Era"},"sameAs":["https://github.com/Gunjannnn30","https://gunjannnn30.substack.com/","https://www.instagram.com/gunjan.decodes"],"knowsAbout":["Retrieval-augmented generation","LLM evaluation","AI agent guardrails","Python","FastAPI","Next.js","PostgreSQL"]}</script>
 <style>/* ============================================================
    Gunjan Jain, portfolio
    One file, no build step. Written by hand, section by section.
@@ -36,10 +36,44 @@
   --sand:#e9c9a2;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;
   --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --hand:'Caveat','Segoe Script',cursive;
+
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --gut:clamp(18px,5vw,52px);
   --maxw:1140px;
+  --space-unit:4px;
+  --space-1:calc(var(--space-unit)*1);
+  --space-2:calc(var(--space-unit)*2);
+  --space-3:calc(var(--space-unit)*3);
+  --space-4:calc(var(--space-unit)*4);
+  --space-5:calc(var(--space-unit)*5);
+  --space-6:calc(var(--space-unit)*6);
+  --space-7:calc(var(--space-unit)*7);
+  --space-8:calc(var(--space-unit)*8);
+  --space-9:calc(var(--space-unit)*9);
+  --space-10:calc(var(--space-unit)*10);
+  --space-11:calc(var(--space-unit)*11);
+  --space-12:calc(var(--space-unit)*12);
+  --space-13:calc(var(--space-unit)*13);
+  --space-14:calc(var(--space-unit)*14);
+  --space-15:calc(var(--space-unit)*15);
+  --space-16:calc(var(--space-unit)*16);
+  --space-17:calc(var(--space-unit)*17);
+  --space-18:calc(var(--space-unit)*18);
+  --space-19:calc(var(--space-unit)*19);
+  --space-20:calc(var(--space-unit)*20);
+  --space-21:calc(var(--space-unit)*21);
+  --space-22:calc(var(--space-unit)*22);
+  --space-23:calc(var(--space-unit)*23);
+  --space-24:calc(var(--space-unit)*24);
+  --space-25:calc(var(--space-unit)*25);
+  --space-26:calc(var(--space-unit)*26);
+  --space-27:calc(var(--space-unit)*27);
+  --space-28:calc(var(--space-unit)*28);
+  --space-29:calc(var(--space-unit)*29);
+  --space-30:calc(var(--space-unit)*30);
+  --space-31:calc(var(--space-unit)*31);
+  --space-32:calc(var(--space-unit)*32);
+  --body-size:16px;
   --ease:cubic-bezier(.2,.9,.25,1);
 }
 *{box-sizing:border-box}
@@ -47,7 +81,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font:400 16.5px/1.72 var(--body);
+  font:400 var(--body-size)/1.6 var(--body);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   overflow-x:hidden;
 }
@@ -61,26 +95,59 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .wrap{width:min(100% - 2*var(--gut),var(--maxw));margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ---------- paper grain + stars ---------- */
-.sky{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
-  radial-gradient(1200px 700px at 76% -14%,rgba(126,231,193,.07),transparent 60%),
-  radial-gradient(900px 620px at 2% 4%,rgba(120,140,215,.055),transparent 62%),
-  linear-gradient(180deg,#08090f 0%,#06070c 46%,#05060a 100%)}
-.sky i{position:absolute;inset:-10%;display:block;background-repeat:repeat;opacity:.5}
-.sky .s1{background-image:radial-gradient(circle at 13% 27%,#eaf1f7 0 .6px,transparent 1.3px),radial-gradient(circle at 64% 72%,#dfe8f1 0 .55px,transparent 1.2px);background-size:137px 129px,181px 163px;opacity:.22}
-.sky .s2{background-image:radial-gradient(circle at 31% 51%,#f4fafd 0 .8px,transparent 1.6px),radial-gradient(circle at 82% 19%,#e7eef4 0 .6px,transparent 1.3px);background-size:223px 197px,271px 239px;opacity:.16}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:screen;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+/* ---------- layered universe ---------- */
+ .sky{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:radial-gradient(1000px 700px at 76% -14%,rgba(126,231,193,.035),transparent 62%),linear-gradient(180deg,#08090f 0%,#06070c 46%,#05060a 100%)}
+.sky .s1,.sky .s2,.sky .s3{position:absolute;inset:-10%;display:block;background-repeat:repeat;pointer-events:none}
+.sky .s1{background-image:radial-gradient(circle at 13% 27%,#eaf1f7 0 .55px,transparent 1.2px),radial-gradient(circle at 64% 72%,#dfe8f1 0 .5px,transparent 1.2px),radial-gradient(circle at 84% 34%,#a8c4dc 0 .45px,transparent 1.1px);background-size:181px 167px,233px 211px,307px 277px;opacity:.22;animation:star-far 220s linear infinite alternate}
+.sky .s2{background-image:radial-gradient(circle at 31% 51%,#f4fafd 0 .8px,transparent 1.7px),radial-gradient(circle at 82% 19%,#e7eef4 0 .6px,transparent 1.4px),radial-gradient(circle at 48% 82%,#f0c997 0 .55px,transparent 1.3px);background-size:271px 239px,347px 311px,419px 383px;opacity:.2;animation:star-mid 112s linear infinite alternate}
+.sky .s3{background-image:radial-gradient(circle at 22% 35%,#f9f5e9 0 1px,transparent 2px),radial-gradient(circle at 68% 69%,#c8e8ff 0 .9px,transparent 2px),linear-gradient(100deg,transparent 0 49.7%,rgba(180,210,238,.4) 49.9% 50%,transparent 50.2%);background-size:263px 233px,389px 347px,503px 467px;opacity:.11;animation:star-near 58s linear infinite alternate}
+.nebula{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.12}
+.nebula-a{width:min(68vw,720px);height:min(50vw,520px);left:-24vw;top:42vh;background:radial-gradient(ellipse at 55% 50%,rgba(82,141,183,.2),rgba(69,115,154,.08) 28%,transparent 70%);animation:nebula-breathe 88s ease-in-out infinite alternate}
+.nebula-b{width:min(56vw,560px);height:min(42vw,420px);right:-20vw;top:118vh;background:radial-gradient(ellipse at 48% 50%,rgba(179,117,90,.18),rgba(101,88,145,.09) 30%,transparent 72%);animation:nebula-breathe 112s ease-in-out infinite alternate-reverse}
+.galaxy-path{position:absolute;inset:0;pointer-events:none}
+.galaxy-main{position:absolute;top:8vh;right:-18vw;width:min(78vw,820px);height:min(54vw,560px);border-radius:50%;transform:rotate(-23deg);opacity:.38;mix-blend-mode:screen;background:
+  radial-gradient(ellipse at 50% 50%,rgba(255,238,207,.72) 0 .7%,rgba(255,208,149,.38) 1.8%,rgba(224,174,145,.13) 4%,transparent 10%),
+  conic-gradient(from 16deg at 50% 50%,transparent 0 14deg,rgba(97,164,204,.16) 19deg,rgba(122,210,205,.08) 31deg,transparent 47deg,transparent 172deg,rgba(94,148,196,.16) 189deg,rgba(234,196,155,.08) 205deg,transparent 224deg,transparent 344deg,rgba(121,175,211,.1) 355deg,transparent 360deg),
+  radial-gradient(ellipse at center,transparent 0 12%,rgba(167,196,219,.07) 18%,transparent 58%);mask-image:radial-gradient(ellipse at center,#000 0 12%,rgba(0,0,0,.82) 38%,transparent 74%);animation:galaxy-turn 360s linear infinite}
+.galaxy-main::before{content:"";position:absolute;inset:8% 2%;border-radius:50%;background:conic-gradient(from 42deg at 50% 50%,transparent 0 24deg,rgba(118,190,217,.13) 35deg,transparent 62deg,transparent 196deg,rgba(225,179,137,.11) 212deg,transparent 242deg);mask-image:radial-gradient(ellipse at center,transparent 0 7%,#000 18% 52%,transparent 74%)}
+.galaxy-core{position:absolute;left:49%;top:49%;width:5%;height:7%;border-radius:50%;background:radial-gradient(circle,#fff4dc 0 10%,rgba(255,218,169,.65) 28%,rgba(255,202,149,.15) 60%,transparent 100%);box-shadow:0 0 34px rgba(255,208,152,.25);transform:translate(-50%,-50%)}
+.dust-lane{position:absolute;left:4%;top:51%;width:92%;height:4%;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(5,7,13,.72) 22%,rgba(5,7,13,.86) 48%,rgba(5,7,13,.62) 71%,transparent);transform:rotate(-8deg);opacity:.56}
+.galaxy-far{position:absolute;width:210px;height:104px;border-radius:50%;opacity:.14;mix-blend-mode:screen;background:radial-gradient(ellipse at center,rgba(227,202,166,.46) 0 1.3%,rgba(129,168,201,.21) 4%,transparent 14%),conic-gradient(from 25deg at center,transparent 0 36deg,rgba(105,165,202,.15) 54deg,transparent 92deg,transparent 210deg,rgba(202,168,145,.12) 230deg,transparent 268deg);mask-image:radial-gradient(ellipse,#000 0 20%,transparent 75%)}
+.galaxy-far-a{left:-52px;top:22vh;transform:rotate(18deg)}
+.galaxy-far-b{right:8vw;top:158vh;width:152px;height:80px;transform:rotate(-31deg);opacity:.1}
+.solar-path{position:absolute;inset:0;pointer-events:none}
+.solar-system{position:absolute;top:47vh;right:4vw;width:230px;height:230px;transform:rotate(-12deg);opacity:.76;mix-blend-mode:screen}
+.sun{position:absolute;left:50%;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 38%,#fff5dc 0 14%,#ffd99b 34%,#e9a86c 62%,rgba(231,154,93,.12) 100%);box-shadow:0 0 22px rgba(255,201,141,.35),0 0 54px rgba(255,174,112,.16)}
+.orbit{position:absolute;inset:var(--orbit-inset);border:1px solid rgba(174,205,224,.2);border-radius:50%;transform:rotateX(68deg) rotateZ(-21deg);transform-style:preserve-3d}
+.orbit-one{--orbit-inset:25%}.orbit-two{--orbit-inset:12%}.orbit-three{--orbit-inset:0}.orbit-four{--orbit-inset:-13%;border-color:rgba(174,205,224,.12)}
+.planet-track{position:absolute;inset:0;transform-origin:50% 50%;animation:orbit-turn var(--orbit-speed,72s) linear infinite}
+.orbit-one .planet-track{--orbit-speed:42s}.orbit-two .planet-track{--orbit-speed:66s}.orbit-three .planet-track{--orbit-speed:94s}.orbit-four .planet-track{--orbit-speed:126s}
+.planet{position:absolute;left:50%;top:0;width:6px;height:6px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff 0 4%,var(--planet-color) 18%,rgba(64,91,115,.7) 72%);box-shadow:0 0 9px color-mix(in srgb,var(--planet-color),transparent 55%)}
+.planet-one{--planet-color:#9ed9e6;width:4px;height:4px}.planet-two{--planet-color:#e6b27d;width:6px;height:6px}.planet-three{--planet-color:#86c4b1;width:7px;height:7px}.planet-four{--planet-color:#9caddd;width:5px;height:5px}
+.planet-three::after{content:"";position:absolute;inset:-3px -5px;border:1px solid rgba(211,202,180,.32);border-radius:50%;transform:rotateX(58deg)}
+@keyframes star-far{to{transform:translate3d(8px,-5px,0)}}
+@keyframes star-mid{to{transform:translate3d(-18px,12px,0)}}
+@keyframes star-near{to{transform:translate3d(25px,-17px,0)}}
+@keyframes galaxy-turn{to{transform:rotate(337deg)}}
+@keyframes orbit-turn{to{transform:rotateZ(1turn)}}
+@keyframes nebula-breathe{from{opacity:.07;transform:scale(.97)}to{opacity:.16;transform:scale(1.03)}}
+@keyframes solar-journey{0%{transform:translate3d(0,0,0);opacity:.8}24%{transform:translate3d(-8vw,-10vh,0);opacity:.34}48%{transform:translate3d(-18vw,-22vh,0);opacity:.08}100%{transform:translate3d(-24vw,-38vh,0);opacity:0}}
+@keyframes galaxy-journey{0%{transform:translate3d(0,0,0) scale(.92);opacity:.2}35%{transform:translate3d(-9vw,8vh,0) scale(1.04);opacity:.42}72%{transform:translate3d(6vw,-8vh,0) scale(.83);opacity:.22}100%{transform:translate3d(0,-34vh,0) scale(.72);opacity:.08}}
+@supports (animation-timeline:scroll(root block)){
+  .solar-path{animation:solar-journey 1s linear both;animation-timeline:scroll(root block);animation-range:0% 36%}
+  .galaxy-path{animation:galaxy-journey 1s linear both;animation-timeline:scroll(root block);animation-range:12% 78%}
+}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 
 /* ---------- type ---------- */
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.022em;line-height:1.02}
 .label{font:600 .66rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
-.hand{font-family:var(--hand);font-size:1.35rem;line-height:1.25;color:var(--sand);font-weight:500;letter-spacing:.01em}
-.squig{display:block;height:9px;margin-top:6px;width:min(100%,220px);color:var(--green);opacity:.65}
+.margin-note{font-family:var(--serif);font-style:italic;font-size:var(--body-size);line-height:1.45;color:var(--sand);border-top:1px solid var(--line-2);padding-top:var(--space-2);margin-top:var(--space-4)}.margin-note .label{display:block;margin-bottom:var(--space-1)}
+
 
 /* ---------- header ---------- */
 .top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(7,8,11,.72);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:18px;height:62px}
+.top-in{display:flex;align-items:center;gap:var(--space-4);height:62px}
 .mark{font-family:var(--serif);font-size:1.06rem;letter-spacing:-.01em}
 .mark span{color:var(--ink-3);font-size:.92rem}
 .nav{margin-left:auto;display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
@@ -88,7 +155,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.022em;line-he
 .nav a:hover{color:var(--ink)}
 .nav a.on{color:var(--ink)}
 .nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--green)}
-.nav .cv{color:var(--ink);border:1px solid var(--line-2);border-radius:2px;padding:6px 11px;font-size:.78rem}
+.nav .cv{color:var(--ink);border:1px solid var(--line-2);border-radius:2px;padding:var(--space-2) var(--space-3);font-size:.78rem}
 .nav .cv:hover{border-color:var(--green);color:var(--green)}
 .quickbtn{font-size:.78rem;color:var(--ink-3);border-bottom:1px dashed var(--line-2);padding-bottom:2px}
 .quickbtn:hover{color:var(--green);border-color:var(--green)}
@@ -97,19 +164,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.022em;line-he
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(38px,7vw,86px) 0 clamp(30px,5vw,58px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(28px,5vw,64px);align-items:start}
-.kicker{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(var(--space-7),5vw,var(--space-16));align-items:start}
+.kicker{display:flex;align-items:center;gap:var(--space-2);margin-bottom:20px}
 .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(126,231,193,.12)}
 h1{font-size:clamp(3.1rem,8.6vw,6.6rem);letter-spacing:-.035em}
 h1 em{font-style:italic;color:var(--green)}
-.role{margin-top:14px;font-size:clamp(1rem,1.6vw,1.16rem);color:var(--ink-2);max-width:46ch}
+.role{margin-top:var(--space-4);font-size:clamp(1rem,1.6vw,1.16rem);color:var(--ink-2);max-width:46ch}
 .role b{color:var(--ink);font-weight:600}
-.stats{display:flex;flex-wrap:wrap;gap:clamp(18px,3.4vw,44px);margin-top:clamp(26px,3.6vw,40px);padding-top:22px;border-top:1px solid var(--line)}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(var(--space-4),3.4vw,var(--space-11));margin-top:clamp(var(--space-6),3.6vw,var(--space-10));padding-top:var(--space-6);border-top:1px solid var(--line)}
 .stats div{min-width:0}
 .stats b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1;color:var(--ink);letter-spacing:-.02em}
-.stats span{display:block;margin-top:7px;font-size:.78rem;color:var(--ink-3);line-height:1.4}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3.4vw,34px)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:2px;font-size:.88rem;transition:border-color .18s,color .18s,background .18s,transform .18s}
+.stats span{display:block;margin-top:var(--space-2);font-size:.78rem;color:var(--ink-3);line-height:1.4}
+.cta{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:clamp(24px,3.4vw,34px)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);border:1px solid var(--line-2);border-radius:2px;font-size:.88rem;transition:border-color .18s,color .18s,background .18s,transform .18s}
 .btn:hover{border-color:var(--green);color:var(--green)}
 .btn.solid{background:var(--ink);color:#08090c;border-color:var(--ink);font-weight:500}
 .btn.solid:hover{background:var(--green);border-color:var(--green);color:#04120e}
@@ -118,53 +185,53 @@ h1 em{font-style:italic;color:var(--green)}
 
 /* photo, uncropped */
 .photo{position:relative;transform:rotate(-1.1deg);margin-top:10px}
-.photo img{width:100%;height:auto;aspect-ratio:456/570;object-fit:contain;background:#0b0c11;border:1px solid var(--line);border-radius:2px;filter:saturate(.98) contrast(1.04) brightness(1.07)}
+.photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#0b0c11;border:1px solid var(--line);border-radius:2px;filter:saturate(.98) contrast(1.04) brightness(1.07)}
 .photo .tape{position:absolute;width:86px;height:22px;background:linear-gradient(180deg,rgba(233,201,162,.26),rgba(233,201,162,.14));top:-11px;left:50%;transform:translateX(-50%) rotate(-2.5deg);clip-path:polygon(2% 0,99% 5%,100% 94%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .photo .tape.b{display:none}
-.photo figcaption{margin-top:12px;font-size:.8rem;color:var(--ink-3);line-height:1.55;padding-left:2px}
+.photo figcaption{margin-top:var(--space-3);font-size:.8rem;color:var(--ink-3);line-height:1.55;padding-left:2px}
 .photo figcaption b{color:var(--ink-2);font-weight:600}
-.hero-note{margin-top:18px;display:flex;gap:10px;align-items:flex-start}
-.hero-note svg{flex:0 0 auto;margin-top:4px;color:var(--sand);opacity:.75}
+.hero-note{margin-top:var(--space-4);display:flex;gap:var(--space-2);align-items:flex-start}
+.hero-note svg{flex:0 0 auto;margin-top:var(--space-1);color:var(--sand);opacity:.75}
 
 /* ---------- sections ---------- */
-.sec{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(20px,4vw,54px);align-items:end;margin-bottom:clamp(28px,4vw,46px)}
+.sec{padding:clamp(var(--space-12),7vw,var(--space-24)) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(var(--space-5),4vw,var(--space-14));align-items:end;margin-bottom:clamp(28px,4vw,46px)}
 .sec-head h2{font-size:clamp(2.1rem,5vw,3.6rem);letter-spacing:-.03em;margin-top:10px}
 .sec-head h2 em{font-style:italic;color:var(--green)}
 .sec-head p{color:var(--ink-2);font-size:1rem;max-width:44ch}
 
 /* ---------- project cards ---------- */
 .projects{display:grid;gap:clamp(14px,2vw,20px)}
-.pcard{position:relative;border:1px solid var(--line);border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,.008));padding:clamp(18px,2.6vw,30px);transition:border-color .2s,background .2s}
+.pcard{position:relative;border:1px solid var(--line);border-radius:2px;background:linear-gradient(180deg,rgba(10,13,19,.96),rgba(7,9,14,.96));padding:clamp(var(--space-4),2.6vw,var(--space-8));transition:border-color .2s,background .2s}
 .pcard:hover{border-color:var(--line-2)}
 .pcard.playing{border-color:rgba(126,231,193,.42);background:linear-gradient(180deg,rgba(126,231,193,.05),rgba(255,255,255,.01))}
-.pcard-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,224px);gap:clamp(18px,3vw,34px);align-items:start}
+.pcard-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,224px);gap:clamp(var(--space-4),3vw,var(--space-8));align-items:start}
 .pcard-num{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--ink-3)}
-.pcard h3{font-size:clamp(1.5rem,2.9vw,2.15rem);margin-top:8px;letter-spacing:-.02em}
+.pcard h3{font-size:clamp(1.5rem,2.9vw,2.15rem);margin-top:var(--space-2);letter-spacing:-.02em}
 .pcard h3 a:hover{color:var(--green)}
-.pcard .kind{font-size:.78rem;color:var(--ink-3);margin-top:6px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pcard .kind{font-size:.78rem;color:var(--ink-3);margin-top:var(--space-2);display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
 .tag{font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sand);border:1px solid rgba(233,201,162,.32);border-radius:999px;padding:4px 9px}
-.pcard .line{margin-top:12px;color:var(--ink-2);font-size:.98rem;max-width:52ch}
+.pcard .line{margin-top:var(--space-3);color:var(--ink-2);font-size:.98rem;max-width:52ch}
 .cover{position:relative;transform:rotate(.8deg)}
 .cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:2px;background:#0a0b10;filter:brightness(.88) saturate(.94) contrast(1.02)}
 .cover .tape{display:none}
 
 /* listen */
-.listen{margin-top:16px;width:100%;display:flex;align-items:center;gap:12px;border:1px solid rgba(126,231,193,.34);background:rgba(126,231,193,.05);border-radius:2px;padding:11px 14px;text-align:left;transition:background .18s,border-color .18s}
+.listen{margin-top:var(--space-4);width:100%;display:flex;align-items:center;gap:var(--space-3);border:1px solid rgba(126,231,193,.34);background:rgba(126,231,193,.05);border-radius:2px;padding:var(--space-3) var(--space-4);text-align:left;transition:background .18s,border-color .18s}
 .listen:hover{background:rgba(126,231,193,.11);border-color:var(--green)}
 .listen .ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--green);color:#04120e;display:grid;place-items:center}
 .listen .ic svg{width:11px;height:11px}
 .listen .txt{font-size:.86rem;color:var(--green);white-space:nowrap;font-weight:500}
 .listen .dur{font:500 .72rem/1 var(--mono);color:var(--ink-3);letter-spacing:.06em}
-.wave{flex:1 1 auto;display:flex;align-items:center;gap:2px;height:22px;min-width:60px}
+.wave{flex:1 1 auto;display:flex;align-items:center;gap:var(--space-1);height:22px;min-width:60px}
 .wave i{flex:1 1 auto;background:rgba(126,231,193,.28);border-radius:1px;min-height:2px;transition:background .1s,height .1s}
 .wave i.on{background:var(--green)}
 .pcard.playing .listen{background:rgba(126,231,193,.12);border-color:var(--green)}
 
-.steps{margin-top:2px;max-height:0;overflow:hidden;transition:max-height .42s var(--ease),opacity .3s;opacity:0}
+.steps{margin-top:var(--space-1);max-height:0;overflow:hidden;transition:max-height .42s var(--ease),opacity .3s;opacity:0}
 .pcard.playing .steps,.pcard.open .steps{max-height:340px;opacity:1}
-.steps ol{margin-top:14px;display:grid;gap:1px;border-left:1px solid var(--line);padding-left:0}
-.steps li{display:flex;align-items:baseline;gap:12px;padding:9px 0 9px 14px;position:relative;color:var(--ink-3);font-size:.9rem;transition:color .3s}
+.steps ol{margin-top:var(--space-4);display:grid;gap:1px;border-left:1px solid var(--line);padding-left:0}
+.steps li{display:flex;align-items:baseline;gap:var(--space-3);padding:var(--space-2) 0 var(--space-2) var(--space-4);position:relative;color:var(--ink-3);font-size:.9rem;transition:color .3s}
 .steps li:before{content:"";position:absolute;left:-4px;top:16px;width:7px;height:7px;border-radius:50%;border:1px solid var(--line-2);background:var(--bg);transition:background .3s,border-color .3s,box-shadow .3s}
 .steps li.on{color:var(--ink)}
 .steps li.on:before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px rgba(126,231,193,.14)}
@@ -174,13 +241,13 @@ h1 em{font-style:italic;color:var(--green)}
 .steps .t{flex:1 1 auto}
 .steps .tc{font:400 .68rem/1 var(--mono);color:var(--ink-3);letter-spacing:.06em;flex:0 0 auto}
 
-.pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.pfoot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4);margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--line)}
 .pfoot .proof{font-size:.78rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:4px 12px}
 .pfoot .proof b{color:var(--ink-2);font-weight:600}
 .pfoot .live{font-size:.72rem;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
 .pfoot .live b{color:var(--green-dim)}
 .pfoot .spacer{margin-left:auto}
-.link{font-size:.82rem;color:var(--ink-2);border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .18s,border-color .18s}
+.link{font-size:.82rem;color:var(--ink-2);border-bottom:1px solid var(--line-2);padding-bottom:var(--space-1);transition:color .18s,border-color .18s}
 .link:hover{color:var(--green);border-color:var(--green)}
 .case-btn{font-size:.82rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
 .case-btn:hover{color:var(--green)}
@@ -188,51 +255,51 @@ h1 em{font-style:italic;color:var(--green)}
 .case-btn:hover svg{transform:translate(2px,-2px)}
 
 /* ---------- ask ---------- */
-.ask{border:1px solid var(--line);border-radius:2px;padding:clamp(18px,2.6vw,28px);background:rgba(255,255,255,.018)}
+.ask{border:1px solid var(--line);border-radius:2px;padding:clamp(var(--space-4),2.6vw,var(--space-7));background:rgba(255,255,255,.018)}
 .ask-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px}
 .ask-top h3{font-size:1.35rem}
 .ask-top p{font-size:.86rem;color:var(--ink-3)}
-.ask-field{display:flex;align-items:center;gap:10px;margin-top:16px;border-bottom:1px solid var(--line-2);padding-bottom:10px}
+.ask-field{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4);border-bottom:1px solid var(--line-2);padding-bottom:10px}
 .ask-field svg{flex:0 0 auto;color:var(--ink-3)}
 .ask-field input{flex:1 1 auto;background:none;border:0;color:var(--ink);font:400 1.06rem/1.5 var(--body);min-width:0}
 .ask-field input::placeholder{color:var(--ink-3)}
 .ask-field input:focus{outline:none}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.chip{font-size:.78rem;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;transition:border-color .16s,color .16s}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:14px}
+.chip{font-size:.78rem;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:var(--space-2) var(--space-3);transition:border-color .16s,color .16s}
 .chip:hover{border-color:var(--green);color:var(--green)}
-.results{margin-top:20px;display:grid;gap:1px}
-.hit{display:block;width:100%;text-align:left;padding:15px 0;border-top:1px solid var(--line);transition:opacity .2s}
+.results{margin-top:var(--space-5);display:grid;gap:1px}
+.hit{display:block;width:100%;text-align:left;padding:var(--space-4) 0;border-top:1px solid var(--line);transition:opacity .2s}
 .hit:hover .hit-name{color:var(--green)}
 .hit-top{display:flex;align-items:baseline;gap:10px}
 .hit-n{font:500 .68rem/1 var(--mono);color:var(--ink-3);letter-spacing:.14em}
 .hit-name{font-family:var(--serif);font-size:1.14rem;letter-spacing:-.01em}
 .hit-kind{font-size:.72rem;color:var(--ink-3);margin-left:auto;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.hit-answer{display:block;margin-top:6px;color:var(--ink-2);font-size:.94rem;max-width:64ch}
-.hit-ev{display:block;margin-top:9px;color:var(--ink-3);font-size:.84rem;border-left:1px solid var(--line-2);padding-left:12px;max-width:62ch}
+.hit-answer{display:block;margin-top:var(--space-2);color:var(--ink-2);font-size:.94rem;max-width:64ch}
+.hit-ev{display:block;margin-top:var(--space-2);color:var(--ink-3);font-size:.84rem;border-left:1px solid var(--line-2);padding-left:var(--space-3);max-width:62ch}
 .hit:first-child .hit-name{font-size:1.32rem}
 .hit:first-child .hit-answer{color:var(--ink)}
-.empty{color:var(--ink-3);font-size:.92rem;padding-top:14px;border-top:1px solid var(--line)}
+.empty{color:var(--ink-3);font-size:.92rem;padding-top:var(--space-4);border-top:1px solid var(--line)}
 
 /* ---------- proof ---------- */
 .proof-block{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,4vw,46px)}
 .proof-block > div,.proof-block figure{min-width:0}
-.proof-block .cap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.proof-block .cap{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);margin-bottom:12px}
 .proof-block .cap span{font-size:.8rem;color:var(--ink-3)}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;overflow-x:auto;padding-bottom:6px;width:100%;max-width:100%}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:var(--space-1);overflow-x:auto;padding-bottom:var(--space-2);width:100%;max-width:100%}
 .heat i{width:11px;height:11px;border-radius:1px;background:rgba(255,255,255,.05)}
 .heat i[data-l="1"]{background:rgba(126,231,193,.24)}
 .heat i[data-l="2"]{background:rgba(126,231,193,.44)}
 .heat i[data-l="3"]{background:rgba(126,231,193,.66)}
 .heat i[data-l="4"]{background:rgba(126,231,193,.92)}
 .heat i.blank{visibility:hidden}
-.heat-legend{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:.72rem;color:var(--ink-3)}
+.heat-legend{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-2);font-size:.72rem;color:var(--ink-3)}
 .heat-legend i{width:11px;height:11px;border-radius:1px;background:rgba(255,255,255,.05)}
 .heat-legend i[data-l="1"]{background:rgba(126,231,193,.24)}
 .heat-legend i[data-l="2"]{background:rgba(126,231,193,.44)}
 .heat-legend i[data-l="3"]{background:rgba(126,231,193,.66)}
 .heat-legend i[data-l="4"]{background:rgba(126,231,193,.92)}
 .chart{width:100%;height:auto;display:block}
-.chart-fig figcaption{margin-top:12px;font-size:.82rem;color:var(--ink-3);max-width:56ch}
+.chart-fig figcaption{margin-top:var(--space-3);font-size:.82rem;color:var(--ink-3);max-width:56ch}
 
 /* ---------- experience ---------- */
 .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:2px;overflow:hidden}
@@ -240,85 +307,85 @@ h1 em{font-style:italic;color:var(--green)}
 .track .when{font:500 .68rem/1 var(--mono);letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
 .track h3{font-size:1.24rem;margin-top:10px}
 .track p{color:var(--ink-2);font-size:.92rem;margin-top:8px}
-.track .stat{margin-top:12px;font-size:.8rem;color:var(--ink-3)}
+.track .stat{margin-top:var(--space-3);font-size:.8rem;color:var(--ink-3)}
 .track .stat b{color:var(--green);font-weight:600}
 .history-btn{margin-top:18px}
 
 /* ---------- writing ---------- */
 .writing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.wcard{border:1px solid var(--line);border-radius:2px;padding:clamp(18px,2.4vw,26px);background:rgba(255,255,255,.015)}
+.wcard{border:1px solid var(--line);border-radius:2px;padding:clamp(var(--space-4),2.4vw,var(--space-6));background:rgba(255,255,255,.015)}
 .wcard h3{font-size:1.24rem;margin-top:10px}
 .wcard p{color:var(--ink-2);font-size:.92rem;margin-top:8px}
 .wcard .btn{margin-top:16px}
-.articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-top:14px}
 .art{display:block;border:1px solid var(--line);border-radius:2px;overflow:hidden;transition:border-color .18s,transform .18s}
 .art:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .art img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.9}
 .art .ac{padding:12px 14px 16px}
 .art time{font:500 .66rem/1 var(--mono);letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
-.art h4{font-family:var(--serif);font-weight:500;font-size:1rem;line-height:1.3;margin-top:8px;letter-spacing:-.01em}
+.art h4{font-family:var(--serif);font-weight:500;font-size:1rem;line-height:1.3;margin-top:var(--space-2);letter-spacing:-.01em}
 .art:hover h4{color:var(--green)}
 
 /* ---------- contact ---------- */
-.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:start}
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(var(--space-5),4vw,var(--space-12));align-items:start}
 .contact .big{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.14;letter-spacing:-.02em}
 .contact .big em{font-style:italic;color:var(--green)}
-.mail{display:inline-block;margin-top:18px;font-size:clamp(1rem,2vw,1.2rem);border-bottom:1px solid var(--line-2);padding-bottom:3px}
+.mail{display:inline-block;margin-top:var(--space-4);font-size:clamp(1rem,2vw,1.2rem);border-bottom:1px solid var(--line-2);padding-bottom:3px}
 .mail:hover{color:var(--green);border-color:var(--green)}
 .contact .side{display:grid;gap:10px}
-.contact .side a{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:13px 16px;border-radius:2px;font-size:.9rem;transition:border-color .18s,color .18s}
+.contact .side a{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:var(--space-3) var(--space-4);border-radius:2px;font-size:.9rem;transition:border-color .18s,color .18s}
 .contact .side a:hover{border-color:var(--green);color:var(--green)}
 .contact .side a span{color:var(--ink-3);font-size:.8rem}
 
 /* ---------- footer ---------- */
-.foot{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:clamp(40px,6vw,80px)}
-.foot-in{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:baseline;font-size:.8rem;color:var(--ink-3)}
+.foot{border-top:1px solid var(--line);padding:var(--space-8) 0 var(--space-12);margin-top:clamp(40px,6vw,80px)}
+.foot-in{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);align-items:baseline;font-size:.8rem;color:var(--ink-3)}
 .foot-in a:hover{color:var(--green)}
 .foot-in .spacer{margin-left:auto}
 
 /* ---------- dialog / case file ---------- */
 dialog.sheet{width:min(100% - 24px,880px);max-height:min(88vh,900px);padding:0;border:1px solid var(--line-2);border-radius:3px;background:#0a0b10;color:var(--ink);overflow:hidden}
 dialog.sheet::backdrop{background:rgba(3,4,7,.78);backdrop-filter:blur(6px)}
-.sheet-in{max-height:min(88vh,900px);overflow-y:auto;padding:clamp(20px,3.4vw,40px)}
-.sheet-head{display:flex;align-items:flex-start;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sheet-in{max-height:min(88vh,900px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08);padding:clamp(20px,3.4vw,40px)}
+.sheet-head{display:flex;align-items:flex-start;gap:var(--space-4);padding-bottom:var(--space-4);border-bottom:1px solid var(--line)}
 .sheet-head h3{font-size:clamp(1.5rem,3vw,2rem);margin-top:6px}
 .sheet-close{margin-left:auto;width:36px;height:36px;border:1px solid var(--line);border-radius:2px;display:grid;place-items:center;color:var(--ink-2);flex:0 0 auto}
 .sheet-close:hover{border-color:var(--green);color:var(--green)}
 .sheet-sec{margin-top:26px}
 .sheet-sec > .label{display:block;margin-bottom:10px}
 .flow{display:flex;flex-wrap:wrap;gap:8px}
-.flow li{border:1px solid var(--line);border-radius:2px;padding:9px 12px;font-size:.84rem;color:var(--ink-2);display:flex;gap:8px;align-items:baseline}
+.flow li{border:1px solid var(--line);border-radius:2px;padding:var(--space-2) var(--space-3);font-size:.84rem;color:var(--ink-2);display:flex;gap:var(--space-2);align-items:baseline}
 .flow li b{font:500 .66rem/1 var(--mono);color:var(--green-dim);letter-spacing:.1em}
-.choices p{color:var(--ink-2);font-size:.94rem;margin-bottom:10px;max-width:70ch}
+.choices p{color:var(--ink-2);font-size:.94rem;margin-bottom:var(--space-2);max-width:70ch}
 .choices b{color:var(--ink);font-weight:600}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tab{border:1px solid var(--line);border-radius:2px;padding:8px 12px;font-size:.82rem;color:var(--ink-2);transition:border-color .16s,color .16s,background .16s}
+.tabs{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08);gap:var(--space-2);margin-bottom:14px}
+.tab{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;border:1px solid var(--line);border-radius:2px;padding:var(--space-2) var(--space-3);font-size:.82rem;color:var(--ink-2);transition:border-color .16s,color .16s,background .16s}
 .tab:hover{border-color:var(--line-2);color:var(--ink)}
 .tab[aria-selected="true"]{border-color:rgba(126,231,193,.5);background:var(--green-soft);color:var(--green)}
 .panel[hidden]{display:none}
-.panel .note{font-size:.9rem;color:var(--ink-2);margin-bottom:12px;max-width:66ch}
-pre{margin:0;background:#06070b;border:1px solid var(--line);border-radius:2px;padding:14px;overflow-x:auto}
+.panel .note{font-size:.9rem;color:var(--ink-2);margin-bottom:var(--space-3);max-width:66ch}
+pre{margin:0;background:#06070b;border:1px solid var(--line);border-radius:2px;padding:var(--space-4);overflow-x:auto}
 code{font:400 .78rem/1.6 var(--mono);color:#d7dbd6}
 pre code{white-space:pre}
-.path{margin-top:8px;font:400 .7rem/1 var(--mono);color:var(--ink-3);letter-spacing:.06em}
-.demo-note{margin-top:18px;font-size:.9rem;color:var(--ink-2)}
+.path{margin-top:var(--space-2);font:400 .7rem/1 var(--mono);color:var(--ink-3);letter-spacing:.06em}
+.demo-note{margin-top:var(--space-4);font-size:.9rem;color:var(--ink-2)}
 .demo-note a{color:var(--green);border-bottom:1px solid rgba(126,231,193,.4)}
-.sheet-foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px}
+.sheet-foot{margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px}
 
 /* quick card */
-.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);margin-top:20px}
 .quick-grid div{border:1px solid var(--line);padding:14px}
 .quick-grid b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--green)}
-.quick-grid span{display:block;font-size:.76rem;color:var(--ink-3);margin-top:6px;line-height:1.4}
+.quick-grid span{display:block;font-size:.76rem;color:var(--ink-3);margin-top:var(--space-2);line-height:1.4}
 
 /* role sheet */
 .roles{display:grid;gap:1px;margin-top:22px}
-.job{padding:20px 0;border-top:1px solid var(--line)}
+.job{padding:var(--space-5) 0;border-top:1px solid var(--line)}
 .job .when{font:500 .68rem/1 var(--mono);letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
-.job h4{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-top:8px;letter-spacing:-.01em}
+.job h4{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-top:var(--space-2);letter-spacing:-.01em}
 .job .org{font-size:.86rem;color:var(--ink-3);margin-top:4px}
-.job ul{margin-top:10px;display:grid;gap:7px}
-.job li{position:relative;padding-left:16px;font-size:.9rem;color:var(--ink-2)}
+.job ul{margin-top:var(--space-2);display:grid;gap:7px}
+.job li{position:relative;padding-left:var(--space-4);font-size:.9rem;color:var(--ink-2)}
 .job li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--green-dim)}
 .job b{color:var(--ink);font-weight:600}
 .links-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
@@ -352,7 +419,7 @@ pre code{white-space:pre}
   .stats b{font-size:1.3rem}
   .stats span{font-size:.7rem}
   .cover img{max-height:220px;object-fit:contain;background:transparent}
-  .listen{padding:10px 12px;gap:9px}
+  .listen{padding:var(--space-2) var(--space-3);gap:9px}
   .listen .txt{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .listen .wave{display:none}
   .listen .dur{margin-left:auto}
@@ -360,7 +427,7 @@ pre code{white-space:pre}
   .burger{display:block}
   .top-in{gap:12px}
   .nav[data-open="true"]{display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0a0b10;border-bottom:1px solid var(--line);padding:8px var(--gut) 16px}
-  .nav[data-open="true"] a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .nav[data-open="true"] a{padding:var(--space-3) 0;border-bottom:1px solid var(--line);font-size:.95rem}
   .nav[data-open="true"] .cv{border:0;border-bottom:0;padding:12px 0}
   .pcard-grid{grid-template-columns:1fr;gap:14px}
   .cover{order:-1;max-width:100%;transform:rotate(.6deg)}
@@ -368,7 +435,7 @@ pre code{white-space:pre}
   .track{grid-template-columns:1fr}
   .writing,.articles,.quick-grid{grid-template-columns:1fr}
   .listen .txt{white-space:normal}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:8px;padding:9px 14px;background:rgba(7,8,11,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:var(--space-2);padding:var(--space-2) var(--space-4);background:rgba(7,8,11,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
   .mbar.show{transform:none}
   .mbar .btn{flex:1 1 0;justify-content:center;min-height:42px}
   .foot{padding-bottom:86px}
@@ -378,10 +445,97 @@ pre code{white-space:pre}
   .stats{gap:16px}
   .stats b{font-size:1.35rem}
 }
+.projects{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--space-4))/2);grid-template-rows:1fr;gap:var(--space-4);margin-top:var(--space-6);padding-inline:var(--space-2);min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--space-2);touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08)}
+.projects::-webkit-scrollbar,.tabs::-webkit-scrollbar,.sheet-in::-webkit-scrollbar,pre::-webkit-scrollbar,.heat::-webkit-scrollbar,.chart-fig::-webkit-scrollbar{height:8px;width:8px}
+.projects::-webkit-scrollbar-track,.tabs::-webkit-scrollbar-track,.sheet-in::-webkit-scrollbar-track,pre::-webkit-scrollbar-track,.heat::-webkit-scrollbar-track,.chart-fig::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:99px}
+.projects::-webkit-scrollbar-thumb,.tabs::-webkit-scrollbar-thumb,.sheet-in::-webkit-scrollbar-thumb,pre::-webkit-scrollbar-thumb,.heat::-webkit-scrollbar-thumb,.chart-fig::-webkit-scrollbar-thumb{background:rgba(126,231,193,.48);border-radius:99px}
+.pcard{align-self:start;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;background:linear-gradient(180deg,rgba(10,13,19,.96),rgba(7,9,14,.96))}
+.pcard.search-hit{outline:1px solid rgba(126,231,193,.72);outline-offset:3px;box-shadow:0 0 34px rgba(126,231,193,.09)}
+.rail-controls{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-2);margin-top:var(--space-5);margin-bottom:var(--space-2)}
+.rail-arrow{width:44px;height:44px;border:1px solid var(--line-2);border-radius:2px;display:grid;place-items:center;color:var(--ink);background:rgba(9,11,16,.88);transition:border-color .18s,color .18s,background .18s}
+.rail-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rail-arrow:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+.rail-arrow:disabled{opacity:.42;cursor:default}
+.rail-count{font:600 var(--body-size)/1 var(--mono);min-width:88px;text-align:center;color:var(--ink-2);letter-spacing:.08em}
+.pcard .pfoot .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-3);width:100%}
+.pcard .pfoot .proof span{min-width:0;border-top:1px solid var(--line);padding-top:var(--space-2);line-height:1.4}
+.sheet-in{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08);scrollbar-gutter:stable}
+.tabs{flex-wrap:nowrap;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08);padding-bottom:var(--space-2)}
+.tab{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+pre{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08)}
+.chart-fig{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08)}
+.chart{min-width:760px}
+.heat{scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08)}
+.pcard{padding:var(--space-6)}
+.pcard-grid{gap:var(--space-5)}
+.sheet-in{padding:var(--space-6);}
+.sheet-sec{max-width:74ch}
+.sheet-in p{max-width:74ch}
+.sheet-in pre{max-width:100%}
+.sec-head>p{max-width:64ch}
+@media(max-width:760px){
+  .projects{grid-auto-columns:100%;gap:var(--space-4);padding-inline:var(--space-2);scroll-padding-inline:var(--space-2)}
+  .pcard{padding:var(--space-6)}
+  .pcard-grid{gap:var(--space-4)}
+  .pcard .pfoot .proof{grid-template-columns:1fr}
+  .rail-controls{justify-content:center}
+  .chart-fig{max-width:100%}
+  .mbar{position:static;bottom:auto;transform:none;margin-top:var(--space-6);}
+  .mbar.show{transform:none}
+  .foot{padding-bottom:var(--space-6)}
+}
+
+
+/* ---------- scale, contrast and readable body type ---------- */
+body{font-size:var(--body-size);line-height:1.6}
+body *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(h1 *):not(h2 *):not(h3 *):not(h4 *):not(h5 *):not(h6 *):not(svg):not(svg *){font-size:var(--body-size)!important;line-height:1.5}
+.stats b,.quick-grid b{font-size:clamp(1.5rem,2.6vw,2.05rem)!important;line-height:1!important}
+.pcard{padding:var(--space-6)!important;background:linear-gradient(180deg,rgba(10,13,19,.96),rgba(7,9,14,.96))}
+.pcard-grid{gap:var(--space-5)!important}
+.pcard .line{max-width:52ch}
+.pcard .pfoot .proof span{line-height:1.4}
+.sheet-in{padding:var(--space-6);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08)}
+pre{max-width:100%;white-space:pre;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08)}
+.chart-fig{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08)}
+.chart{min-width:760px}
+@media(max-width:760px){
+ .projects{grid-auto-columns:100%;gap:var(--space-4);padding-inline:var(--space-2);scroll-padding-inline:var(--space-2)}
+ .pcard{padding:var(--space-6)!important}
+ .pcard-grid{gap:var(--space-4)!important}
+ .pcard .pfoot .proof{grid-template-columns:1fr}
+ .rail-controls{justify-content:center}
+ .mbar{position:static;bottom:auto;transform:none;margin-top:var(--space-6)}
+ .mbar.show{transform:none}
+ .foot{padding-bottom:var(--space-6)}
+}
+@media(prefers-reduced-motion:reduce){.sky *{animation:none!important;scroll-behavior:auto!important}}
+html.tab-hidden .sky *{animation-play-state:paused!important}
+
+@media(max-width:980px){.projects{grid-auto-columns:calc((100% - var(--space-4))/2)}}
+@media(max-width:760px){.projects{grid-auto-columns:calc(100% - var(--space-4));padding-inline:var(--space-4);scroll-padding-inline:var(--space-4);overflow-y:hidden}}
+.pcard .pfoot .proof{display:grid;grid-template-columns:1fr;gap:var(--space-2);font-variant-numeric:tabular-nums;flex:1 0 100%}
+.pcard .pfoot .proof span{white-space:nowrap;line-height:1.3}
+.projects{overflow-y:hidden}
+.projects::-webkit-scrollbar,.tabs::-webkit-scrollbar,.sheet-in::-webkit-scrollbar,pre::-webkit-scrollbar,.heat::-webkit-scrollbar,.chart-fig::-webkit-scrollbar{height:8px;width:8px}
+.projects::-webkit-scrollbar-track,.tabs::-webkit-scrollbar-track,.sheet-in::-webkit-scrollbar-track,pre::-webkit-scrollbar-track,.heat::-webkit-scrollbar-track,.chart-fig::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:99px}
+.projects::-webkit-scrollbar-thumb,.tabs::-webkit-scrollbar-thumb,.sheet-in::-webkit-scrollbar-thumb,pre::-webkit-scrollbar-thumb,.heat::-webkit-scrollbar-thumb,.chart-fig::-webkit-scrollbar-thumb{background:rgba(126,231,193,.48);border-radius:99px}
+@media(prefers-reduced-motion:reduce){.projects{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i class="s1"></i><i class="s2"></i></div>
+<div class="sky" aria-hidden="true">
+  <i class="s1"></i><i class="s2"></i><i class="s3"></i>
+  <div class="nebula nebula-a"></div><div class="nebula nebula-b"></div>
+  <div class="galaxy-path"><div class="galaxy-main"><span class="galaxy-core"></span><span class="dust-lane"></span></div></div>
+  <div class="galaxy-far galaxy-far-a"></div><div class="galaxy-far galaxy-far-b"></div>
+  <div class="solar-path"><div class="solar-system">
+    <span class="sun"></span>
+    <span class="orbit orbit-one"><span class="planet-track"><span class="planet planet-one"></span></span></span>
+    <span class="orbit orbit-two"><span class="planet-track"><span class="planet planet-two"></span></span></span>
+    <span class="orbit orbit-three"><span class="planet-track"><span class="planet planet-three"></span></span></span>
+    <span class="orbit orbit-four"><span class="planet-track"><span class="planet planet-four"></span></span></span>
+  </div></div>
+</div>
 <div class="grain" aria-hidden="true"></div>
 <a class="sr" href="#main">Skip to content</a>
 
@@ -407,11 +561,11 @@ pre code{white-space:pre}
       <div>
         <p class="kicker"><span class="dot" aria-hidden="true"></span><span class="label">Dehradun, India · open to jobs and internships</span></p>
         <h1>Gunjan <em>Jain</em></h1>
-        <svg class="squig" viewBox="0 0 220 9" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6.4c18-4.8 34 2.4 52-.6 17-2.8 33-3.5 50-.4 16 3 33 1.2 49-1.7 12-2.3 24-2 36 .7 10 2.2 20 2.4 31 .3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+
         <p class="role"><b>Gen AI developer.</b> I build search that answers from your own documents and shows where each answer came from. And the guardrails that keep an AI agent inside the rules.</p>
         <div class="stats">
-          <div><b>13</b><span>projects written up<br>with their own recording</span></div>
-          <div><b>838</b><span>commits in 2026<br>read from my GitHub</span></div>
+          <div><b>13</b><span>projects<br>with audio</span></div>
+          <div><b>838</b><span>commits in<br>2026</span></div>
           <div><b>124</b><span>tests passing<br>in SentinelAI</span></div>
         </div>
         <div class="cta">
@@ -423,13 +577,10 @@ pre code{white-space:pre}
       <div>
         <figure class="photo">
           <span class="tape" aria-hidden="true"></span>
-          <img src="portrait.jpg" alt="Gunjan Jain" width="456" height="570" fetchpriority="high">
+          <img src="gunjan-photo-2026-12-25.jpg" alt="Gunjan Jain" width="1080" height="1080" fetchpriority="high">
           <figcaption><b>Based in Dehradun.</b> B.Tech in Computer Science, AI &amp; Data Science, Graphic Era, June 2027.</figcaption>
         </figure>
-        <div class="hero-note">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 12c2.6-1.2 4-3 4.4-5.4M2 12c2.4.4 4.6-.4 6-2.4M2 12c1.4 1.8 3.4 2.4 5.6 1.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          <p class="hand">no crop, no studio. this is the whole photo</p>
-        </div>
+
       </div>
     </div>
   </section>
@@ -464,11 +615,16 @@ pre code{white-space:pre}
           <button class="chip" type="button" data-q="what did she build with python">python</button>
         </div>
         <div class="results" id="ask-results" role="status" aria-live="polite" hidden></div>
-        <noscript><p class="empty">Search needs JavaScript. All thirteen projects are listed below with their recordings.</p></noscript>
+        <noscript><p class="empty">All thirteen project stories and recordings are listed below. JavaScript adds project search.</p></noscript>
       </div>
 
-      <div class="projects" style="margin-top:26px">
-        
+      <div class="rail-controls" aria-label="Project navigation">
+        <button class="rail-arrow" type="button" data-rail-prev aria-label="Previous project" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5 5 8l5.5 4.5"/></svg></button>
+        <span class="rail-count" data-rail-count role="status" aria-live="polite">01 / 13</span>
+        <button class="rail-arrow" type="button" data-rail-next aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3.5 5.5 4.5-5.5 4.5"/></svg></button>
+      </div>
+      <div class="projects" tabindex="0" role="region" aria-label="Project cards. Use the controls, swipe or scroll sideways to move.">
+
       <article class="pcard rv" id="p-rag" data-answer="Yes. Document Search is the RAG one: hybrid search over your own files, with the passage shown on every answer.">
         <div class="pcard-grid">
           <div class="pcard-main">
@@ -485,7 +641,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Two searches at once</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Fuse the two lists</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">Score the best again</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-rag.mp3" style="width:100%;margin-top:14px" aria-label="Document Search, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>59 tests hold the pipeline</span><span>rerank 45s → 8s</span><span>weak answers refused</span></div>
+              <div class="proof"><span>59 tests cover the pipeline</span><span>Rerank: 45s → 8s</span><span>≥0.30 confidence passes</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-rag">Case file
@@ -493,7 +649,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="RAG-Pipeline-Hybrid-Search"></p>
-            <p class="hand" style="margin-top:14px">45s down to 8s, once the 20 candidates ran on 6 threads</p>
+            <p class="margin-note" style="margin-top:14px">45s down to 8s, once the 20 candidates ran on 6 threads</p>
             <ul class="stack-ref" hidden><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li></ul>
           </div>
           <figure class="cover">
@@ -514,10 +670,10 @@ pre code{white-space:pre}
               <span class="dur">0:19</span>
               <span class="wave" aria-hidden="true"><i style="height:8%"></i><i style="height:89%"></i><i style="height:88%"></i><i style="height:100%"></i><i style="height:99%"></i><i style="height:32%"></i><i style="height:100%"></i><i style="height:93%"></i><i style="height:40%"></i><i style="height:9%"></i><i style="height:96%"></i><i style="height:91%"></i><i style="height:76%"></i><i style="height:55%"></i><i style="height:8%"></i><i style="height:9%"></i><i style="height:66%"></i><i style="height:85%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:89%"></i><i style="height:72%"></i><i style="height:8%"></i><i style="height:76%"></i><i style="height:79%"></i><i style="height:71%"></i><i style="height:68%"></i><i style="height:88%"></i><i style="height:60%"></i><i style="height:53%"></i><i style="height:74%"></i><i style="height:89%"></i><i style="height:82%"></i><i style="height:78%"></i><i style="height:75%"></i><i style="height:53%"></i><i style="height:34%"></i><i style="height:10%"></i><i style="height:8%"></i><i style="height:93%"></i><i style="height:92%"></i><i style="height:78%"></i><i style="height:25%"></i><i style="height:69%"></i><i style="height:88%"></i><i style="height:91%"></i><i style="height:63%"></i><i style="height:11%"></i><i style="height:52%"></i><i style="height:86%"></i><i style="height:11%"></i><i style="height:74%"></i><i style="height:55%"></i><i style="height:61%"></i><i style="height:61%"></i><i style="height:16%"></i></span>
             </button>
-            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Three spaces, one search</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Rerank without re-encoding</span><span class="tc">0:06</span></li><li><span class="n">03</span><span class="t">Citation with the crop</span><span class="tc">0:13</span></li></ol></div>
+            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Three spaces, one search</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Rerank with existing vectors</span><span class="tc">0:06</span></li><li><span class="n">03</span><span class="t">Citation with the crop</span><span class="tc">0:13</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-fieldnote.mp3" style="width:100%;margin-top:14px" aria-label="Fieldnote, 0:19"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>100% on a 40-question test</span><span>caption-only baseline 60%</span><span>every answer shows its crop</span></div>
+              <div class="proof"><span>100% across 40 questions</span><span>Caption-only search: 60%</span><span>Answer shows its source crop</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/fieldnote">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-fieldnote">Case file
@@ -525,7 +681,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="fieldnote"></p>
-            
+
             <ul class="stack-ref" hidden><li>Python</li><li>CLIP</li><li>CLAP</li><li>Whisper</li><li>PostgreSQL</li></ul>
           </div>
           <figure class="cover">
@@ -549,7 +705,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Gaps are a state</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">One call for the map</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">A login that holds</span><span class="tc">0:09</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-orbitory.mp3" style="width:100%;margin-top:14px" aria-label="Orbitory, 0:13"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>an industry on one map</span><span>sources beside every claim</span><span>gaps left visible</span></div>
+              <div class="proof"><span>One map for each industry</span><span>Source beside every claim</span><span>Research gaps stay visible</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://orbitory-omega.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/orbitory">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-orbitory">Case file
@@ -557,7 +713,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="orbitory"></p>
-            
+
             <ul class="stack-ref" hidden><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul>
           </div>
           <figure class="cover">
@@ -565,13 +721,13 @@ pre code{white-space:pre}
           </figure>
         </div>
       </article>
-      <article class="pcard rv" id="p-pathforge" data-answer="Pathforge is a learning game where the next step opens only after you answer correctly.">
+      <article class="pcard rv" id="p-pathforge" data-answer="Pathforge is a learning game where a correct answer opens the next step.">
         <div class="pcard-grid">
           <div class="pcard-main">
             <p class="pcard-num">04</p>
             <h3>Pathforge</h3>
             <p class="kind">Learning design</p>
-            <p class="line">I made a learning game where you unlock the next step by showing what you learned, not by clicking through a lesson.</p>
+            <p class="line">A learning game where a correct answer opens the next step.</p>
             <button class="listen" type="button" data-audio="audio/decode-pathforge.mp3" data-dur="16.48" aria-pressed="false" aria-label="Listen to Pathforge explained, 0:16">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -581,7 +737,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Mark the answer</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">What a pass is worth</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">Search the wiki</span><span class="tc">0:11</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-pathforge.mp3" style="width:100%;margin-top:14px" aria-label="Pathforge, 0:16"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>next step unlocks only after a correct answer</span><span>lessons, quizzes and notes in one wiki</span></div>
+              <div class="proof"><span>Answer unlocks the next step</span><span>Lessons, quizzes, notes together</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://pathforge-orcin.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/pathforge">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-pathforge">Case file
@@ -589,7 +745,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="pathforge"></p>
-            
+
             <ul class="stack-ref" hidden><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul>
           </div>
           <figure class="cover">
@@ -597,13 +753,13 @@ pre code{white-space:pre}
           </figure>
         </div>
       </article>
-      <article class="pcard rv" id="p-trackpulse" data-answer="TrackPulse keeps the GitHub traffic and follower history that GitHub itself throws away.">
+      <article class="pcard rv" id="p-trackpulse" data-answer="TrackPulse keeps GitHub traffic and follower history in an archive you control.">
         <div class="pcard-grid">
           <div class="pcard-main">
             <p class="pcard-num">05</p>
             <h3>TrackPulse</h3>
             <p class="kind">Web analytics</p>
-            <p class="line">GitHub throws your traffic away after two weeks. I made a dashboard that keeps it, and shows who followed you or left.</p>
+            <p class="line">TrackPulse keeps a longer GitHub traffic history and records follower changes over time.</p>
             <button class="listen" type="button" data-audio="audio/decode-trackpulse.mp3" data-dur="10.84" aria-pressed="false" aria-label="Listen to TrackPulse explained, 0:11">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -613,7 +769,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Diff the snapshots</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Grade the upkeep</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Read GitHub once</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-trackpulse.mp3" style="width:100%;margin-top:14px" aria-label="TrackPulse, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>traffic kept past GitHub&#x27;s 14-day cutoff</span><span>health grade from 6 checks</span><span>follows matched by numeric ID</span></div>
+              <div class="proof"><span>GitHub traffic beyond 14 days</span><span>Health grade from 6 checks</span><span>Followers matched by numeric ID</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://git-trackpulse.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/Git-trackpulse">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-trackpulse">Case file
@@ -621,7 +777,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="Git-trackpulse"></p>
-            <p class="hand" style="margin-top:14px">GitHub keeps traffic for 14 days. this keeps it</p>
+            <p class="margin-note" style="margin-top:14px">A longer traffic history, saved alongside follower changes.</p>
             <ul class="stack-ref" hidden><li>TypeScript</li><li>Next.js</li><li>React</li><li>Recharts</li><li>GitHub API</li></ul>
           </div>
           <figure class="cover">
@@ -629,13 +785,13 @@ pre code{white-space:pre}
           </figure>
         </div>
       </article>
-      <article class="pcard rv" id="p-insync" data-answer="InSync is an AI copilot for live calls, with your key, transcript and notes kept in the browser.">
+      <article class="pcard rv" id="p-insync" data-answer="InSync adds live microphone transcription, browser-stored session notes and AI answers with a provider you choose.">
         <div class="pcard-grid">
           <div class="pcard-main">
             <p class="pcard-num">06</p>
             <h3>InSync</h3>
             <p class="kind">AI copilot</p>
-            <p class="line">A copilot that listens to a call and answers while it happens. Your notes never leave your laptop.</p>
+            <p class="line">A call copilot for live microphone transcription, AI answers and browser-stored session notes.</p>
             <button class="listen" type="button" data-audio="audio/decode-insync.mp3" data-dur="10.68" aria-pressed="false" aria-label="Listen to InSync explained, 0:11">
               <span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1.2v11.6L11 7z"/></svg></span>
               <span class="txt">Listen to how I built it</span>
@@ -645,7 +801,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Rate limit per address</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Block the private addresses</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Stream it back</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-insync.mp3" style="width:100%;margin-top:14px" aria-label="InSync, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>live transcript</span><span>answers draw a diagram</span><span>notes stay in your browser</span></div>
+              <div class="proof"><span>Live transcript</span><span>AI answers with diagrams</span><span>Session notes in your browser</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://insync-ai-copilot.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/insync-ai-copilot">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-insync">Case file
@@ -653,7 +809,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="insync-ai-copilot"></p>
-            
+
             <ul class="stack-ref" hidden><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Mermaid</li><li>Web Speech</li></ul>
           </div>
           <figure class="cover">
@@ -677,7 +833,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">How you sign in</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Whether you can get access</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">The verdict</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-100apps.mp3" style="width:100%;margin-top:14px" aria-label="100 Apps Research, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>100 apps checked</span><span>15 verified by hand</span></div>
+              <div class="proof"><span>100 apps checked</span><span>15 apps hand-checked</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://gunjannnn30.github.io/composio-app-research/">Case study ↗</a><a class="link" href="https://github.com/Gunjannnn30/composio-app-research">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-composio">Case file
@@ -685,7 +841,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="composio-app-research"></p>
-            
+
             <ul class="stack-ref" hidden><li>Python</li><li>Public documentation</li><li>Manual checks</li></ul>
           </div>
           <figure class="cover">
@@ -709,7 +865,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Read the resume</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Match the roles</span><span class="tc">0:03</span></li><li><span class="n">03</span><span class="t">Guard the session</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-skill2career.mp3" style="width:100%;margin-top:14px" aria-label="Skill2Career, 0:10"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>keeps matching with the model down</span><span>30 skills, 4 role templates</span><span>second model after 1.5s</span></div>
+              <div class="proof"><span>Matching with fallback rules</span><span>30 skills, 4 role templates</span><span>Second model at 1.5s</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://skill2career-frontend.vercel.app/">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/skill2career-engine">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-skill2career">Case file
@@ -717,7 +873,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="skill2career-engine"></p>
-            
+
             <ul class="stack-ref" hidden><li>JavaScript</li><li>React</li><li>Node.js</li><li>MongoDB</li><li>Gemini</li></ul>
           </div>
           <figure class="cover">
@@ -741,7 +897,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Mask before sending</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Policy decides</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">A log you can check</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-sentinelai.mp3" style="width:100%;margin-top:14px" aria-label="SentinelAI, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>rules, redaction and routing</span><span>a log you can check for edits</span><span>stops if a check cannot run</span></div>
+              <div class="proof"><span>PII filters + model routing</span><span>Audit log flags edits</span><span>Checks run before each tool call</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://sentinelai-iota-swart.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/sentinelai">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-sentinelai">Case file
@@ -749,7 +905,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="sentinelai"></p>
-            <p class="hand" style="margin-top:14px">124 tests, 84% coverage</p>
+            <p class="margin-note" style="margin-top:14px">124 tests, 84% coverage</p>
             <ul class="stack-ref" hidden><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Alembic</li></ul>
           </div>
           <figure class="cover">
@@ -773,7 +929,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Ask the policy</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Watch the behaviour</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Record the decision</span><span class="tc">0:09</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-mcp.mp3" style="width:100%;margin-top:14px" aria-label="MCP Security Gateway, 0:13"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>rules plus anomaly flags</span><span>allow, warn or block every call</span></div>
+              <div class="proof"><span>Rules plus anomaly flags</span><span>Allow, warn or block tool calls</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/mcp-security-gateway">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-mcp">Case file
@@ -781,7 +937,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="mcp-security-gateway"></p>
-            
+
             <ul class="stack-ref" hidden><li>Python</li><li>MCP</li><li>Isolation Forest</li></ul>
           </div>
           <figure class="cover">
@@ -802,10 +958,10 @@ pre code{white-space:pre}
               <span class="dur">0:11</span>
               <span class="wave" aria-hidden="true"><i style="height:8%"></i><i style="height:100%"></i><i style="height:69%"></i><i style="height:79%"></i><i style="height:84%"></i><i style="height:87%"></i><i style="height:23%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:90%"></i><i style="height:64%"></i><i style="height:53%"></i><i style="height:13%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:80%"></i><i style="height:67%"></i><i style="height:71%"></i><i style="height:76%"></i><i style="height:74%"></i><i style="height:72%"></i><i style="height:75%"></i><i style="height:62%"></i><i style="height:53%"></i><i style="height:50%"></i><i style="height:79%"></i><i style="height:71%"></i><i style="height:73%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:19%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:94%"></i><i style="height:100%"></i><i style="height:80%"></i><i style="height:81%"></i><i style="height:58%"></i><i style="height:57%"></i><i style="height:56%"></i><i style="height:71%"></i><i style="height:73%"></i><i style="height:8%"></i><i style="height:18%"></i><i style="height:72%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:57%"></i><i style="height:78%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:50%"></i><i style="height:47%"></i><i style="height:35%"></i><i style="height:8%"></i></span>
             </button>
-            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">One process, three jobs</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Search without a scanner</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Rate limit per user</span><span class="tc">0:08</span></li></ol></div>
+            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">One process, three jobs</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Full-text search across messages</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Rate limit per user</span><span class="tc">0:08</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-nexa.mp3" style="width:100%;margin-top:14px" aria-label="Nexa, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>group access checked before delivery</span><span>messages and files hosted by the group</span></div>
+              <div class="proof"><span>Group access checked first</span><span>Group messages + files</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/nexa">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-nexa">Case file
@@ -813,7 +969,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="nexa"></p>
-            
+
             <ul class="stack-ref" hidden><li>TypeScript</li><li>Next.js</li><li>Socket.IO</li><li>PostgreSQL</li></ul>
           </div>
           <figure class="cover">
@@ -837,7 +993,7 @@ pre code{white-space:pre}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">A palette that holds up</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Prices inside the row</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">Thumb-sized buttons</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-kafal.mp3" style="width:100%;margin-top:14px" aria-label="Kafal House, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>built mobile-first</span><span>booking opens a WhatsApp message</span></div>
+              <div class="proof"><span>Mobile-first layout</span><span>Booking opens WhatsApp</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://gunjannnn30.github.io/kafal-house-demo/">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/kafal-house-demo">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-kafal-house">Case file
@@ -845,7 +1001,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="kafal-house-demo"></p>
-            
+
             <ul class="stack-ref" hidden><li>HTML</li><li>CSS</li><li>WhatsApp</li></ul>
           </div>
           <figure class="cover">
@@ -853,7 +1009,7 @@ pre code{white-space:pre}
           </figure>
         </div>
       </article>
-      <article class="pcard rv" id="p-this-site" data-answer="This site is one HTML file with no build step.">
+      <article class="pcard rv" id="p-this-site" data-answer="This site runs from one HTML page with embedded CSS and JavaScript.">
         <div class="pcard-grid">
           <div class="pcard-main">
             <p class="pcard-num">13</p>
@@ -866,10 +1022,10 @@ pre code{white-space:pre}
               <span class="dur">0:11</span>
               <span class="wave" aria-hidden="true"><i style="height:8%"></i><i style="height:87%"></i><i style="height:70%"></i><i style="height:87%"></i><i style="height:77%"></i><i style="height:90%"></i><i style="height:94%"></i><i style="height:74%"></i><i style="height:68%"></i><i style="height:86%"></i><i style="height:59%"></i><i style="height:73%"></i><i style="height:47%"></i><i style="height:72%"></i><i style="height:95%"></i><i style="height:83%"></i><i style="height:60%"></i><i style="height:54%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:59%"></i><i style="height:82%"></i><i style="height:100%"></i><i style="height:64%"></i><i style="height:72%"></i><i style="height:68%"></i><i style="height:65%"></i><i style="height:86%"></i><i style="height:68%"></i><i style="height:8%"></i><i style="height:47%"></i><i style="height:72%"></i><i style="height:52%"></i><i style="height:91%"></i><i style="height:84%"></i><i style="height:43%"></i><i style="height:13%"></i><i style="height:42%"></i><i style="height:87%"></i><i style="height:89%"></i><i style="height:76%"></i><i style="height:80%"></i><i style="height:68%"></i><i style="height:77%"></i><i style="height:86%"></i><i style="height:53%"></i><i style="height:55%"></i><i style="height:64%"></i><i style="height:55%"></i><i style="height:76%"></i><i style="height:78%"></i><i style="height:82%"></i><i style="height:61%"></i><i style="height:54%"></i><i style="height:8%"></i></span>
             </button>
-            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Press play, the steps follow</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Search with no server</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">It reads without script</span><span class="tc">0:07</span></li></ol></div>
+            <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Press play, the steps follow</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Search the page locally.</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Project stories live in the HTML.</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-portfolio.mp3" style="width:100%;margin-top:14px" aria-label="This Portfolio, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>one HTML file, no framework</span><span>reads without JavaScript</span><span>one request for the GitHub list</span></div>
+              <div class="proof"><span>One HTML: CSS + JavaScript</span><span>13 project stories in HTML</span><span>GitHub list cached for 1 hour</span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/gunjannnn30.github.io">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-this-site">Case file
@@ -877,7 +1033,7 @@ pre code{white-space:pre}
               </button></div>
             </div>
             <p class="live" data-repo="gunjannnn30.github.io"></p>
-            <p class="hand" style="margin-top:14px">one file, no build step, nothing tracked</p>
+            <p class="margin-note" style="margin-top:14px">One HTML file powers the site; browser search and the hourly GitHub list keep the tour easy to explore.</p>
             <ul class="stack-ref" hidden><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
           </div>
           <figure class="cover">
@@ -1003,7 +1159,7 @@ pre code{white-space:pre}
     </div>
     <p class="line" style="margin-top:16px">I build search that answers from your own documents and shows where the answer came from, and the guardrails that keep an AI agent inside the rules. Graduating June 2027, open to jobs and internships, can start now.</p>
     <div class="quick-grid">
-      <div><b>100%</b><span>on a 40-question test, Fieldnote, against a 60% caption-only baseline</span></div>
+      <div><b>100%</b><span>on the 40-question Fieldnote test; caption-only search scored 60%.</span></div>
       <div><b>124</b><span>backend tests passing in SentinelAI, 84% coverage</span></div>
       <div><b>45s → 8s</b><span>rerank time in Document Search, with 59 tests holding the pipeline</span></div>
     </div>
@@ -1046,7 +1202,7 @@ pre code{white-space:pre}
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: I match both exact words and meaning, then check each answer against the source. If there is not enough proof, the tool says so.</p><p>My part: I designed the search, tests and checks for weak answers. Rerank time fell from about 45s to about 8s once the 20 candidates were scored on 6 parallel threads, answers under 0.30 confidence are refused rather than guessed, and 59 tests hold the pipeline.</p>
+          <p>Each answer matches exact terms and meaning, then checks the source. The tool flags uncertainty when evidence is thin.</p><p>I designed the search, tests and confidence checks. Rerank time fell from about 45s to 8s as 20 candidates ran on 6 threads; answers pass at 0.30 confidence or higher, and 59 tests cover the pipeline.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1089,7 +1245,7 @@ pre code{white-space:pre}
     scored.sort(key=lambda x: x[1], reverse=True)
     return [c for c, _ in scored[: self.top_k]]</code></pre><p class="path">src/retrieval/reranker.py</p></div>
         </div>
-        <p class="demo-note">No hosted demo. This one runs on your own machine with your own files.</p>
+        <p class="demo-note">Run Document Search locally with Ollama over your own documents.</p>
         <div class="sheet-foot"><a class="btn" href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">View code ↗</a></div>
       </div>
     </dialog>
@@ -1111,7 +1267,7 @@ pre code{white-space:pre}
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: I show the original page and the exact part of the image that supports the answer.</p><p>My part: I built the search across all three kinds of sources and designed how the answer cites them. On its 40-question evaluation it answered 100% correctly, where a caption-only baseline managed 60%, and every answer comes back with the crop it was read from.</p>
+          <p>My decision: I show the original page and the exact part of the image that supports the answer.</p><p>I built search across text, images and audio, then designed how answers cite each source. It answered all 40 test questions correctly (100%); caption-only search scored 60%, and each answer includes its source crop.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1144,7 +1300,7 @@ pre code{white-space:pre}
         snippet=cand.text[:240],
     )</code></pre><p class="path">fieldnote/answer/citations.py</p></div>
         </div>
-        <p class="demo-note">No hosted demo. It runs locally over manuals, photos and call notes you point it at.</p>
+        <p class="demo-note">Run Fieldnote locally to index and search manuals, photos and call notes; the repository documents Docker and CLI setup.</p>
         <div class="sheet-foot"><a class="btn" href="https://github.com/Gunjannnn30/fieldnote">View code ↗</a></div>
       </div>
     </dialog>
@@ -1166,12 +1322,12 @@ pre code{white-space:pre}
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: I show sources next to claims and leave gaps visible when the data is missing.</p><p>My part: I planned the company profiles, the map and how you move between them.</p>
+          <p>I show the source next to each claim and mark research status clearly.</p><p>My part: I planned the company profiles, the map and how you move between them.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
           <div class="tabs" role="tablist" aria-label="Parts of Orbitory"><button class="tab" type="button" role="tab" aria-selected="true" aria-controls="orbitory-0" id="t-orbitory-0">Gaps are a state</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="orbitory-1" id="t-orbitory-1">One call for the map</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="orbitory-2" id="t-orbitory-2">A login that holds</button></div>
-          <div class="panel" role="tabpanel" id="orbitory-0" aria-labelledby="t-orbitory-0"><p class="note">A company is a row with research state, ownership and business model. Missing facts stay missing.</p><pre><code>model Company {
+          <div class="panel" role="tabpanel" id="orbitory-0" aria-labelledby="t-orbitory-0"><p class="note">Each company row records research status, ownership and business model; unknown fields stay visibly marked.</p><pre><code>model Company {
   id            String   @id @default(cuid())
   name          String
   slug          String   @unique
@@ -1217,7 +1373,7 @@ pre code{white-space:pre}
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">I made a learning game where you unlock the next step by showing what you learned, not by clicking through a lesson.</p>
+        <p class="line" style="margin-top:16px">A learning game where a correct answer unlocks the next step.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Read a lesson</li><li><b>02</b>02Try a quiz</li><li><b>03</b>03Unlock more</li></ol>
@@ -1229,7 +1385,7 @@ pre code{white-space:pre}
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
           <div class="tabs" role="tablist" aria-label="Parts of Pathforge"><button class="tab" type="button" role="tab" aria-selected="true" aria-controls="pathforge-0" id="t-pathforge-0">Mark the answer</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="pathforge-1" id="t-pathforge-1">What a pass is worth</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="pathforge-2" id="t-pathforge-2">Search the wiki</button></div>
-          <div class="panel" role="tabpanel" id="pathforge-0" aria-labelledby="t-pathforge-0"><p class="note">The server marks the attempt, not the page. Nothing unlocks on a click.</p><pre><code>  let correct = 0;
+          <div class="panel" role="tabpanel" id="pathforge-0" aria-labelledby="t-pathforge-0"><p class="note">The server checks each attempt before opening the next step.</p><pre><code>  let correct = 0;
   let total = 0;
   for (const q of assessment.questions) {
     total += q.points;
@@ -1240,7 +1396,7 @@ pre code{white-space:pre}
   }
 
   const score = total &gt; 0 ? Math.round((correct / total) * 100) : 0;
-  const passed = score &gt;= assessment.passingScore;</code></pre><p class="path">src/server/services/content.ts</p></div><div class="panel" role="tabpanel" id="pathforge-1" aria-labelledby="t-pathforge-1" hidden><p class="note">Points live in one table, so the game cannot drift away from the rules.</p><pre><code>export const XP_POLICY: Record&lt;string, number&gt; = {
+  const passed = score &gt;= assessment.passingScore;</code></pre><p class="path">src/server/services/content.ts</p></div><div class="panel" role="tabpanel" id="pathforge-1" aria-labelledby="t-pathforge-1" hidden><p class="note">One points table keeps rewards aligned with the game rules.</p><pre><code>export const XP_POLICY: Record&lt;string, number&gt; = {
   lesson_complete: 10,
   assessment_pass: 15,
   challenge_pass: 20,
@@ -1281,19 +1437,19 @@ export function xpForLevel(level: number): number {
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">GitHub throws your traffic away after two weeks. I made a dashboard that keeps it, and shows who followed you or left.</p>
+        <p class="line" style="margin-top:16px">TrackPulse keeps a longer GitHub traffic history and tracks follower changes over time.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Open a profile</li><li><b>02</b>02Keep the history</li><li><b>03</b>03See what changed</li></ol>
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: Nothing goes to a server. Your access token stays in your browser, and the archive is a file you download and keep.</p><p>My part: I built the archive, the scoring and every screen. Each repo gets a health grade out of 100 from six checks, and a renamed handle is matched by GitHub&#x27;s numeric ID, so it is not counted as one person leaving and a stranger arriving.</p>
+          <p>Your token is stored in browser storage, and the archive downloads as a file you keep.</p><p>I built the archive, scoring and screens. Each repo gets a health grade from six checks; numeric IDs keep renamed accounts tied to the same person in the activity history.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
           <div class="tabs" role="tablist" aria-label="Parts of TrackPulse"><button class="tab" type="button" role="tab" aria-selected="true" aria-controls="trackpulse-0" id="t-trackpulse-0">Diff the snapshots</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="trackpulse-1" id="t-trackpulse-1">Grade the upkeep</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="trackpulse-2" id="t-trackpulse-2">Read GitHub once</button></div>
-          <div class="panel" role="tabpanel" id="trackpulse-0" aria-labelledby="t-trackpulse-0"><p class="note">Two snapshots are compared by numeric id, so a rename is not a new person.</p><pre><code>export function diffFollowers(previous: ProfileSnapshot | null, current: ProfileSnapshot): FollowerChange[] {
+          <div class="panel" role="tabpanel" id="trackpulse-0" aria-labelledby="t-trackpulse-0"><p class="note">Numeric IDs keep a renamed handle attached to the same account across snapshots.</p><pre><code>export function diffFollowers(previous: ProfileSnapshot | null, current: ProfileSnapshot): FollowerChange[] {
   if (!previous) return [];
   const before = new Map(previous.followers.map((u) =&gt; [u.id, u]));
   const after = new Map(current.followers.map((u) =&gt; [u.id, u]));
@@ -1323,7 +1479,7 @@ export function xpForLevel(level: number): number {
   return NextResponse.json({ login: profile.login, followers: profile.followers, publicRepos: profile.public_repos });
 }</code></pre><p class="path">src/app/api/github/sync/route.ts</p></div>
         </div>
-        
+
         <div class="sheet-foot"><a class="btn" href="https://git-trackpulse.vercel.app">Open demo ↗</a><a class="btn" href="https://github.com/Gunjannnn30/Git-trackpulse">View code ↗</a></div>
       </div>
     </dialog>
@@ -1338,14 +1494,14 @@ export function xpForLevel(level: number): number {
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">A copilot that listens to a call and answers while it happens. Your notes never leave your laptop.</p>
+        <p class="line" style="margin-top:16px">A call copilot for live microphone transcription, AI answers and browser-stored session notes.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Listen to the call</li><li><b>02</b>02Answer with proof</li><li><b>03</b>03Keep the notes</li></ol>
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: Nothing goes to a server. Your key, the transcript and the notes stay in your browser, and no bot joins the meeting.</p><p>My part: I built the live transcript, the small window that floats over other apps, answers that draw a diagram, and a search that reads your own files. It runs on your own key or a local model.</p>
+          <p>Session notes are stored in browser storage. Ollama answers locally; BYOK requests use the /api/chat proxy and your chosen provider. You capture the mic yourself.</p><p>I built live microphone transcription, a floating workspace, diagram answers and search across your files. Choose your own key or a local model.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1362,7 +1518,7 @@ export function xpForLevel(level: number): number {
   prev.push(now);
   ipHits.set(ip, prev);
   return { allowed: true, retryAfterSec: 0, scope: &#x27;instance&#x27; as const };
-}</code></pre><p class="path">api/chat.ts</p></div><div class="panel" role="tabpanel" id="insync-1" aria-labelledby="t-insync-1" hidden><p class="note">A custom endpoint cannot point at localhost, the LAN or the cloud metadata address.</p><pre><code>function isBlockedHostname(hostname: string): boolean {
+}</code></pre><p class="path">api/chat.ts</p></div><div class="panel" role="tabpanel" id="insync-1" aria-labelledby="t-insync-1" hidden><p class="note">Custom endpoints use HTTPS and screen out localhost, LAN and cloud metadata addresses.</p><pre><code>function isBlockedHostname(hostname: string): boolean {
   const h = hostname.toLowerCase().replace(/^\[|\]$/g, &#x27;&#x27;);
   if (h === &#x27;localhost&#x27; || h === &#x27;0.0.0.0&#x27; || h === &#x27;::1&#x27; ||
       h.endsWith(&#x27;.local&#x27;) || h.endsWith(&#x27;.internal&#x27;) || h.endsWith(&#x27;.localhost&#x27;)) return true;
@@ -1404,14 +1560,14 @@ function writeSse(res: VercelRes, payload: Record&lt;string, unknown&gt;) {
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">I researched 100 apps to find out which ones an AI assistant can connect to, and what gets in the way.</p>
+        <p class="line" style="margin-top:16px">I researched 100 apps to map their AI assistant integrations, authentication and API access.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01Find the docs</li><li><b>02</b>02Check who gets access</li><li><b>03</b>03Verify a sample</li></ol>
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: When the first run guessed too often, I switched to finding official docs and checking them against other pages.</p><p>My part: I designed the research, checked a sample of 15 apps by hand and wrote up what went wrong.</p>
+          <p>I checked official documentation against other sources to make each app classification more reliable.</p><p>I designed the research, hand-checked 15 apps and documented the decision patterns.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1447,7 +1603,7 @@ function writeSse(res: VercelRes, payload: Record&lt;string, unknown&gt;) {
         g = &quot;self-serve&quot;
     else:
         g = &quot;unknown&quot;
-    return g, ev, {&quot;self_serve_hits&quot;: ss, &quot;trial_hits&quot;: tr, &quot;gated_hits&quot;: ga}</code></pre><p class="path">agent/classify.py</p></div><div class="panel" role="tabpanel" id="composio-2" aria-labelledby="t-composio-2" hidden><p class="note">No docs or no real API means blocked. A sales gate means gated. Everything else is buildable.</p><pre><code>def verdict(auth, gating, api, have_docs):
+    return g, ev, {&quot;self_serve_hits&quot;: ss, &quot;trial_hits&quot;: tr, &quot;gated_hits&quot;: ga}</code></pre><p class="path">agent/classify.py</p></div><div class="panel" role="tabpanel" id="composio-2" aria-labelledby="t-composio-2" hidden><p class="note">The review classifies apps as buildable, gated or blocked by documentation, API access and signup path.</p><pre><code>def verdict(auth, gating, api, have_docs):
     if not have_docs:
         return &quot;blocked&quot;, &quot;no public documentation found by the agent&quot;
     if not api[&quot;styles&quot;]:
@@ -1458,7 +1614,7 @@ function writeSse(res: VercelRes, payload: Record&lt;string, unknown&gt;) {
         return &quot;unclear&quot;, &quot;auth and access documented but no public self-serve path found&quot;
     return &quot;buildable&quot;, &quot;&quot;</code></pre><p class="path">agent/classify.py</p></div>
         </div>
-        
+
         <div class="sheet-foot"><a class="btn" href="https://gunjannnn30.github.io/composio-app-research/">Case study ↗</a><a class="btn" href="https://github.com/Gunjannnn30/composio-app-research">View code ↗</a></div>
       </div>
     </dialog>
@@ -1480,7 +1636,7 @@ function writeSse(res: VercelRes, payload: Record&lt;string, unknown&gt;) {
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: If the AI is down, the app still compares your skills with role requirements.</p><p>My part: I worked on role matching, learning plans and the backup method. When the model is unavailable it keeps matching: 30 skills and 4 role templates carry the fallback, and a second model takes over after 1.5s.</p>
+          <p>Role matching continues with the app’s skill and role rules when the model service is unavailable.</p><p>I worked on role matching, learning plans and the fallback. Thirty skills and four role templates keep matching available while a second model takes over after 1.5 seconds.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1498,7 +1654,7 @@ function writeSse(res: VercelRes, payload: Record&lt;string, unknown&gt;) {
     const projectMatch = text.match(/(\d+)\s*(?:\+\s*)?(?:projects?|apps?|applications?|systems?|tools?)/i);
     if (projectMatch) projectsCount = parseInt(projectMatch[1], 10);
     return { skills: Array.from(extractedSkills), projects: projectsCount };
-};</code></pre><p class="path">services/aiService.js</p></div><div class="panel" role="tabpanel" id="skill2career-1" aria-labelledby="t-skill2career-1" hidden><p class="note">Every role is scored on what is missing, not just what matches, and the plan comes from the gaps.</p><pre><code>for (const roleObj of rolesConfig) {
+};</code></pre><p class="path">services/aiService.js</p></div><div class="panel" role="tabpanel" id="skill2career-1" aria-labelledby="t-skill2career-1" hidden><p class="note">Each role gets a fit score, and the plan targets its skill gaps.</p><pre><code>for (const roleObj of rolesConfig) {
     let matchCount = 0;
     const missingSkills = [];
     for (const reqSkill of roleObj.skills) {
@@ -1532,7 +1688,7 @@ matchedRoles.sort((a, b) =&gt; b.match - a.match);</code></pre><p class="path">s
     return res.status(401).json({ success: false, error: &#x27;Not authorized, no token&#x27; });
 };</code></pre><p class="path">middleware/authMiddleware.js</p></div>
         </div>
-        
+
         <div class="sheet-foot"><a class="btn" href="https://skill2career-frontend.vercel.app/">Open demo ↗</a><a class="btn" href="https://github.com/Gunjannnn30/skill2career-engine">View code ↗</a></div>
       </div>
     </dialog>
@@ -1547,14 +1703,14 @@ matchedRoles.sort((a, b) =&gt; b.match - a.match);</code></pre><p class="path">s
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="line" style="margin-top:16px">I built a checkpoint that decides what an app may send to a model, what gets blanked out, and which model answers, and keeps a record you can check for edits.</p>
+        <p class="line" style="margin-top:16px">I built a checkpoint that filters sensitive data before an app sends it to a model, selects the model and records each decision.</p>
         <div class="sheet-sec">
           <span class="label">How it runs</span>
           <ol class="flow"><li><b>01</b>01App makes a request</li><li><b>02</b>02Check the rules</li><li><b>03</b>03Record the decision</li></ol>
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: If a check cannot run, the request stops rather than going through. Every decision is written down, and the log shows if anyone edited it afterwards.</p><p>My part: I built the rules, the model routing, the decision log and the screen for reviewing it.</p>
+          <p>Requests run after their policy checks pass. Every decision is logged, and edits to the log are detectable.</p><p>My part: I built the rules, the model routing, the decision log and the screen for reviewing it.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1612,7 +1768,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
         prev = event.entry_hash
     return True, seq, None, &quot;chain intact&quot;</code></pre><p class="path">backend/app/services/audit.py</p></div>
         </div>
-        
+
         <div class="sheet-foot"><a class="btn" href="https://sentinelai-iota-swart.vercel.app">Open demo ↗</a><a class="btn" href="https://github.com/Gunjannnn30/sentinelai">View code ↗</a></div>
       </div>
     </dialog>
@@ -1693,7 +1849,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
             signals=&quot;,&quot;.join(signals),
         )</code></pre><p class="path">src/gateway.py</p></div>
         </div>
-        <p class="demo-note">No hosted demo. It is a Python gateway you run next to your own agent.</p>
+        <p class="demo-note">Run the Python gateway beside your agent to inspect and control tool calls.</p>
         <div class="sheet-foot"><a class="btn" href="https://github.com/Gunjannnn30/mcp-security-gateway">View code ↗</a></div>
       </div>
     </dialog>
@@ -1715,7 +1871,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: I check that a person belongs to a group before showing them its messages. The assistant only reads the thread it’s asked about.</p><p>My part: I worked on the database, live delivery and access rules.</p>
+          <p>Membership checks protect group messages, and the assistant answers from the thread selected for that request.</p><p>My part: I worked on the database, live delivery and access rules.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1733,7 +1889,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
     } catch {
       next(new Error(&quot;unauthorized&quot;));
     }
-  });</code></pre><p class="path">server.ts</p></div><div class="panel" role="tabpanel" id="nexa-1" aria-labelledby="t-nexa-1" hidden><p class="note">Postgres ranks the messages, and the query only sees conversations you belong to.</p><pre><code>    rows = await prisma.$queryRaw&lt;RawRow[]&gt;`
+  });</code></pre><p class="path">server.ts</p></div><div class="panel" role="tabpanel" id="nexa-1" aria-labelledby="t-nexa-1" hidden><p class="note">Postgres ranks messages within conversations you belong to.</p><pre><code>    rows = await prisma.$queryRaw&lt;RawRow[]&gt;`
       SELECT m.id,
              ts_rank(to_tsvector(&#x27;simple&#x27;, coalesce(m.body, &#x27;&#x27;)), websearch_to_tsquery(&#x27;simple&#x27;, ${q}))::float AS rank
       FROM &quot;Message&quot; m
@@ -1747,7 +1903,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
         )
       ORDER BY rank DESC, m.&quot;createdAt&quot; DESC
       LIMIT ${limit * 2}
-    `;</code></pre><p class="path">src/server/services/search.ts</p></div><div class="panel" role="tabpanel" id="nexa-2" aria-labelledby="t-nexa-2" hidden><p class="note">A fixed window per user, swept as it goes, so one client cannot flood the API.</p><pre><code>export function rateLimit(key: string, limit: number, windowMs: number): RateResult {
+    `;</code></pre><p class="path">src/server/services/search.ts</p></div><div class="panel" role="tabpanel" id="nexa-2" aria-labelledby="t-nexa-2" hidden><p class="note">A per-user rate window controls request volume and protects the API from bursts.</p><pre><code>export function rateLimit(key: string, limit: number, windowMs: number): RateResult {
   const now = Date.now();
   sweep(now);
   const existing = buckets.get(key);
@@ -1762,7 +1918,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
   return { ok: true, remaining: limit - existing.count, retryAfter: 0 };
 }</code></pre><p class="path">src/server/rate-limit.ts</p></div>
         </div>
-        <p class="demo-note">No hosted demo yet. The repo runs the whole stack locally with one command.</p>
+        <p class="demo-note">Live demo: <a href="https://nexa-rwp6.onrender.com" target="_blank" rel="noopener">Open Nexa ↗</a>. Self-host with the setup steps in the repository.</p>
         <div class="sheet-foot"><a class="btn" href="https://github.com/Gunjannnn30/nexa">View code ↗</a></div>
       </div>
     </dialog>
@@ -1784,7 +1940,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: The booking opens a message in WhatsApp. The site doesn’t take payments or confirm bookings.</p><p>My part: I designed the mobile page and booking path.</p>
+          <p>The booking button opens a WhatsApp message so guests can ask the cafe about a table.</p><p>My part: I designed the mobile page and booking path.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1801,7 +1957,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
     --line:#E4D9CA;
     --radius:14px;
     --max:1120px;
-  }</code></pre><p class="path">index.html</p></div><div class="panel" role="tabpanel" id="kafal-house-1" aria-labelledby="t-kafal-house-1" hidden><p class="note">The price is text in the same row as the dish, so there is no second place to update it.</p><pre><code>&lt;div class=&quot;item&quot;&gt;
+  }</code></pre><p class="path">index.html</p></div><div class="panel" role="tabpanel" id="kafal-house-1" aria-labelledby="t-kafal-house-1" hidden><p class="note">Each dish keeps its price in the same row, giving the menu one clear place to update it.</p><pre><code>&lt;div class=&quot;item&quot;&gt;
   &lt;span class=&quot;name&quot;&gt;Kafal iced latte&lt;span class=&quot;tag&quot;&gt;House&lt;/span&gt;&lt;/span&gt;
   &lt;span class=&quot;price&quot;&gt;₹220&lt;/span&gt;
   &lt;span class=&quot;note&quot;&gt;Cold espresso, milk, and a spoon of kafal jam from Tehri.&lt;/span&gt;
@@ -1809,7 +1965,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
 
 .item{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:13px 0;border-bottom:1px dashed #E9DFD1}
 .item .price{font-variant-numeric:tabular-nums;font-weight:600;color:var(--forest)}
-.item .note{grid-column:1/-1;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:3px}</code></pre><p class="path">index.html</p></div><div class="panel" role="tabpanel" id="kafal-house-2" aria-labelledby="t-kafal-house-2" hidden><p class="note">Every button is about 47px tall, which is what a thumb hits on a phone without aiming.</p><pre><code>  .btn{
+.item .note{grid-column:1/-1;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:3px}</code></pre><p class="path">index.html</p></div><div class="panel" role="tabpanel" id="kafal-house-2" aria-labelledby="t-kafal-house-2" hidden><p class="note">Each button is about 47px tall for comfortable thumb use on a phone.</p><pre><code>  .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
     padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;
     text-decoration:none;border:1px solid transparent;
@@ -1819,7 +1975,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
   .btn-primary{background:var(--forest);color:#F7F2E9}
   .btn-ghost{background:transparent;color:var(--ink);border-color:#CFC2B1}</code></pre><p class="path">index.html</p></div>
         </div>
-        
+
         <div class="sheet-foot"><a class="btn" href="https://gunjannnn30.github.io/kafal-house-demo/">Open demo ↗</a><a class="btn" href="https://github.com/Gunjannnn30/kafal-house-demo">View code ↗</a></div>
       </div>
     </dialog>
@@ -1841,7 +1997,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
         </div>
         <div class="sheet-sec choices">
           <span class="label">What I decided</span>
-          <p>My decision: I kept the content readable with motion off or JavaScript disabled.</p><p>My part: I shaped the tour around projects, experience and ways to get in touch.</p><p>How it is built: One HTML file with hand-written CSS and three small scripts. The tabs, the count, the all-projects view and the tool map are all built from the project blocks themselves, so adding a project is one block of markup. The GitHub list is a single public request, cached for an hour, with a saved list underneath it if the request fails.</p>
+          <p>The page supports reduced-motion settings and keeps every project story in the HTML.</p><p>My part: I shaped the tour around projects, experience and ways to get in touch.</p><p>One HTML file powers the tour. Project blocks build the tabs, count and tool map; the GitHub list refreshes hourly from a saved, one-hour cache.</p>
         </div>
         <div class="sheet-sec">
           <span class="label">Pick a part</span>
@@ -1857,7 +2013,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
     li.classList.toggle(&#x27;done&#x27;, i &lt; n || (audio.ended &amp;&amp; i === n));
   });
   time.textContent = fmt(audio.currentTime) + &#x27; / &#x27; + fmt(d);
-};</code></pre><p class="path">index.html</p></div><div class="panel" role="tabpanel" id="this-site-1" aria-labelledby="t-this-site-1" hidden><p class="note">The search runs in your browser over words already on the page. Nothing is sent anywhere.</p><pre><code>const scoreItem = (item, toks) =&gt; {
+};</code></pre><p class="path">index.html</p></div><div class="panel" role="tabpanel" id="this-site-1" aria-labelledby="t-this-site-1" hidden><p class="note">Search scans the words on this page in your browser and keeps the query on your device.</p><pre><code>const scoreItem = (item, toks) =&gt; {
   let total = 0; const lines = item.ev.map(() =&gt; 0);
   const name = item.name.toLowerCase(), text = item.text.toLowerCase();
   toks.forEach(t =&gt; {
@@ -1888,7 +2044,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
 
 &lt;noscript&gt;&lt;p class=&quot;empty&quot;&gt;Search needs JavaScript. All thirteen projects are listed above with their recordings.&lt;/p&gt;&lt;/noscript&gt;</code></pre><p class="path">index.html</p></div>
         </div>
-        
+
         <div class="sheet-foot"><a class="btn" href="https://github.com/Gunjannnn30/gunjannnn30.github.io">View code ↗</a></div>
       </div>
     </dialog>
@@ -1902,6 +2058,10 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const setTabMotion = () => document.documentElement.classList.toggle('tab-hidden', document.hidden);
+  document.addEventListener('visibilitychange', setTabMotion, {passive:true});
+  setTabMotion();
+
 
   /* ---------- header ---------- */
   const burger = $('.burger'), nav = $('#nav');
@@ -2075,11 +2235,43 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
       .catch(() => paint(SAVED.repos, 'as read ' + stamp(new Date(SAVED.at).getTime())));
   })();
 
+  /* ---------- horizontal project rail ---------- */
+  (() => {
+    const rail = $('.projects'), cards = $$('.pcard', rail || document);
+    const prev = $('[data-rail-prev]'), next = $('[data-rail-next]'), count = $('[data-rail-count]');
+    if (!rail || !cards.length || !prev || !next || !count) return;
+    let frame = 0;
+    const step = () => cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
+    const index = () => Math.max(0, Math.min(cards.length - 1, Math.round(rail.scrollLeft / Math.max(1, step()))));
+    const go = i => {
+      const target = Math.max(0, Math.min(cards.length - 1, i));
+      const rr = rail.getBoundingClientRect(), cr = cards[target].getBoundingClientRect();
+      rail.scrollTo({left: rail.scrollLeft + cr.left - rr.left, behavior: reduce.matches ? 'auto' : 'smooth'});
+    };
+    const paint = () => {
+      frame = 0;
+      const i = index();
+      count.textContent = String(i + 1).padStart(2,'0') + ' / ' + String(cards.length).padStart(2,'0');
+      prev.disabled = i === 0;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    prev.addEventListener('click', () => go(index() - 1));
+    next.addEventListener('click', () => go(index() + 1));
+    rail.addEventListener('scroll', schedule, {passive:true});
+    addEventListener('resize', schedule, {passive:true});
+    rail.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+    });
+    paint();
+  })();
+
   /* ---------- ask my work ---------- */
   (() => {
     const input = $('#ask-input'), box = $('#ask-results');
     if (!input || !box) return;
-    const EVIDENCE = {"rag": ["Hybrid retrieval: dense embeddings and BM25 keyword search, fused with Reciprocal Rank Fusion.", "A cross-encoder reranker reorders the passages before an answer is written.", "59 of 59 tests passing across chunking, retrieval metrics, citations and confidence scoring.", "Every answer carries a numbered citation back to the passage it came from."], "fieldnote": ["40-question eval: 100%, against a 60% caption-only baseline.", "15 of those 40 questions are provably unanswerable from text alone.", "Answers show the crop they were read from, not just a page number.", "p95 latency of 2.4s, inside a 6s budget."], "orbitory": ["Real Postgres, real migrations, real auth, real PDF generation, real tests on the formulas.", "Session tokens are stored as SHA-256 hashes, so a database leak does not hand out live sessions.", "Missing metrics and unresearched companies are normal states in the schema, not errors.", "Prisma 6 with PostgreSQL 17, Zod validation and bcrypt password hashing."], "pathforge": ["837 questions across 221 entries, generated from the entries themselves.", "The next step unlocks only after a correct answer.", "PostgreSQL full-text search with a generated tsvector column and a GIN index.", "38 Prisma models; a deploy reseeds only when the content hash changes."], "trackpulse": ["Keeps GitHub traffic past the two weeks GitHub keeps it.", "Upkeep health grades A to D from push freshness, docs, license and activity.", "Logs who followed or left, from snapshots GitHub does not keep.", "Compacts to the latest 10 snapshots when localStorage fills up."], "insync": ["Zero-dependency node --test suite with 6 tests.", "A hardened /api/chat proxy: rate limit, size limits, SSRF guard, 25s timeout.", "True SSE streaming to Gemini, Claude, OpenAI, Groq or a local Ollama model.", "The key, transcript and notes stay in the browser; no bot joins the call."], "composio": ["100 apps checked for authentication, access and whether a real API exists.", "In-sample 100% against 15 apps and 45 judgements read by hand, and the page says it is in-sample.", "A browser fallback for 403s, 202 challenges and JavaScript-only pages.", "Every run is reproducible offline from a cached search response."], "skill2career": ["Turns skills or a resume into roles to aim at and a plan to get there.", "JWT auth with bcrypt-hashed passwords; MongoDB through Mongoose.", "Backend deployed on Render, frontend on Vercel."], "sentinelai": ["pytest: 124 passed, 84% coverage of the app.", "Guardrails mask PII, API keys and passwords before a provider call, and block on policy.", "A hash-chained audit log you can verify and export.", "Rate limiting and a model router that picks the provider."], "mcp": ["A checkpoint between an AI agent and its tools, before and during a call.", "100% detection accuracy on the evaluated scenarios in the test suite.", "B.Tech project at Graphic Era, supervised by Ms. Anamika Sharma.", "Unit tests for every gateway component in tests/test_gateway.py."], "nexa": ["Next.js App Router, REST handlers and Socket.IO served from one Node process.", "Vitest integration suite against a real embedded Postgres; no mocks on authorization paths.", "Optional embeddings for semantic search, with a lexical fallback the UI explains.", "Session tokens stored only as SHA-256 hashes; bcrypt cost 12."], "kafal": ["A one-page site for a made-up cafe: hours, menu, location, booking.", "44px touch targets, 4.5:1 contrast, visible focus, described illustrations.", "Prices are text inside the row, so there is no second place to update them."], "this-site": ["One HTML file, no framework, no build step.", "All thirteen stories are in the HTML; the script only adds the listening.", "Reduced motion, keyboard navigation, 44px targets, no tracking.", "One GitHub API request, cached for an hour, with a saved list as fallback."]};
+    const EVIDENCE = {"rag":["Hybrid retrieval: dense embeddings and BM25 keyword search, fused with Reciprocal Rank Fusion.","A cross-encoder reranker reorders the passages before an answer is written.","59 of 59 tests passing across chunking, retrieval metrics, citations and confidence scoring.","Every answer carries a numbered citation back to the passage it came from."],"fieldnote":["100% across 40 questions; caption-only search scored 60%.","The evaluation includes 15 questions that test evidence beyond plain text.","Each answer shows its source crop and page.","p95 latency of 2.4s, inside a 6s budget."],"orbitory":["Real Postgres, real migrations, real auth, real PDF generation, real tests on the formulas.","Session tokens use SHA-256 hashes to protect sessions if a database is exposed.","The schema marks missing metrics and unresearched companies as research states.","Prisma 6 with PostgreSQL 17, Zod validation and bcrypt password hashing."],"pathforge":["837 questions across 221 entries, generated from the entries themselves.","A correct answer opens the next step.","PostgreSQL full-text search with a generated tsvector column and a GIN index.","38 Prisma models; a deploy reseeds only when the content hash changes."],"trackpulse":["Keeps a longer GitHub traffic history and tracks follower changes over time.","Upkeep health grades A to D from push freshness, docs, license and activity.","Tracks follower changes from saved snapshots.","Compacts to the latest 10 snapshots when localStorage fills up."],"insync":["Zero-dependency node --test suite with 6 tests.","A hardened /api/chat proxy: rate limit, size limits, SSRF guard, 25s timeout.","True SSE streaming to Gemini, Claude, OpenAI, Groq or a local Ollama model.","Session notes are stored in browser storage; Ollama answers locally, while BYOK calls use /api/chat and your chosen provider."],"composio":["100 apps checked for authentication, access and whether a real API exists.","100% on 45 hand-checked judgments across 15 apps; this is an in-sample result.","A browser fallback for 403s, 202 challenges and JavaScript-only pages.","Every run is reproducible offline from a cached search response."],"skill2career":["Turns skills or a resume into roles to aim at and a plan to get there.","JWT auth with bcrypt-hashed passwords; MongoDB through Mongoose.","Backend deployed on Render, frontend on Vercel."],"sentinelai":["pytest: 124 passed, 84% coverage of the app.","Guardrails mask PII, API keys and passwords before a provider call, and block on policy.","A hash-chained audit log you can verify and export.","Rate limiting and a model router that picks the provider."],"mcp":["A checkpoint between an AI agent and its tools, before and during a call.","Tests exercise the gateway’s allow, warn and block decisions across the included scenarios.","B.Tech project at Graphic Era, supervised by Ms. Anamika Sharma.","Unit tests for every gateway component in tests/test_gateway.py."],"nexa":["Next.js App Router, REST handlers and Socket.IO served from one Node process.","Vitest integration tests cover authorization against a real embedded Postgres.","Optional embeddings for semantic search, with a lexical fallback the UI explains.","Session tokens stored only as SHA-256 hashes; bcrypt cost 12."],"kafal":["A one-page site for a made-up cafe: hours, menu, location, booking.","44px touch targets, 4.5:1 contrast, visible focus, described illustrations.","Each dish keeps its price in the row, giving the menu one clear place to update it."],"this-site":["One HTML file powers the site, with CSS and scripts embedded.","All thirteen stories are in the HTML; the script only adds the listening.","Keyboard-ready controls, reduced-motion support and 44px touch targets make the page easier to use.","One GitHub API request, cached for an hour, with a saved list as fallback."]};
     const STOP = {};
     ('a an the and or of to in on at for with about is are was were be been do does did done has have had she her hers he him his it its i me my you your we us they them this that these those any anything something what which who how can could would should will shall may might must please tell show give find there here work works worked working project projects built build made make use used using thing things thing like also just only very really more most some such than then them via per etc').split(' ').forEach(w => { if (w) STOP[w] = 1; });
     const SYN = {rag:['retrieval','embedding','vector','rerank','citation','chroma','bm25','semantic'],llm:['model','gpt','ollama','provider','openai','claude','gemini','prompt'],ai:['model','llm','agent','genai'],test:['tests','pytest','vitest','suite','coverage','assert'],tests:['test','pytest','vitest','suite','coverage'],testing:['test','pytest','vitest','suite','coverage'],quality:['test','coverage','eval','accuracy','audit'],postgres:['postgresql','sql','prisma','database','gin','tsvector'],postgresql:['postgres','sql','prisma','database'],sql:['postgres','postgresql','prisma','query'],database:['postgres','postgresql','sql','mongo','prisma','mongodb'],voice:['whisper','speech','transcript','audio','call','realtime'],speech:['whisper','voice','transcript','audio'],deploy:['deployed','vercel','render','production','ci'],deployed:['deploy','vercel','render','production'],security:['guardrail','injection','pii','mask','audit','auth','ssrf','rate limit'],safe:['guardrail','pii','mask','audit','policy'],agent:['mcp','tool','tools','guardrail','checkpoint'],agents:['agent','mcp','tool','guardrail'],auth:['jwt','bcrypt','session','token','oauth','password'],login:['auth','jwt','session','bcrypt'],python:['fastapi','flask','pytest'],typescript:['next.js','nextjs','react','prisma'],react:['next.js','typescript'],realtime:['socket.io','websocket','streaming','sse'],streaming:['sse','socket.io','stream'],accessibility:['contrast','focus','44px','screen reader','reduced motion'],performance:['latency','p95','cache','budget','fast'],speed:['latency','p95','cache'],eval:['evaluation','accuracy','baseline','benchmark','judgement'],evaluation:['eval','accuracy','baseline','benchmark'],accuracy:['eval','baseline','100%','score'],search:['retrieval','bm25','vector','full-text','semantic'],internship:['project','b.tech','graphic era'],production:['deploy','deployed','render','vercel','docker']};
@@ -2132,7 +2324,7 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
       if (!hits.length) {
         const p = document.createElement('p');
         p.className = 'empty';
-        p.textContent = 'Nothing here matches "' + q + '". Try RAG, tests, Postgres, voice, security or deploy.';
+        p.textContent = 'Try a project term such as RAG, tests, Postgres, voice, security or deploy.';
         box.append(p); return;
       }
       hits.forEach(h => {
@@ -2148,7 +2340,15 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
         if (h.line) { const ev = document.createElement('span'); ev.className = 'hit-ev'; ev.textContent = '\u201c' + h.line + '\u201d'; b.append(ev); }
         b.addEventListener('click', () => {
           const el = document.getElementById(h.it.anchor);
-          if (el) { el.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' }); el.classList.add('open'); setTimeout(() => el.classList.remove('open'), 4000); }
+          const rail = $('.projects');
+          if (el && rail && rail.contains(el)) {
+            const behavior = reduce.matches ? 'auto' : 'smooth';
+            const r = rail.getBoundingClientRect(), c = el.getBoundingClientRect();
+            rail.scrollTo({left: rail.scrollLeft + c.left - r.left, behavior});
+            window.scrollTo({top: Math.max(0, scrollY + c.top - 104), behavior});
+            el.classList.add('open','search-hit');
+            setTimeout(() => el.classList.remove('open','search-hit'), 4500);
+          }
         });
         box.append(b);
       });
