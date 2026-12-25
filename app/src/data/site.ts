@@ -84,6 +84,7 @@ export const contact = {
   title: 'Contact.',
   big: 'Open to jobs and internships. ',
   bigEm: 'Ready to start now.',
+  phone: { label: 'Phone', value: '+91 84392 23451', href: 'tel:+918439223451' },
   links: [
     { label: 'GitHub', value: 'Gunjannnn30 ↗', href: 'https://github.com/Gunjannnn30' },
     { label: 'Substack', value: 'gunjanjain30 ↗', href: 'https://gunjanjain30.substack.com/' },
