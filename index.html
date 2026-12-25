@@ -521,11 +521,112 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
 .projects::-webkit-scrollbar-thumb,.tabs::-webkit-scrollbar-thumb,.sheet-in::-webkit-scrollbar-thumb,pre::-webkit-scrollbar-thumb,.heat::-webkit-scrollbar-thumb,.chart-fig::-webkit-scrollbar-thumb{background:rgba(126,231,193,.48);border-radius:99px}
 @media(prefers-reduced-motion:reduce){.projects{scroll-behavior:auto}}
 @media(max-width:760px){.chips{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--green-dim) rgba(255,255,255,.08);padding-bottom:var(--space-2)}.chip{flex:0 0 auto;white-space:nowrap}.chips::-webkit-scrollbar{height:8px}.chips::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:99px}.chips::-webkit-scrollbar-thumb{background:rgba(126,231,193,.48);border-radius:99px}}
+
+/* ---------- project-card rhythm, fixed playback space ---------- */
+.pcard{height:920px;display:flex;min-height:0;overflow:hidden;border-radius:3px}
+.pcard-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1fr) clamp(150px,20vw,224px);grid-template-rows:minmax(0,1fr);align-items:stretch}
+.pcard-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pcard-main>.live{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--ink-2);overflow-wrap:anywhere}
+.pcard .pcard-num{color:var(--green);font-weight:600;letter-spacing:.22em}
+.pcard h3{font-size:clamp(2rem,3.2vw,2.4rem);line-height:1.04}
+.pcard .kind{margin-top:10px;color:var(--sand);font-weight:600;letter-spacing:.02em}
+.pcard .line{margin-top:14px;color:var(--ink);font-size:16px!important;line-height:1.55!important;max-width:42ch}
+.pcard .cover{width:100%;aspect-ratio:2/1;align-self:start;overflow:hidden;border:1px solid var(--line-2);border-radius:3px;transform:none}
+.pcard .cover img{width:100%;height:100%;object-fit:cover;filter:brightness(.96) saturate(1.06) contrast(1.03)}
+.pcard .listen{height:72px;min-height:72px;margin-top:16px;gap:12px;padding:12px 14px;flex:0 0 auto}
+.pcard .listen .txt{font-size:16px!important;line-height:1.3!important;white-space:normal;min-width:0}
+.pcard .listen .dur{font-size:16px!important;line-height:1.2!important;flex:0 0 auto}
+.pcard .listen .wave{height:28px}
+.pcard .steps{height:164px;min-height:164px;max-height:none;margin-top:4px;overflow:hidden;opacity:1;transition:none}
+.pcard .steps ol{margin-top:12px;gap:0}
+.pcard .steps li{padding:4px 0 4px 16px;color:var(--ink-2);font-size:16px!important;line-height:1.4!important}
+.pcard .steps .n,.pcard .steps .tc{font-size:16px!important;line-height:1.2!important}
+.pcard.playing .steps,.pcard.open .steps{height:164px;max-height:none;opacity:1}
+.pcard .pfoot{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pcard .pfoot .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;width:100%;color:var(--ink-2)}
+.pcard .pfoot .proof-stat{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;border-top:1px solid var(--line-2);padding-top:8px;line-height:1.35}
+.pcard .pfoot .stat-lead{font-family:var(--serif);font-size:22px!important;line-height:1.05!important;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
+.pcard .pfoot .stat-detail{display:block;color:var(--ink-2);font-size:16px!important;line-height:1.4!important;overflow-wrap:anywhere}
+.pcard .pfoot .spacer{display:none}
+.pcard .links-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+.pcard .link,.pcard .case-btn{font-size:16px!important;line-height:1.4!important;color:var(--ink)}
+.pcard .live{font-size:16px!important;line-height:1.45!important}
+.pcard .margin-note{font-size:16px!important;line-height:1.45!important;margin-top:10px!important}
+.pcard .tag{font-size:16px!important;line-height:1.25!important}
+.rail-arrow:focus-visible,.listen:focus-visible,.case-btn:focus-visible,.link:focus-visible,.projects:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+@media(max-width:980px){.pcard{height:980px}.pcard .steps{height:176px;min-height:176px}.pcard.playing .steps,.pcard.open .steps{height:176px}}
+@media(max-width:760px){
+  .projects{grid-auto-columns:calc(100% - 32px);padding-inline:16px;scroll-padding-inline:16px;overflow-y:hidden}
+  .pcard{height:1040px;padding:24px!important}
+  .pcard-grid{grid-template-columns:1fr;grid-template-rows:130px minmax(0,1fr);gap:10px!important}
+  .pcard-main{grid-row:2;height:100%}
+  .pcard .cover{grid-row:1;width:100%;height:130px}
+  .pcard .cover img{height:100%;object-fit:cover}
+  .pcard h3{font-size:32px;line-height:1.02}
+  .pcard .kind{margin-top:6px}
+  .pcard .line{margin-top:8px;line-height:1.45!important}
+  .pcard .listen{height:64px;min-height:64px;margin-top:10px;padding:8px 10px;gap:10px}
+  .pcard .listen .ic{width:28px;height:28px}
+  .pcard .listen .wave{display:none}
+  .pcard .listen .dur{margin-left:auto}
+  .pcard .steps{height:176px;min-height:176px;margin-top:2px}
+  .pcard.playing .steps,.pcard.open .steps{height:176px}
+  .pcard .steps ol{margin-top:8px}
+  .pcard .steps li{padding-top:3px;padding-bottom:3px;line-height:1.35!important}
+  .pcard .pfoot{gap:10px;margin-top:8px;padding-top:10px}
+  .pcard .pfoot .proof{grid-template-columns:1fr;gap:7px}
+  .pcard .pfoot .proof-stat{display:grid;grid-template-columns:minmax(76px,max-content) minmax(0,1fr);align-items:baseline;gap:10px;padding-top:6px}
+  .pcard .pfoot .stat-lead{font-size:20px!important;line-height:1.1!important}
+  .pcard .pfoot .stat-detail{line-height:1.3!important}
+  .pcard .links-row{gap:8px 18px}
+}
+@media(prefers-reduced-motion:reduce){.pcard,.pcard *{scroll-behavior:auto;transition:none!important}}
+
+/* ---------- a visible, layered universe ---------- */
+.sky{background:radial-gradient(ellipse 72% 62% at 78% 23%,rgba(47,42,112,.3),transparent 70%),radial-gradient(ellipse 62% 58% at 17% 76%,rgba(10,102,139,.22),transparent 72%),linear-gradient(180deg,#080910 0%,#070810 48%,#05060b 100%)}
+.sky .s1{opacity:.34}.sky .s2{opacity:.42}.sky .s3{opacity:.62}
+.nebula{opacity:.3;filter:blur(16px)}
+.nebula-a{width:min(94vw,1040px);height:min(70vw,720px);left:-23vw;top:19vh;background:radial-gradient(ellipse at 45% 48%,rgba(52,183,226,.48),rgba(91,87,208,.34) 24%,rgba(24,82,148,.2) 48%,transparent 74%)}
+.nebula-b{width:min(82vw,880px);height:min(66vw,680px);right:-25vw;top:96vh;background:radial-gradient(ellipse at 48% 48%,rgba(250,147,111,.34),rgba(165,88,181,.26) 26%,rgba(75,99,193,.18) 52%,transparent 74%)}
+.spiral-art{position:absolute;z-index:1;left:44vw;top:-4vh;width:min(118vw,1500px);height:auto;aspect-ratio:1000/760;opacity:.78;mix-blend-mode:screen;filter:saturate(1.3) drop-shadow(0 0 24px rgba(112,174,255,.24));translate:0 var(--spiral-scroll,0px);pointer-events:none}
+.spiral-art .arm-glow{fill:none;stroke-width:36;filter:url(#softGlow);opacity:.18}
+.spiral-art .arm-line{fill:none;stroke-width:8;opacity:.82}
+.spiral-art .armBlue{stroke:url(#armBlue)}.spiral-art .armRose{stroke:url(#armRose)}.spiral-art .armGold{stroke:url(#armGold)}
+.galaxy-main{opacity:.18}
+.galaxy-far{opacity:.25}
+.solar-path{z-index:2;translate:0 var(--solar-scroll,0px)}
+.solar-system{width:clamp(260px,28vw,390px);height:clamp(260px,28vw,390px);top:37vh;right:2vw;opacity:.96}
+.sun{width:20px;height:20px;box-shadow:0 0 32px rgba(255,220,159,.72),0 0 88px rgba(255,174,112,.42)}
+.orbit{border-color:rgba(202,226,247,.42);box-shadow:0 0 14px rgba(111,180,244,.1)}
+.orbit-four{border-color:rgba(202,226,247,.26)}
+.planet-one{width:7px;height:7px}.planet-two{width:9px;height:9px}.planet-three{width:11px;height:11px}.planet-four{width:8px;height:8px}
+.hero-grid{position:relative;isolation:isolate}
+.hero-grid::before{content:"";position:absolute;z-index:-1;left:-4%;top:-6%;width:min(67%,760px);height:114%;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,rgba(7,8,11,.98) 16%,rgba(7,8,11,.88) 50%,rgba(7,8,11,.5) 76%,transparent 100%);filter:blur(8px)}
+@media(max-width:760px){
+  .spiral-art{left:-10vw;top:40vh;width:150vw;opacity:.68}
+  .solar-system{width:min(74vw,300px);height:min(74vw,300px);top:48vh;right:-5vw}
+  .hero-grid::before{left:-6%;top:-4%;width:112%;height:68%;background:radial-gradient(ellipse at 48% 40%,rgba(7,8,11,.99) 25%,rgba(7,8,11,.9) 56%,rgba(7,8,11,.38) 82%,transparent 100%)}
+}
+
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true">
   <i class="s1"></i><i class="s2"></i><i class="s3"></i>
+  <svg class="spiral-art" viewBox="0 0 1000 760" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="spiralCore"><stop offset="0" stop-color="#fff8e8" stop-opacity="1"/><stop offset=".1" stop-color="#ffe3af" stop-opacity=".98"/><stop offset=".26" stop-color="#ffc77f" stop-opacity=".68"/><stop offset=".55" stop-color="#f4a9c6" stop-opacity=".2"/><stop offset="1" stop-color="#a26ee8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="armBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#69dcff" stop-opacity=".05"/><stop offset=".28" stop-color="#83d7ff" stop-opacity=".8"/><stop offset=".7" stop-color="#a18bff" stop-opacity=".68"/><stop offset="1" stop-color="#7c65da" stop-opacity=".16"/></linearGradient>
+    <linearGradient id="armRose" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#ffa8b7" stop-opacity=".12"/><stop offset=".32" stop-color="#ef9fc7" stop-opacity=".75"/><stop offset=".74" stop-color="#7cdfff" stop-opacity=".7"/><stop offset="1" stop-color="#62aaf0" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="armGold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffd18f" stop-opacity=".1"/><stop offset=".4" stop-color="#c39cff" stop-opacity=".65"/><stop offset=".78" stop-color="#8fe8e0" stop-opacity=".62"/><stop offset="1" stop-color="#ffcf9a" stop-opacity=".08"/></linearGradient>
+    <filter id="softGlow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <circle cx="500" cy="380" r="310" fill="url(#spiralCore)" opacity=".42"/>
+  <g fill="none" stroke-linecap="round" opacity=".74"><path d="M 511.3 376.6 L 511.8 377.4 L 512.3 378.3 L 512.7 379.2 L 512.9 380.2 L 513.1 381.2 L 513.2 382.2 L 513.1 383.2 L 512.9 384.3 L 512.6 385.3 L 512.2 386.4 L 511.7 387.4 L 511.0 388.4 L 510.2 389.4 L 509.3 390.3 L 508.3 391.1 L 507.1 391.9 L 505.9 392.7 L 504.5 393.3 L 503.1 393.8 L 501.5 394.3 L 499.9 394.6 L 498.3 394.8 L 496.6 394.9 L 494.8 394.8 L 493.0 394.7 L 491.3 394.4 L 489.5 393.9 L 487.8 393.3 L 486.1 392.6 L 484.5 391.7 L 482.9 390.7 L 481.4 389.5 L 480.1 388.2 L 478.8 386.8 L 477.8 385.3 L 476.8 383.7 L 476.1 382.0 L 475.5 380.2 L 475.1 378.3 L 474.9 376.4 L 475.0 374.4 L 475.3 372.4 L 475.8 370.4 L 476.5 368.4 L 477.5 366.4 L 478.7 364.5 L 480.1 362.7 L 481.8 360.9 L 483.7 359.2 L 485.8 357.7 L 488.2 356.2 L 490.7 355.0 L 493.4 353.9 L 496.3 353.0 L 499.3 352.3 L 502.4 351.9 L 505.7 351.7 L 509.0 351.7 L 512.3 351.9 L 515.7 352.5 L 519.1 353.3 L 522.4 354.3 L 525.6 355.7 L 528.8 357.3 L 531.8 359.1 L 534.6 361.3 L 537.3 363.6 L 539.7 366.3 L 541.8 369.1 L 543.7 372.1 L 545.2 375.3 L 546.4 378.7 L 547.2 382.3 L 547.7 385.9 L 547.7 389.6 L 547.3 393.4 L 546.5 397.2 L 545.2 401.1 L 543.5 404.8 L 541.3 408.5 L 538.6 412.1 L 535.5 415.5 L 532.0 418.8 L 528.1 421.8 L 523.8 424.5 L 519.0 427.0 L 514.0 429.2 L 508.6 430.9 L 502.9 432.3 L 497.0 433.3 L 490.9 433.9 L 484.6 434.0 L 478.3 433.6 L 471.8 432.7 L 465.4 431.4 L 459.1 429.5 L 452.9 427.1 L 446.8 424.1 L 441.0 420.7 L 435.5 416.8 L 430.4 412.4 L 425.7 407.6 L 421.4 402.3 L 417.7 396.6 L 414.6 390.6 L 412.2 384.2 L 410.4 377.5 L 409.4 370.6 L 409.1 363.6 L 409.7 356.4 L 411.0 349.1 L 413.2 341.9 L 416.3 334.7 L 420.2 327.6 L 425.0 320.7 L 430.6 314.1 L 437.1 307.9 L 444.4 302.0 L 452.5 296.6 L 461.2 291.7 L 470.7 287.5 L 480.8 283.9 L 491.5 281.0 L 502.6 278.9 L 514.1 277.6 L 526.0 277.2 L 538.1 277.6 L 550.3 279.0 L 562.5 281.4 L 574.6 284.7 L 586.6 289.1 L 598.2 294.3 L 609.4 300.6 L 620.0 307.8 L 630.0 315.9 L 639.2 324.9 L 647.5 334.7 L 654.8 345.4 L 661.0 356.7 L 666.0 368.7 L 669.8 381.2 L 672.1 394.2 L 673.0 407.6 L 672.5 421.2 L 670.3 435.0 L 666.5 448.8 L 661.2 462.6 L 654.1 476.1 L 645.5 489.3 L 635.2 502.1 L 623.3 514.2 L 609.8 525.6 L 594.9 536.1 L 578.5 545.7 L 560.8 554.1 L 541.9 561.3 L 521.9 567.2 L 500.9 571.6 L 479.1 574.5 L 456.7 575.8 L 433.8 575.3 L 410.6 573.1 L 387.3 569.1 L 364.1 563.3 L 341.3 555.6 L 319.0 546.0 L 297.4 534.6 L 276.9 521.4 L 257.5 506.4 L 239.6 489.7 L 223.3 471.4 L 208.8 451.6 L 196.4 430.4 L 186.2 407.9 L 178.4 384.3 L 173.2 359.8 L 170.7 334.5 L 171.0 308.6 L 174.3 282.4 L 180.6 256.1" class="arm-glow armBlue"/><path d="M 511.3 376.6 L 511.8 377.4 L 512.3 378.3 L 512.7 379.2 L 512.9 380.2 L 513.1 381.2 L 513.2 382.2 L 513.1 383.2 L 512.9 384.3 L 512.6 385.3 L 512.2 386.4 L 511.7 387.4 L 511.0 388.4 L 510.2 389.4 L 509.3 390.3 L 508.3 391.1 L 507.1 391.9 L 505.9 392.7 L 504.5 393.3 L 503.1 393.8 L 501.5 394.3 L 499.9 394.6 L 498.3 394.8 L 496.6 394.9 L 494.8 394.8 L 493.0 394.7 L 491.3 394.4 L 489.5 393.9 L 487.8 393.3 L 486.1 392.6 L 484.5 391.7 L 482.9 390.7 L 481.4 389.5 L 480.1 388.2 L 478.8 386.8 L 477.8 385.3 L 476.8 383.7 L 476.1 382.0 L 475.5 380.2 L 475.1 378.3 L 474.9 376.4 L 475.0 374.4 L 475.3 372.4 L 475.8 370.4 L 476.5 368.4 L 477.5 366.4 L 478.7 364.5 L 480.1 362.7 L 481.8 360.9 L 483.7 359.2 L 485.8 357.7 L 488.2 356.2 L 490.7 355.0 L 493.4 353.9 L 496.3 353.0 L 499.3 352.3 L 502.4 351.9 L 505.7 351.7 L 509.0 351.7 L 512.3 351.9 L 515.7 352.5 L 519.1 353.3 L 522.4 354.3 L 525.6 355.7 L 528.8 357.3 L 531.8 359.1 L 534.6 361.3 L 537.3 363.6 L 539.7 366.3 L 541.8 369.1 L 543.7 372.1 L 545.2 375.3 L 546.4 378.7 L 547.2 382.3 L 547.7 385.9 L 547.7 389.6 L 547.3 393.4 L 546.5 397.2 L 545.2 401.1 L 543.5 404.8 L 541.3 408.5 L 538.6 412.1 L 535.5 415.5 L 532.0 418.8 L 528.1 421.8 L 523.8 424.5 L 519.0 427.0 L 514.0 429.2 L 508.6 430.9 L 502.9 432.3 L 497.0 433.3 L 490.9 433.9 L 484.6 434.0 L 478.3 433.6 L 471.8 432.7 L 465.4 431.4 L 459.1 429.5 L 452.9 427.1 L 446.8 424.1 L 441.0 420.7 L 435.5 416.8 L 430.4 412.4 L 425.7 407.6 L 421.4 402.3 L 417.7 396.6 L 414.6 390.6 L 412.2 384.2 L 410.4 377.5 L 409.4 370.6 L 409.1 363.6 L 409.7 356.4 L 411.0 349.1 L 413.2 341.9 L 416.3 334.7 L 420.2 327.6 L 425.0 320.7 L 430.6 314.1 L 437.1 307.9 L 444.4 302.0 L 452.5 296.6 L 461.2 291.7 L 470.7 287.5 L 480.8 283.9 L 491.5 281.0 L 502.6 278.9 L 514.1 277.6 L 526.0 277.2 L 538.1 277.6 L 550.3 279.0 L 562.5 281.4 L 574.6 284.7 L 586.6 289.1 L 598.2 294.3 L 609.4 300.6 L 620.0 307.8 L 630.0 315.9 L 639.2 324.9 L 647.5 334.7 L 654.8 345.4 L 661.0 356.7 L 666.0 368.7 L 669.8 381.2 L 672.1 394.2 L 673.0 407.6 L 672.5 421.2 L 670.3 435.0 L 666.5 448.8 L 661.2 462.6 L 654.1 476.1 L 645.5 489.3 L 635.2 502.1 L 623.3 514.2 L 609.8 525.6 L 594.9 536.1 L 578.5 545.7 L 560.8 554.1 L 541.9 561.3 L 521.9 567.2 L 500.9 571.6 L 479.1 574.5 L 456.7 575.8 L 433.8 575.3 L 410.6 573.1 L 387.3 569.1 L 364.1 563.3 L 341.3 555.6 L 319.0 546.0 L 297.4 534.6 L 276.9 521.4 L 257.5 506.4 L 239.6 489.7 L 223.3 471.4 L 208.8 451.6 L 196.4 430.4 L 186.2 407.9 L 178.4 384.3 L 173.2 359.8 L 170.7 334.5 L 171.0 308.6 L 174.3 282.4 L 180.6 256.1" class="arm-line armBlue"/><path d="M 497.9 389.7 L 496.8 389.7 L 495.6 389.6 L 494.5 389.4 L 493.3 389.1 L 492.2 388.7 L 491.1 388.3 L 490.0 387.7 L 489.0 387.0 L 488.1 386.3 L 487.2 385.5 L 486.3 384.6 L 485.6 383.6 L 485.0 382.6 L 484.5 381.5 L 484.1 380.3 L 483.8 379.1 L 483.7 377.8 L 483.7 376.5 L 483.9 375.3 L 484.2 373.9 L 484.6 372.6 L 485.2 371.4 L 486.0 370.1 L 486.9 368.9 L 488.0 367.7 L 489.2 366.6 L 490.6 365.6 L 492.1 364.7 L 493.7 363.8 L 495.4 363.1 L 497.3 362.5 L 499.2 362.1 L 501.3 361.7 L 503.4 361.6 L 505.5 361.6 L 507.7 361.7 L 509.9 362.0 L 512.1 362.5 L 514.2 363.2 L 516.4 364.0 L 518.4 365.0 L 520.4 366.2 L 522.3 367.6 L 524.0 369.1 L 525.6 370.8 L 527.0 372.6 L 528.3 374.6 L 529.3 376.6 L 530.1 378.8 L 530.7 381.1 L 531.0 383.5 L 531.1 385.9 L 530.8 388.4 L 530.3 390.9 L 529.6 393.3 L 528.5 395.8 L 527.1 398.2 L 525.4 400.5 L 523.5 402.8 L 521.2 404.9 L 518.7 406.9 L 515.9 408.7 L 512.9 410.4 L 509.6 411.8 L 506.1 413.0 L 502.5 414.0 L 498.6 414.6 L 494.7 415.0 L 490.6 415.2 L 486.5 415.0 L 482.3 414.4 L 478.1 413.6 L 474.0 412.4 L 469.9 410.9 L 466.0 409.0 L 462.2 406.9 L 458.6 404.4 L 455.2 401.6 L 452.1 398.4 L 449.3 395.0 L 446.8 391.4 L 444.7 387.5 L 443.1 383.4 L 441.8 379.1 L 441.1 374.6 L 440.8 370.0 L 441.1 365.3 L 441.9 360.6 L 443.3 355.9 L 445.2 351.2 L 447.6 346.6 L 450.7 342.1 L 454.3 337.8 L 458.4 333.6 L 463.0 329.8 L 468.2 326.2 L 473.9 323.0 L 480.0 320.2 L 486.5 317.7 L 493.4 315.8 L 500.6 314.3 L 508.0 313.4 L 515.7 313.1 L 523.6 313.3 L 531.5 314.1 L 539.5 315.6 L 547.4 317.6 L 555.2 320.3 L 562.8 323.7 L 570.1 327.7 L 577.1 332.2 L 583.7 337.4 L 589.7 343.2 L 595.2 349.5 L 600.1 356.4 L 604.3 363.7 L 607.6 371.4 L 610.2 379.5 L 611.9 387.9 L 612.6 396.6 L 612.4 405.5 L 611.1 414.4 L 608.8 423.4 L 605.5 432.4 L 601.1 441.3 L 595.6 449.9 L 589.1 458.2 L 581.5 466.2 L 572.9 473.7 L 563.3 480.6 L 552.8 487.0 L 541.4 492.6 L 529.2 497.4 L 516.3 501.3 L 502.7 504.4 L 488.6 506.4 L 474.0 507.4 L 459.2 507.3 L 444.1 506.0 L 428.9 503.6 L 413.8 500.0 L 398.9 495.1 L 384.3 489.1 L 370.2 481.9 L 356.7 473.4 L 344.0 463.8 L 332.2 453.1 L 321.4 441.4 L 311.8 428.6 L 303.5 414.9 L 296.6 400.4 L 291.3 385.2 L 287.7 369.3 L 285.8 352.9 L 285.7 336.1 L 287.5 319.1 L 291.4 301.9 L 297.2 284.8 L 305.0 267.9 L 314.9 251.4 L 326.8 235.3 L 340.7 219.9 L 356.6 205.4 L 374.4 191.9 L 393.9 179.5 L 415.2 168.4 L 438.0 158.8 L 462.2 150.8 L 487.7 144.6 L 514.3 140.2 L 541.8 137.8 L 570.0 137.4 L 598.6 139.2 L 627.5 143.2 L 656.3 149.5 L 684.8 158.0 L 712.7 168.9 L 739.9 182.1 L 765.9 197.5 L 790.6 215.2" class="arm-glow armRose"/><path d="M 497.9 389.7 L 496.8 389.7 L 495.6 389.6 L 494.5 389.4 L 493.3 389.1 L 492.2 388.7 L 491.1 388.3 L 490.0 387.7 L 489.0 387.0 L 488.1 386.3 L 487.2 385.5 L 486.3 384.6 L 485.6 383.6 L 485.0 382.6 L 484.5 381.5 L 484.1 380.3 L 483.8 379.1 L 483.7 377.8 L 483.7 376.5 L 483.9 375.3 L 484.2 373.9 L 484.6 372.6 L 485.2 371.4 L 486.0 370.1 L 486.9 368.9 L 488.0 367.7 L 489.2 366.6 L 490.6 365.6 L 492.1 364.7 L 493.7 363.8 L 495.4 363.1 L 497.3 362.5 L 499.2 362.1 L 501.3 361.7 L 503.4 361.6 L 505.5 361.6 L 507.7 361.7 L 509.9 362.0 L 512.1 362.5 L 514.2 363.2 L 516.4 364.0 L 518.4 365.0 L 520.4 366.2 L 522.3 367.6 L 524.0 369.1 L 525.6 370.8 L 527.0 372.6 L 528.3 374.6 L 529.3 376.6 L 530.1 378.8 L 530.7 381.1 L 531.0 383.5 L 531.1 385.9 L 530.8 388.4 L 530.3 390.9 L 529.6 393.3 L 528.5 395.8 L 527.1 398.2 L 525.4 400.5 L 523.5 402.8 L 521.2 404.9 L 518.7 406.9 L 515.9 408.7 L 512.9 410.4 L 509.6 411.8 L 506.1 413.0 L 502.5 414.0 L 498.6 414.6 L 494.7 415.0 L 490.6 415.2 L 486.5 415.0 L 482.3 414.4 L 478.1 413.6 L 474.0 412.4 L 469.9 410.9 L 466.0 409.0 L 462.2 406.9 L 458.6 404.4 L 455.2 401.6 L 452.1 398.4 L 449.3 395.0 L 446.8 391.4 L 444.7 387.5 L 443.1 383.4 L 441.8 379.1 L 441.1 374.6 L 440.8 370.0 L 441.1 365.3 L 441.9 360.6 L 443.3 355.9 L 445.2 351.2 L 447.6 346.6 L 450.7 342.1 L 454.3 337.8 L 458.4 333.6 L 463.0 329.8 L 468.2 326.2 L 473.9 323.0 L 480.0 320.2 L 486.5 317.7 L 493.4 315.8 L 500.6 314.3 L 508.0 313.4 L 515.7 313.1 L 523.6 313.3 L 531.5 314.1 L 539.5 315.6 L 547.4 317.6 L 555.2 320.3 L 562.8 323.7 L 570.1 327.7 L 577.1 332.2 L 583.7 337.4 L 589.7 343.2 L 595.2 349.5 L 600.1 356.4 L 604.3 363.7 L 607.6 371.4 L 610.2 379.5 L 611.9 387.9 L 612.6 396.6 L 612.4 405.5 L 611.1 414.4 L 608.8 423.4 L 605.5 432.4 L 601.1 441.3 L 595.6 449.9 L 589.1 458.2 L 581.5 466.2 L 572.9 473.7 L 563.3 480.6 L 552.8 487.0 L 541.4 492.6 L 529.2 497.4 L 516.3 501.3 L 502.7 504.4 L 488.6 506.4 L 474.0 507.4 L 459.2 507.3 L 444.1 506.0 L 428.9 503.6 L 413.8 500.0 L 398.9 495.1 L 384.3 489.1 L 370.2 481.9 L 356.7 473.4 L 344.0 463.8 L 332.2 453.1 L 321.4 441.4 L 311.8 428.6 L 303.5 414.9 L 296.6 400.4 L 291.3 385.2 L 287.7 369.3 L 285.8 352.9 L 285.7 336.1 L 287.5 319.1 L 291.4 301.9 L 297.2 284.8 L 305.0 267.9 L 314.9 251.4 L 326.8 235.3 L 340.7 219.9 L 356.6 205.4 L 374.4 191.9 L 393.9 179.5 L 415.2 168.4 L 438.0 158.8 L 462.2 150.8 L 487.7 144.6 L 514.3 140.2 L 541.8 137.8 L 570.0 137.4 L 598.6 139.2 L 627.5 143.2 L 656.3 149.5 L 684.8 158.0 L 712.7 168.9 L 739.9 182.1 L 765.9 197.5 L 790.6 215.2" class="arm-line armRose"/><path d="M 490.8 373.7 L 491.4 372.9 L 492.1 372.1 L 492.8 371.4 L 493.7 370.7 L 494.7 370.1 L 495.7 369.6 L 496.9 369.1 L 498.1 368.7 L 499.3 368.4 L 500.6 368.1 L 502.0 368.0 L 503.4 368.0 L 504.8 368.1 L 506.2 368.3 L 507.6 368.6 L 509.1 369.0 L 510.4 369.5 L 511.8 370.2 L 513.1 370.9 L 514.3 371.8 L 515.5 372.8 L 516.5 373.8 L 517.5 375.0 L 518.3 376.3 L 519.0 377.6 L 519.5 379.0 L 519.9 380.5 L 520.2 382.0 L 520.2 383.6 L 520.1 385.2 L 519.8 386.8 L 519.3 388.4 L 518.7 390.0 L 517.8 391.6 L 516.7 393.1 L 515.5 394.6 L 514.0 396.0 L 512.4 397.3 L 510.6 398.5 L 508.7 399.6 L 506.6 400.6 L 504.3 401.4 L 502.0 402.0 L 499.5 402.5 L 496.9 402.8 L 494.3 402.9 L 491.6 402.8 L 488.9 402.5 L 486.2 402.0 L 483.5 401.2 L 480.8 400.3 L 478.2 399.1 L 475.7 397.7 L 473.4 396.1 L 471.1 394.3 L 469.1 392.3 L 467.2 390.1 L 465.6 387.8 L 464.2 385.3 L 463.1 382.6 L 462.2 379.8 L 461.7 376.9 L 461.5 374.0 L 461.6 370.9 L 462.1 367.9 L 462.9 364.8 L 464.1 361.7 L 465.6 358.7 L 467.6 355.8 L 469.8 352.9 L 472.5 350.2 L 475.5 347.7 L 478.8 345.3 L 482.4 343.2 L 486.3 341.3 L 490.5 339.7 L 495.0 338.4 L 499.6 337.4 L 504.5 336.7 L 509.5 336.4 L 514.6 336.5 L 519.7 337.0 L 524.9 337.9 L 530.1 339.2 L 535.2 340.9 L 540.1 343.0 L 544.9 345.5 L 549.5 348.4 L 553.8 351.8 L 557.8 355.5 L 561.5 359.5 L 564.7 363.9 L 567.5 368.6 L 569.8 373.6 L 571.5 378.9 L 572.7 384.3 L 573.3 389.9 L 573.2 395.7 L 572.5 401.5 L 571.1 407.4 L 569.1 413.2 L 566.3 419.0 L 562.8 424.6 L 558.7 430.1 L 553.8 435.3 L 548.3 440.3 L 542.2 444.8 L 535.4 449.0 L 528.1 452.7 L 520.2 456.0 L 511.9 458.6 L 503.1 460.7 L 494.0 462.1 L 484.6 462.9 L 474.9 462.9 L 465.1 462.2 L 455.2 460.7 L 445.4 458.5 L 435.7 455.5 L 426.1 451.7 L 416.9 447.1 L 408.1 441.7 L 399.7 435.6 L 391.9 428.7 L 384.8 421.2 L 378.4 413.0 L 372.9 404.1 L 368.2 394.8 L 364.6 384.9 L 362.1 374.6 L 360.7 364.0 L 360.4 353.1 L 361.4 342.0 L 363.7 330.9 L 367.3 319.7 L 372.2 308.7 L 378.5 297.9 L 386.0 287.4 L 394.9 277.3 L 405.0 267.7 L 416.4 258.8 L 428.9 250.7 L 442.6 243.3 L 457.3 236.9 L 473.0 231.6 L 489.4 227.3 L 506.7 224.3 L 524.5 222.5 L 542.7 222.0 L 561.3 223.0 L 580.1 225.4 L 598.9 229.2 L 617.5 234.6 L 635.7 241.4 L 653.5 249.8 L 670.6 259.6 L 686.8 270.9 L 701.9 283.6 L 715.9 297.6 L 728.4 312.9 L 739.4 329.4 L 748.7 346.9 L 756.1 365.5 L 761.5 384.8 L 764.8 404.9 L 765.9 425.5 L 764.6 446.5 L 760.9 467.8 L 754.8 489.0 L 746.1 510.1 L 734.9 530.8 L 721.2 551.0 L 705.0 570.4 L 686.4 588.9 L 665.3 606.2 L 642.0 622.2 L 616.6 636.6 L 589.1 649.3 L 559.8 660.1 L 528.8 668.8" class="arm-glow armGold"/><path d="M 490.8 373.7 L 491.4 372.9 L 492.1 372.1 L 492.8 371.4 L 493.7 370.7 L 494.7 370.1 L 495.7 369.6 L 496.9 369.1 L 498.1 368.7 L 499.3 368.4 L 500.6 368.1 L 502.0 368.0 L 503.4 368.0 L 504.8 368.1 L 506.2 368.3 L 507.6 368.6 L 509.1 369.0 L 510.4 369.5 L 511.8 370.2 L 513.1 370.9 L 514.3 371.8 L 515.5 372.8 L 516.5 373.8 L 517.5 375.0 L 518.3 376.3 L 519.0 377.6 L 519.5 379.0 L 519.9 380.5 L 520.2 382.0 L 520.2 383.6 L 520.1 385.2 L 519.8 386.8 L 519.3 388.4 L 518.7 390.0 L 517.8 391.6 L 516.7 393.1 L 515.5 394.6 L 514.0 396.0 L 512.4 397.3 L 510.6 398.5 L 508.7 399.6 L 506.6 400.6 L 504.3 401.4 L 502.0 402.0 L 499.5 402.5 L 496.9 402.8 L 494.3 402.9 L 491.6 402.8 L 488.9 402.5 L 486.2 402.0 L 483.5 401.2 L 480.8 400.3 L 478.2 399.1 L 475.7 397.7 L 473.4 396.1 L 471.1 394.3 L 469.1 392.3 L 467.2 390.1 L 465.6 387.8 L 464.2 385.3 L 463.1 382.6 L 462.2 379.8 L 461.7 376.9 L 461.5 374.0 L 461.6 370.9 L 462.1 367.9 L 462.9 364.8 L 464.1 361.7 L 465.6 358.7 L 467.6 355.8 L 469.8 352.9 L 472.5 350.2 L 475.5 347.7 L 478.8 345.3 L 482.4 343.2 L 486.3 341.3 L 490.5 339.7 L 495.0 338.4 L 499.6 337.4 L 504.5 336.7 L 509.5 336.4 L 514.6 336.5 L 519.7 337.0 L 524.9 337.9 L 530.1 339.2 L 535.2 340.9 L 540.1 343.0 L 544.9 345.5 L 549.5 348.4 L 553.8 351.8 L 557.8 355.5 L 561.5 359.5 L 564.7 363.9 L 567.5 368.6 L 569.8 373.6 L 571.5 378.9 L 572.7 384.3 L 573.3 389.9 L 573.2 395.7 L 572.5 401.5 L 571.1 407.4 L 569.1 413.2 L 566.3 419.0 L 562.8 424.6 L 558.7 430.1 L 553.8 435.3 L 548.3 440.3 L 542.2 444.8 L 535.4 449.0 L 528.1 452.7 L 520.2 456.0 L 511.9 458.6 L 503.1 460.7 L 494.0 462.1 L 484.6 462.9 L 474.9 462.9 L 465.1 462.2 L 455.2 460.7 L 445.4 458.5 L 435.7 455.5 L 426.1 451.7 L 416.9 447.1 L 408.1 441.7 L 399.7 435.6 L 391.9 428.7 L 384.8 421.2 L 378.4 413.0 L 372.9 404.1 L 368.2 394.8 L 364.6 384.9 L 362.1 374.6 L 360.7 364.0 L 360.4 353.1 L 361.4 342.0 L 363.7 330.9 L 367.3 319.7 L 372.2 308.7 L 378.5 297.9 L 386.0 287.4 L 394.9 277.3 L 405.0 267.7 L 416.4 258.8 L 428.9 250.7 L 442.6 243.3 L 457.3 236.9 L 473.0 231.6 L 489.4 227.3 L 506.7 224.3 L 524.5 222.5 L 542.7 222.0 L 561.3 223.0 L 580.1 225.4 L 598.9 229.2 L 617.5 234.6 L 635.7 241.4 L 653.5 249.8 L 670.6 259.6 L 686.8 270.9 L 701.9 283.6 L 715.9 297.6 L 728.4 312.9 L 739.4 329.4 L 748.7 346.9 L 756.1 365.5 L 761.5 384.8 L 764.8 404.9 L 765.9 425.5 L 764.6 446.5 L 760.9 467.8 L 754.8 489.0 L 746.1 510.1 L 734.9 530.8 L 721.2 551.0 L 705.0 570.4 L 686.4 588.9 L 665.3 606.2 L 642.0 622.2 L 616.6 636.6 L 589.1 649.3 L 559.8 660.1 L 528.8 668.8" class="arm-line armGold"/></g>
+  <ellipse cx="500" cy="380" rx="92" ry="20" fill="url(#spiralCore)" opacity=".9" transform="rotate(-21 500 380)"/>
+  <circle cx="500" cy="380" r="26" fill="url(#spiralCore)"/>
+  <circle cx="500" cy="380" r="6" fill="#fff9eb"/>
+</svg>
   <div class="nebula nebula-a"></div><div class="nebula nebula-b"></div>
   <div class="galaxy-path"><div class="galaxy-main"><span class="galaxy-core"></span><span class="dust-lane"></span></div></div>
   <div class="galaxy-far galaxy-far-a"></div><div class="galaxy-far galaxy-far-b"></div>
@@ -642,7 +743,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Two searches at once</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Fuse the two lists</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">Score the best again</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-rag.mp3" style="width:100%;margin-top:14px" aria-label="Document Search, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>59 tests cover the pipeline</span><span>Rerank: 45s → 8s</span><span>≥0.30 confidence passes</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">59 tests</strong><span class="stat-detail">cover the pipeline</span></span><span class="proof-stat"><strong class="stat-lead">45s → 8s</strong><span class="stat-detail">Rerank</span></span><span class="proof-stat"><strong class="stat-lead">≥0.30</strong><span class="stat-detail">confidence passes</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/RAG-Pipeline-Hybrid-Search">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-rag">Case file
@@ -674,7 +775,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Three spaces, one search</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Rerank with existing vectors</span><span class="tc">0:06</span></li><li><span class="n">03</span><span class="t">Citation with the crop</span><span class="tc">0:13</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-fieldnote.mp3" style="width:100%;margin-top:14px" aria-label="Fieldnote, 0:19"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>100% on 40 eval questions</span><span>15 picture-only questions: 100%</span><span>Caption-only baseline: 60% overall</span><span>Each answer shows its crop</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">100%</strong><span class="stat-detail">on 40 eval questions</span></span><span class="proof-stat"><strong class="stat-lead">100%</strong><span class="stat-detail">15 picture-only questions</span></span><span class="proof-stat"><strong class="stat-lead">60%</strong><span class="stat-detail">Caption-only baseline · overall</span></span><span class="proof-stat"><strong class="stat-lead">Each answer</strong><span class="stat-detail">shows its crop</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/fieldnote">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-fieldnote">Case file
@@ -706,7 +807,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Mask before sending</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Policy decides</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">A log you can check</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-sentinelai.mp3" style="width:100%;margin-top:14px" aria-label="SentinelAI, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>PII filters + model routing</span><span>Audit log flags edits</span><span>Policy checks before model requests</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">PII filters</strong><span class="stat-detail">+ model routing</span></span><span class="proof-stat"><strong class="stat-lead">Audit log</strong><span class="stat-detail">flags edits</span></span><span class="proof-stat"><strong class="stat-lead">Policy checks</strong><span class="stat-detail">before model requests</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://sentinelai-iota-swart.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/sentinelai">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-sentinelai">Case file
@@ -738,7 +839,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Gaps are a state</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">One call for the map</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">A login that holds</span><span class="tc">0:09</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-orbitory.mp3" style="width:100%;margin-top:14px" aria-label="Orbitory, 0:13"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>One map for each industry</span><span>Source beside every claim</span><span>Research gaps stay visible</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">One map</strong><span class="stat-detail">for each industry</span></span><span class="proof-stat"><strong class="stat-lead">Source beside</strong><span class="stat-detail">every claim</span></span><span class="proof-stat"><strong class="stat-lead">Research gaps</strong><span class="stat-detail">stay visible</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://orbitory-omega.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/orbitory">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-orbitory">Case file
@@ -770,7 +871,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Mark the answer</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">What a pass is worth</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">Search the wiki</span><span class="tc">0:11</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-pathforge.mp3" style="width:100%;margin-top:14px" aria-label="Pathforge, 0:16"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>Answer unlocks the next step</span><span>Lessons, quizzes, notes together</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">Answer unlocks</strong><span class="stat-detail">the next step</span></span><span class="proof-stat"><strong class="stat-lead">Lessons, quizzes</strong><span class="stat-detail">notes together</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://pathforge-orcin.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/pathforge">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-pathforge">Case file
@@ -802,7 +903,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Diff the snapshots</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Grade the upkeep</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Read GitHub once</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-trackpulse.mp3" style="width:100%;margin-top:14px" aria-label="TrackPulse, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>GitHub traffic beyond 14 days</span><span>Repository maintenance: 6 indicators</span><span>Followers matched by numeric ID</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">GitHub traffic</strong><span class="stat-detail">beyond 14 days</span></span><span class="proof-stat"><strong class="stat-lead">6</strong><span class="stat-detail">Repository maintenance · indicators</span></span><span class="proof-stat"><strong class="stat-lead">Followers matched</strong><span class="stat-detail">by numeric ID</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://git-trackpulse.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/Git-trackpulse">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-trackpulse">Case file
@@ -834,7 +935,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Rate limit per address</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Block the private addresses</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Stream it back</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-insync.mp3" style="width:100%;margin-top:14px" aria-label="InSync, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>Live transcript</span><span>AI answers with diagrams</span><span>Session notes in your browser</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">Live transcript</strong></span><span class="proof-stat"><strong class="stat-lead">AI answers</strong><span class="stat-detail">with diagrams</span></span><span class="proof-stat"><strong class="stat-lead">Session notes</strong><span class="stat-detail">in your browser</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://insync-ai-copilot.vercel.app">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/insync-ai-copilot">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-insync">Case file
@@ -866,7 +967,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">How you sign in</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Whether you can get access</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">The verdict</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-100apps.mp3" style="width:100%;margin-top:14px" aria-label="100 Apps Research, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>100 app docs reviewed</span><span>15 apps hand-checked</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">100 app</strong><span class="stat-detail">docs reviewed</span></span><span class="proof-stat"><strong class="stat-lead">15 apps</strong><span class="stat-detail">hand-checked</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://gunjannnn30.github.io/composio-app-research/">Case study ↗</a><a class="link" href="https://github.com/Gunjannnn30/composio-app-research">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-composio">Case file
@@ -898,7 +999,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Read the resume</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Match the roles</span><span class="tc">0:03</span></li><li><span class="n">03</span><span class="t">Guard the session</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-skill2career.mp3" style="width:100%;margin-top:14px" aria-label="Skill2Career, 0:10"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>Matching with fallback rules</span><span>30 skills, 4 role templates</span><span>Deterministic rules fallback</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">Matching with</strong><span class="stat-detail">fallback rules</span></span><span class="proof-stat"><strong class="stat-lead">30 skills</strong><span class="stat-detail">, 4 role templates</span></span><span class="proof-stat"><strong class="stat-lead">Deterministic rules</strong><span class="stat-detail">fallback</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://skill2career-frontend.vercel.app/">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/skill2career-engine">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-skill2career">Case file
@@ -930,7 +1031,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Ask the policy</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Watch the behaviour</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Record the decision</span><span class="tc">0:09</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-mcp.mp3" style="width:100%;margin-top:14px" aria-label="MCP Security Gateway, 0:13"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>Rules plus anomaly flags</span><span>Allow, warn or block tool calls</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">Rules plus</strong><span class="stat-detail">anomaly flags</span></span><span class="proof-stat"><strong class="stat-lead">Allow, warn</strong><span class="stat-detail">or block tool calls</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/mcp-security-gateway">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-mcp">Case file
@@ -962,7 +1063,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">One process, three jobs</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Full-text search across messages</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Rate limit per user</span><span class="tc">0:08</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-nexa.mp3" style="width:100%;margin-top:14px" aria-label="Nexa, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>Group access checked first</span><span>Group messages + files</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">Group access</strong><span class="stat-detail">checked first</span></span><span class="proof-stat"><strong class="stat-lead">Group messages</strong><span class="stat-detail">+ files</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/nexa">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-nexa">Case file
@@ -994,7 +1095,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">A palette that holds up</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Prices inside the row</span><span class="tc">0:05</span></li><li><span class="n">03</span><span class="t">Thumb-sized buttons</span><span class="tc">0:10</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-kafal.mp3" style="width:100%;margin-top:14px" aria-label="Kafal House, 0:15"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>Mobile-first layout</span><span>Booking opens WhatsApp</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">Mobile-first layout</strong></span><span class="proof-stat"><strong class="stat-lead">Booking opens</strong><span class="stat-detail">WhatsApp</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://gunjannnn30.github.io/kafal-house-demo/">Open demo ↗</a><a class="link" href="https://github.com/Gunjannnn30/kafal-house-demo">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-kafal-house">Case file
@@ -1026,7 +1127,7 @@ html.tab-hidden .sky *{animation-play-state:paused!important}
             <div class="steps"><ol aria-label="What the recording covers"><li><span class="n">01</span><span class="t">Press play, the steps follow</span><span class="tc">0:00</span></li><li><span class="n">02</span><span class="t">Search the page locally.</span><span class="tc">0:04</span></li><li><span class="n">03</span><span class="t">Project stories live in the HTML.</span><span class="tc">0:07</span></li></ol></div>
             <noscript><audio controls preload="none" src="audio/decode-portfolio.mp3" style="width:100%;margin-top:14px" aria-label="This Portfolio, 0:11"></audio></noscript>
             <div class="pfoot">
-              <div class="proof"><span>One HTML: CSS + JavaScript</span><span>13 project stories in HTML</span><span>GitHub list cached for 1 hour</span></div>
+              <div class="proof"><span class="proof-stat"><strong class="stat-lead">One HTML</strong><span class="stat-detail">CSS + JavaScript</span></span><span class="proof-stat"><strong class="stat-lead">13</strong><span class="stat-detail">project stories in HTML</span></span><span class="proof-stat"><strong class="stat-lead">GitHub list</strong><span class="stat-detail">cached for 1 hour</span></span></div>
               <div class="spacer"></div>
               <div class="links-row"><a class="link" href="https://github.com/Gunjannnn30/gunjannnn30.github.io">View code ↗</a>
               <button class="case-btn" type="button" data-open="case-this-site">Case file
@@ -2132,6 +2233,35 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
     pick(0);
   });
 
+
+  /* ---------- slow depth drift through the universe ---------- */
+  (() => {
+    const sky = $('.sky');
+    if (!sky || reduce.matches) return;
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const y = scrollY;
+      const far = Math.sin(y / 1350) * 18 - Math.min(y * .002, 18);
+      const mid = Math.sin(y / 1050 + .7) * 36 - Math.min(y * .004, 40);
+      const near = Math.sin(y / 850 + 1.4) * 58 - Math.min(y * .007, 70);
+      sky.style.setProperty('--star-far-scroll', `${far.toFixed(1)}px`);
+      sky.style.setProperty('--star-mid-scroll', `${mid.toFixed(1)}px`);
+      sky.style.setProperty('--star-near-scroll', `${near.toFixed(1)}px`);
+      sky.style.setProperty('--spiral-scroll', `${(Math.sin(y / 1700) * 48 - Math.min(y * .006, 72)).toFixed(1)}px`);
+      sky.style.setProperty('--solar-scroll', `${(Math.sin(y / 1200 + .4) * 32 - Math.min(y * .011, 80)).toFixed(1)}px`);
+      sky.style.setProperty('--nebula-scroll', `${(Math.sin(y / 2100) * 28 - Math.min(y * .003, 36)).toFixed(1)}px`);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    sky.querySelector('.s1').style.translate = '0 var(--star-far-scroll, 0px)';
+    sky.querySelector('.s2').style.translate = '0 var(--star-mid-scroll, 0px)';
+    sky.querySelector('.s3').style.translate = '0 var(--star-near-scroll, 0px)';
+    sky.querySelectorAll('.nebula').forEach(el => { el.style.translate = '0 var(--nebula-scroll, 0px)'; });
+    addEventListener('scroll', schedule, {passive:true});
+    addEventListener('resize', schedule, {passive:true});
+    paint();
+  })();
+
   /* ---------- the listening ---------- */
   const cards = $$('.pcard');
   let current = null;
@@ -2163,37 +2293,42 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
       steps.forEach((li, i) => { li.classList.toggle('on', i === n && !audio.paused); li.classList.toggle('done', i < n || (audio.ended && i === n)); });
       time.textContent = audio.paused && !audio.currentTime ? fmt(d) : fmt(audio.currentTime) + ' / ' + fmt(d);
     };
-    const stop = () => {
-      card.classList.remove('playing');
-      btn.setAttribute('aria-pressed', 'false');
-      ic.innerHTML = ICON.play; txt.textContent = 'Listen to how I built it';
-      steps.forEach(li => li.classList.remove('on'));
-      time.textContent = fmt(dur);
+    const sync = (playing) => {
+      card.classList.toggle('playing', playing);
+      btn.setAttribute('aria-pressed', String(playing));
+      ic.innerHTML = playing ? ICON.pause : ICON.play;
+      txt.textContent = playing ? 'Playing · tap to pause' : 'Listen to how I built it';
+      if (!playing && current === audio) current = null;
+      paint();
     };
     btn.addEventListener('click', () => {
       if (current && current !== audio) current.pause();
       if (audio.paused) {
-        audio.play().then(() => {
-          current = audio;
-          cards.forEach(c => { if (c !== card) { c.classList.remove('playing'); const b = $('.listen', c); if (b) { b.setAttribute('aria-pressed', 'false'); const i = $('.ic', b); if (i) i.innerHTML = ICON.play; const t = $('.txt', b); if (t) t.textContent = 'Listen to how I built it'; } } });
-          card.classList.add('playing');
-          btn.setAttribute('aria-pressed', 'true');
-          ic.innerHTML = ICON.pause; txt.textContent = 'Playing · tap to pause';
-        }).catch(() => {
-          /* the browser blocked it or the file is missing: say so, do not pretend */
+        audio.play().catch(() => {
           txt.textContent = 'Audio did not start. Try again.';
-          setTimeout(stop, 2600);
+          window.setTimeout(() => { if (audio.paused) sync(false); }, 2600);
         });
-      } else {
-        audio.pause();
-      }
+      } else audio.pause();
     });
     audio.addEventListener('timeupdate', paint);
     audio.addEventListener('loadedmetadata', paint);
-    audio.addEventListener('pause', () => { btn.setAttribute('aria-pressed', 'false'); ic.innerHTML = ICON.play; txt.textContent = 'Listen to how I built it'; paint(); });
-    audio.addEventListener('play', () => { current = audio; card.classList.add('playing'); btn.setAttribute('aria-pressed', 'true'); ic.innerHTML = ICON.pause; txt.textContent = 'Playing · tap to pause'; paint(); });
-    audio.addEventListener('ended', () => { paint(); });
+    audio.addEventListener('play', () => { current = audio; sync(true); });
+    audio.addEventListener('pause', () => sync(false));
+    audio.addEventListener('ended', () => { audio.currentTime = 0; sync(false); });
+    audio.addEventListener('error', () => { sync(false); txt.textContent = 'Audio could not load. Try again.'; window.setTimeout(() => { if (audio.paused) txt.textContent = 'Listen to how I built it'; }, 2600); });
     card._audio = audio;
+  });
+  if ('IntersectionObserver' in window) {
+    const audioVisibility = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const card = entry.target;
+        if (!entry.isIntersecting && card._audio && !card._audio.paused) card._audio.pause();
+      });
+    }, {threshold:.15});
+    cards.forEach(card => audioVisibility.observe(card));
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && current) current.pause();
   });
 
   /* ---------- live repo line ---------- */
