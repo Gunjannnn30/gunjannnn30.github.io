@@ -22,9 +22,10 @@ type Props = {
   project: Project;
   active: boolean;
   onOpenCase: (id: string) => void;
+  onOpenCover: (id: string, trigger: HTMLElement) => void;
 };
 
-export function ProjectCard({ project, active, onOpenCase }: Props) {
+export function ProjectCard({ project, active, onOpenCase, onOpenCover }: Props) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -88,6 +89,25 @@ export function ProjectCard({ project, active, onOpenCase }: Props) {
     <article className="card h-full w-[var(--rail-card)]" data-active={active} aria-labelledby={`${project.id}-title`}>
       <div className="grid h-full grid-cols-1 gap-x-10 lg:grid-cols-[1fr_0.82fr]">
         <div className="flex h-full flex-col p-[clamp(1.25rem,2.6vw,2.5rem)]">
+          {project.cover ? (
+            <button
+              type="button"
+              onClick={(event) => onOpenCover(project.id, event.currentTarget)}
+              className="group mb-5 block w-full border border-line lg:hidden"
+              aria-label={`Open the ${project.title} cover`}
+            >
+              <img
+                src={project.cover}
+                alt={project.coverAlt}
+                width={800}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[2/1] w-full object-cover"
+              />
+            </button>
+          ) : null}
+
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line pb-3">
             <span className="font-mono text-micro tracking-[0.18em] text-ink-3">{project.num}</span>
             <span className="font-mono text-micro uppercase tracking-[0.14em] text-green-dim">{project.kind}</span>
@@ -169,7 +189,12 @@ export function ProjectCard({ project, active, onOpenCase }: Props) {
 
         <div className="hidden h-full flex-col gap-5 border-l border-line p-[clamp(1.25rem,2.6vw,2.5rem)] lg:flex">
           {project.cover ? (
-            <figure className="border border-line">
+            <button
+              type="button"
+              onClick={(event) => onOpenCover(project.id, event.currentTarget)}
+              className="block w-full border border-line"
+              aria-label={`Open the ${project.title} cover`}
+            >
               <img
                 src={project.cover}
                 alt={project.coverAlt}
@@ -179,7 +204,7 @@ export function ProjectCard({ project, active, onOpenCase }: Props) {
                 decoding="async"
                 className="aspect-[2/1] w-full object-cover"
               />
-            </figure>
+            </button>
           ) : null}
 
           {project.stack.length ? (

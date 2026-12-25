@@ -6,7 +6,7 @@ import { Reveal } from './Reveal';
 
 const jump = (id: string) => window.dispatchEvent(new CustomEvent('project:jump', { detail: id }));
 
-export function WorkSection({ onOpenCase }: { onOpenCase: (id: string) => void }) {
+export function WorkSection({ onOpenCase, onOpenCover }: { onOpenCase: (id: string) => void; onOpenCover: (id: string, trigger: HTMLElement) => void }) {
   return (
     <section id="work" className="relative py-section">
       <div className="shell">
@@ -35,7 +35,7 @@ export function WorkSection({ onOpenCase }: { onOpenCase: (id: string) => void }
 
       <Reveal className="mt-14">
         <div className="shell">
-          <ProjectRail projects={projects} onOpenCase={onOpenCase} hint={work.railHint} />
+          <ProjectRail projects={projects} onOpenCase={onOpenCase} onOpenCover={onOpenCover} hint={work.railHint} />
         </div>
       </Reveal>
     </section>

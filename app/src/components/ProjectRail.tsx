@@ -5,10 +5,11 @@ import { ProjectCard } from './ProjectCard';
 type Props = {
   projects: Project[];
   onOpenCase: (id: string) => void;
+  onOpenCover: (id: string, trigger: HTMLElement) => void;
   hint: string;
 };
 
-export function ProjectRail({ projects, onOpenCase, hint }: Props) {
+export function ProjectRail({ projects, onOpenCase, onOpenCover, hint }: Props) {
   const railRef = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
   const [atStart, setAtStart] = useState(true);
@@ -163,7 +164,7 @@ export function ProjectRail({ projects, onOpenCase, hint }: Props) {
       >
         {projects.map((project, i) => (
           <li key={project.id} id={project.id} className="h-auto">
-            <ProjectCard project={project} active={i === index} onOpenCase={onOpenCase} />
+            <ProjectCard project={project} active={i === index} onOpenCase={onOpenCase} onOpenCover={onOpenCover} />
           </li>
         ))}
       </ul>

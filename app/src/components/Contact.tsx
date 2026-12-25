@@ -19,8 +19,11 @@ export function Contact() {
                 {contact.big}
                 <em className="text-ink">{contact.bigEm}</em>
               </p>
-              <a href={mailto} className="link-u mt-8 inline-block font-serif text-t3 text-ink">
+              <a href={mailto} className="link-u mt-8 inline-block break-words font-serif text-t3 text-ink">
                 gunjan.workbusiness@gmail.com
+              </a>
+              <a href={contact.phone.href} className="link-u mt-3 block w-fit font-serif text-t3 text-ink">
+                {contact.phone.value}
               </a>
             </Reveal>
           </div>
@@ -28,7 +31,7 @@ export function Contact() {
           <div className="col-span-12 lg:col-span-3 lg:col-start-10">
             <Reveal delay={80}>
               <ul className="border-t border-line">
-                {contact.links.map((link) => (
+                {[contact.phone, ...contact.links].map((link) => (
                   <li key={link.label} className="border-b border-line">
                     <a
                       href={link.href}
