@@ -114,7 +114,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.022em;line-he
 
 /* ---------- header ---------- */
 .top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(7,8,11,.72);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:var(--space-4);height:62px}
+.top-in{display:flex;align-items:center;gap:var(--space-4);min-height:62px;flex-wrap:wrap;row-gap:6px}
 .mark{font-family:var(--serif);font-size:1.06rem;letter-spacing:-.01em}
 .mark span{color:var(--ink-3);font-size:.92rem}
 .nav{margin-left:auto;display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
@@ -733,7 +733,7 @@ header,main,footer{position:relative;z-index:2}
 @media (min-width:981px){
   .projects{grid-auto-flow:column;grid-auto-columns:100%;grid-template-rows:1fr;align-items:stretch}
   .pcard{height:auto;min-height:min(760px,calc(100vh - 190px));display:flex;overflow:visible;padding:clamp(22px,3vw,38px)!important;border-radius:4px;background:linear-gradient(145deg,#070a0f,#080b10)!important}
-  .pcard-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:clamp(24px,3.4vw,48px)}
+  .pcard-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.08fr) minmax(min(320px,42%),.92fr);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:clamp(24px,3.4vw,48px)}
   .pcard-main{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;min-width:0;min-height:0;grid-template-rows:none;row-gap:0}
   .pcard .pcard-num{height:auto;margin:0;color:var(--green);font:600 13px/1.2 var(--mono);letter-spacing:.22em}
   .pcard h3{height:auto;min-height:0;max-height:none;margin:0;font-size:clamp(2.1rem,3.1vw,3.15rem);line-height:1.02;overflow-wrap:anywhere}
@@ -763,6 +763,20 @@ header,main,footer{position:relative;z-index:2}
   .pcard .cover img{width:100%;height:100%;max-height:none;object-fit:cover;filter:none}
 }
 
+/* ---------- viewport guards ----------
+   Nothing on the page may be wider than the window. Every wrapper and grid
+   child is allowed to shrink, images never exceed their box, and anything
+   that still tried to push the document sideways is clipped at the viewport
+   instead of creating a horizontal scrollbar. */
+html{max-width:100%;overflow-x:clip}
+body{max-width:100%;overflow-x:clip}
+#main,main,.wrap,.top-in,.hero,.hero-grid,.hero-copy,.hero-side,.proof-block,
+.projects,.articles,.track,.contact,.foot,.foot-in,section{max-width:100%;min-width:0}
+.pcard,.pcard-grid,.pcard-main,.pcard .cover,.pcard .pfoot,.pcard .proof,
+.pcard .steps,.pcard .listen,.pcard .links-row,.art,.job,.quick-grid>div{max-width:100%;min-width:0}
+img,video,canvas,svg,figure{max-width:100%}
+.mark{min-width:0}
+.nav{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
 </style>
 <script defer src="space-scene.js"></script>
 </head>
@@ -2783,3 +2797,4 @@ def verify_chain(db: Session, org_id: str) -&gt; tuple[bool, int, int | None, st
 
 </body>
 </html>
+
