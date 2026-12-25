@@ -120,7 +120,7 @@ h1 em{font-style:italic;color:var(--green)}
 .photo{position:relative;transform:rotate(-1.1deg);margin-top:10px}
 .photo img{width:100%;height:auto;aspect-ratio:456/570;object-fit:contain;background:#0b0c11;border:1px solid var(--line);border-radius:2px;filter:saturate(.98) contrast(1.04) brightness(1.07)}
 .photo .tape{position:absolute;width:86px;height:22px;background:linear-gradient(180deg,rgba(233,201,162,.26),rgba(233,201,162,.14));top:-11px;left:50%;transform:translateX(-50%) rotate(-2.5deg);clip-path:polygon(2% 0,99% 5%,100% 94%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.photo .tape.b{top:auto;bottom:-10px;left:auto;right:8%;transform:rotate(3deg);width:70px}
+.photo .tape.b{display:none}
 .photo figcaption{margin-top:12px;font-size:.8rem;color:var(--ink-3);line-height:1.55;padding-left:2px}
 .photo figcaption b{color:var(--ink-2);font-weight:600}
 .hero-note{margin-top:18px;display:flex;gap:10px;align-items:flex-start}
@@ -147,7 +147,7 @@ h1 em{font-style:italic;color:var(--green)}
 .pcard .line{margin-top:12px;color:var(--ink-2);font-size:.98rem;max-width:52ch}
 .cover{position:relative;transform:rotate(.8deg)}
 .cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:2px;background:#0a0b10;filter:brightness(.88) saturate(.94) contrast(1.02)}
-.cover .tape{position:absolute;width:58px;height:17px;background:linear-gradient(180deg,rgba(233,201,162,.24),rgba(233,201,162,.12));top:-9px;left:50%;transform:translateX(-50%) rotate(-3deg);clip-path:polygon(3% 0,98% 6%,100% 95%,0 100%)}
+.cover .tape{display:none}
 
 /* listen */
 .listen{margin-top:16px;width:100%;display:flex;align-items:center;gap:12px;border:1px solid rgba(126,231,193,.34);background:rgba(126,231,193,.05);border-radius:2px;padding:11px 14px;text-align:left;transition:background .18s,border-color .18s}
@@ -214,10 +214,11 @@ h1 em{font-style:italic;color:var(--green)}
 .empty{color:var(--ink-3);font-size:.92rem;padding-top:14px;border-top:1px solid var(--line)}
 
 /* ---------- proof ---------- */
-.proof-block{display:grid;gap:clamp(30px,4vw,46px)}
+.proof-block{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,4vw,46px)}
+.proof-block > div,.proof-block figure{min-width:0}
 .proof-block .cap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
 .proof-block .cap span{font-size:.8rem;color:var(--ink-3)}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;overflow-x:auto;padding-bottom:6px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;overflow-x:auto;padding-bottom:6px;width:100%;max-width:100%}
 .heat i{width:11px;height:11px;border-radius:1px;background:rgba(255,255,255,.05)}
 .heat i[data-l="1"]{background:rgba(126,231,193,.24)}
 .heat i[data-l="2"]{background:rgba(126,231,193,.44)}
@@ -496,7 +497,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>Python</li><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-rag.svg" alt="Cover illustration: stacked pages turning into passages, then an answer card with a numbered citation." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -529,7 +529,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>Python</li><li>CLIP</li><li>CLAP</li><li>Whisper</li><li>PostgreSQL</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-fieldnote.svg" alt="Cover illustration: a search box over manual, photo and call tiles, feeding an answer card with a page reference." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -562,7 +561,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-orbitory.svg" alt="Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -595,7 +593,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>TypeScript</li><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-pathforge.svg" alt="Cover illustration: a lesson card, a checked quiz and an open padlock with a progress bar." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -628,7 +625,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>TypeScript</li><li>Next.js</li><li>React</li><li>Recharts</li><li>GitHub API</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-trackpulse.svg" alt="Cover illustration: a small dashboard with a rising traffic line, a health grade and a list of people who followed or left." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -661,7 +657,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind</li><li>Mermaid</li><li>Web Speech</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-insync.svg" alt="Cover illustration: a call being listened to, an answer with a small diagram, and notes kept on the device." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -694,7 +689,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>Python</li><li>Public documentation</li><li>Manual checks</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-composio.svg" alt="Cover illustration: a grid of app tiles, some allowed and some locked, under a magnifier." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -727,7 +721,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>JavaScript</li><li>React</li><li>Node.js</li><li>MongoDB</li><li>Gemini</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-skill2career.svg" alt="Cover illustration: skill chips pointing to role cards and a rising plan line." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -760,7 +753,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Alembic</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-sentinelai.svg" alt="Cover illustration: an app request passing through a shield, with allow and block outcomes and a decision log." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -793,7 +785,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>Python</li><li>MCP</li><li>Isolation Forest</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-mcp.svg" alt="Cover illustration: an assistant sending a tool call through a policy shield into allow, warn and block rows." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -826,7 +817,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>TypeScript</li><li>Next.js</li><li>Socket.IO</li><li>PostgreSQL</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-nexa.svg" alt="Cover illustration: a message bubble passing an access check into a group of bubbles." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -859,7 +849,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>HTML</li><li>CSS</li><li>WhatsApp</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-kafal-house.svg" alt="Cover illustration: a phone showing a cafe site with a booking button, and a chat bubble beside it." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
@@ -892,7 +881,6 @@ pre code{white-space:pre}
             <ul class="stack-ref" hidden><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
           </div>
           <figure class="cover">
-            <span class="tape" aria-hidden="true"></span>
             <img src="cover-this-site.svg" alt="Cover illustration: a dashed route through five numbered stops with one highlighted." width="800" height="400" loading="lazy" decoding="async">
           </figure>
         </div>
