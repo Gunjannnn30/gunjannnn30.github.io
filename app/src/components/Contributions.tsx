@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { contributionSnapshot, contributionYear, fetchContributions, type ContributionDay } from '../data/contributions';
+import { contributionYear, fetchContributions, type ContributionDay } from '../data/contributions';
 import { proof } from '../data/site';
 import { Reveal } from './Reveal';
 
@@ -12,7 +12,7 @@ type Props = {
 
 export function Contributions({ onTotal }: Props) {
   const [year] = useState(contributionYear);
-  const [days, setDays] = useState<ContributionDay[]>(contributionSnapshot.days);
+  const [days, setDays] = useState<ContributionDay[]>([]);
   const [total, setTotal] = useState<number | null>(null);
   const [live, setLive] = useState(false);
 
@@ -35,7 +35,7 @@ export function Contributions({ onTotal }: Props) {
 
   const status = live
     ? 'Read live from GitHub on every page load. Nothing here is typed by hand.'
-    : 'Asking GitHub for the live count.';
+    : 'Reading the live count from GitHub.';
 
 
 
