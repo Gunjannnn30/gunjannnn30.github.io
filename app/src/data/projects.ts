@@ -283,68 +283,8 @@ export const projects: Project[] = [
     "coverAlt": "Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list."
   },
   {
-    "id": "pathforge",
-    "num": "05",
-    "title": "Pathforge",
-    "kind": "Learning design",
-    "tag": null,
-    "line": "A learning game where a correct answer opens the next step.",
-    "answer": "Pathforge is a learning game where a correct answer opens the next step.",
-    "audio": "audio/decode-pathforge.mp3",
-    "duration": 16.48,
-    "audioLabel": "Listen to Pathforge explained, 0:16",
-    "steps": [
-      {
-        "n": "01",
-        "t": "Check the answer",
-        "tc": "0:00"
-      },
-      {
-        "n": "02",
-        "t": "Pass value",
-        "tc": "0:05"
-      },
-      {
-        "n": "03",
-        "t": "Search lessons",
-        "tc": "0:11"
-      }
-    ],
-    "proof": [
-      {
-        "lead": "Answer unlocks",
-        "detail": "the next step"
-      },
-      {
-        "lead": "Lessons, quizzes",
-        "detail": "notes together"
-      }
-    ],
-    "links": [
-      {
-        "label": "Open demo ↗",
-        "href": "https://pathforge-orcin.vercel.app"
-      },
-      {
-        "label": "View code ↗",
-        "href": "https://github.com/Gunjannnn30/pathforge"
-      }
-    ],
-    "caseId": "case-pathforge",
-    "repo": "pathforge",
-    "marginNote": null,
-    "stack": [
-      "TypeScript",
-      "Next.js",
-      "Prisma",
-      "PostgreSQL"
-    ],
-    "cover": "cover-pathforge.svg",
-    "coverAlt": "Cover illustration: a lesson card, a checked quiz and an open padlock with a progress bar."
-  },
-  {
     "id": "trackpulse",
-    "num": "06",
+    "num": "05",
     "title": "TrackPulse",
     "kind": "Web analytics",
     "tag": null,
@@ -409,7 +349,7 @@ export const projects: Project[] = [
   },
   {
     "id": "insync",
-    "num": "07",
+    "num": "06",
     "title": "InSync",
     "kind": "AI copilot",
     "tag": null,
@@ -471,7 +411,7 @@ export const projects: Project[] = [
   },
   {
     "id": "composio",
-    "num": "08",
+    "num": "07",
     "title": "100 Apps Research",
     "kind": "AI research",
     "tag": null,
@@ -530,7 +470,7 @@ export const projects: Project[] = [
   },
   {
     "id": "skill2career",
-    "num": "09",
+    "num": "08",
     "title": "Skill2Career",
     "kind": "Gen AI tool",
     "tag": null,
@@ -595,7 +535,7 @@ export const projects: Project[] = [
   },
   {
     "id": "mcp",
-    "num": "10",
+    "num": "09",
     "title": "MCP Security Gateway",
     "kind": "Agent guardrails",
     "tag": "final-year project",
@@ -650,7 +590,7 @@ export const projects: Project[] = [
   },
   {
     "id": "nexa",
-    "num": "11",
+    "num": "10",
     "title": "Nexa",
     "kind": "Messaging",
     "tag": null,
@@ -706,7 +646,7 @@ export const projects: Project[] = [
   },
   {
     "id": "kafal-house",
-    "num": "12",
+    "num": "11",
     "title": "Kafal House",
     "kind": "Web demo",
     "tag": null,
@@ -761,7 +701,7 @@ export const projects: Project[] = [
   },
   {
     "id": "this-site",
-    "num": "13",
+    "num": "12",
     "title": "This Portfolio",
     "kind": "Web project",
     "tag": null,
@@ -821,7 +761,7 @@ export const projects: Project[] = [
   },
   {
     "id": "rampart",
-    "num": "14",
+    "num": "13",
     "title": "Rampart",
     "kind": "Payment review practice app",
     "tag": null,
@@ -891,7 +831,7 @@ export const projects: Project[] = [
   },
   {
     "id": "headspace",
-    "num": "15",
+    "num": "14",
     "title": "Headspace",
     "kind": "Prompt compression studio",
     "tag": null,
