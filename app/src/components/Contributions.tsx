@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { contributionFallback, type ContributionDay } from '../data/contributions';
+import { contributionSnapshot, contributionYear, fetchContributions, type ContributionDay } from '../data/contributions';
 import { proof } from '../data/site';
 import { Reveal } from './Reveal';
 
@@ -11,45 +11,33 @@ type Props = {
 };
 
 export function Contributions({ onTotal }: Props) {
-  const [year, setYear] = useState(contributionFallback.year);
-  const [total, setTotal] = useState(contributionFallback.total);
-  const [days, setDays] = useState<ContributionDay[]>(contributionFallback.days);
-  const [status, setStatus] = useState(
-    `${proof.snapshot} ${proof.liveNote}`,
-  );
-
-  useEffect(() => {
-    onTotal(total, year);
-  }, [onTotal, total, year]);
+  const [year] = useState(contributionYear);
+  const [days, setDays] = useState<ContributionDay[]>(contributionSnapshot.days);
+  const [total, setTotal] = useState<number | null>(null);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    const thisYear = new Date().getFullYear();
-    const url = `https://github-contributions-api.jogruber.de/v4/Gunjannnn30?y=${thisYear}`;
-    fetch(url, { headers: { Accept: 'application/json' } })
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json() as Promise<{ total?: Record<string, number>; contributions?: ContributionDay[] }>;
-      })
-      .then((result) => {
-        if (cancelled) return;
-        const liveTotal = Number(result.total?.[String(thisYear)]);
-        const list = result.contributions;
-        if (!Number.isInteger(liveTotal) || !Array.isArray(list)) throw new Error('Unexpected data');
-        const sum = list.reduce((acc, day) => acc + Number(day.count || 0), 0);
-        if (sum !== liveTotal) throw new Error('Daily totals do not match the year total');
-        setYear(thisYear);
-        setTotal(liveTotal);
-        setDays(list);
-        setStatus('Fetched from a third-party GitHub data service on page load. It may cache results for up to one hour.');
-      })
-      .catch(() => {
-        if (!cancelled) setStatus(`${proof.snapshot} Live refresh unavailable right now.`);
-      });
+    fetchContributions(year).then((result) => {
+      if (cancelled || !result) return;
+      setTotal(result.total);
+      setDays(result.days);
+      setLive(true);
+    });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [year]);
+
+  useEffect(() => {
+    if (total !== null) onTotal(total, year);
+  }, [onTotal, total, year]);
+
+  const status = live
+    ? 'Read live from GitHub on every page load. Nothing here is typed by hand.'
+    : 'Asking GitHub for the live count.';
+
+
 
   const grid = useMemo(() => {
     const first = new Date(Date.UTC(year, 0, 1)).getUTCDay();
@@ -79,7 +67,7 @@ export function Contributions({ onTotal }: Props) {
             <div className="col-span-12 lg:col-span-7">
               <p className="u-label">{proof.label}</p>
               <h2 className="mt-4 font-serif text-t6 text-ink">
-                <em className="text-green">{total}</em> contributions in {year}
+                <em className="text-green">{total === null ? "—" : total}</em> contributions in {year}
               </h2>
             </div>
             <p className="col-span-12 max-w-[36ch] text-sm text-ink-3 lg:col-span-4 lg:col-start-9">{status}</p>

@@ -1,15 +1,22 @@
 import { hero, mailto, resumeHref } from '../data/site';
+import { projects } from '../data/projects';
 import { Reveal } from './Reveal';
 
 type HeroProps = {
-  contribution: { total: number; year: number };
+  contribution: { total: number | null; year: number };
   onOpenQuick: () => void;
 };
 
 export function Hero({ contribution, onOpenQuick }: HeroProps) {
   const stats = hero.stats.map((stat) =>
-    stat.id === 'hero-contribution-total'
-      ? { ...stat, value: String(contribution.total), sub: `in ${contribution.year}` }
+    stat.label === 'projects'
+      ? { ...stat, value: String(projects.length) }
+      : stat.id === 'hero-contribution-total'
+      ? {
+          ...stat,
+          value: contribution.total === null ? '—' : String(contribution.total),
+          sub: `in ${contribution.year}, read live from GitHub`,
+        }
       : stat,
   );
 
@@ -28,7 +35,7 @@ export function Hero({ contribution, onOpenQuick }: HeroProps) {
       </div>
       <div className="shell pb-[clamp(2rem,4vw,3.5rem)] pt-[clamp(1.75rem,4vw,3.25rem)]">
         <div className="grid grid-cols-12 items-start gap-x-8 gap-y-12">
-          <div className="hero-veil col-span-12 lg:col-span-7">
+          <div className="col-span-12 lg:col-span-7">
             <Reveal>
               <p className="flex items-center gap-3">
                 <span className="relative flex h-1.5 w-1.5" aria-hidden="true">

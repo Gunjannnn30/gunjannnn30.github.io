@@ -15,7 +15,7 @@ export function WorkSection({ onOpenCase, onOpenCover }: { onOpenCase: (id: stri
             <div className="col-span-12 lg:col-span-7">
               <p className="u-label">{work.label}</p>
               <h2 className="mt-4 font-serif text-t6 text-ink">
-                {work.titleLead}
+                {`${projects.length} projects.`}
                 <br />
                 {work.titleRest}
                 <em>{work.titleEm}</em>
