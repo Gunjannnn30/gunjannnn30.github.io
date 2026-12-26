@@ -896,5 +896,68 @@ export const projects: Project[] = [
     ],
     "cover": "cover-headspace.svg",
     "coverAlt": "Illustration showing a long prompt compressed through either a local browser trim or server-side AI mode."
-  }
+  },
+{
+  "id": "sdlc",
+  "num": "15",
+  "title": "Kelvin Support",
+  "kind": "Support operations",
+  "tag": null,
+  "line": "Reads a support inbox and drafts each reply: triage first, personal data masked, then a policy check before anyone sends it.",
+  "answer": "Kelvin Support is the inbox one: a deterministic triage and reply-drafting pipeline, with a review workbench in front of it.",
+  "audio": "",
+  "duration": 0,
+  "audioLabel": "",
+  "steps": [
+    {
+      "n": "01",
+      "t": "Read the inbox",
+      "tc": ""
+    },
+    {
+      "n": "02",
+      "t": "Triage and draft",
+      "tc": ""
+    },
+    {
+      "n": "03",
+      "t": "Human review",
+      "tc": ""
+    }
+  ],
+  "proof": [
+    {
+      "lead": "24 / 24",
+      "detail": "rubric pass"
+    },
+    {
+      "lead": "19 tests",
+      "detail": "15 unit, 4 sample"
+    },
+    {
+      "lead": "134 ms",
+      "detail": "for 24 messages"
+    }
+  ],
+  "links": [
+    {
+      "label": "Open demo ↗",
+      "href": "https://gunjannnn30.github.io/sdlc-auto-reply-system/"
+    },
+    {
+      "label": "View code ↗",
+      "href": "https://github.com/Gunjannnn30/sdlc-auto-reply-system"
+    }
+  ],
+  "caseId": "case-sdlc",
+  "repo": "sdlc-auto-reply-system",
+  "marginNote": "standard library only, zero network calls",
+  "stack": [
+    "Python",
+    "unittest",
+    "GitHub Actions"
+  ],
+  "cover": "cover-sdlc.svg",
+  "coverAlt": "Cover illustration: three inbox rows feeding a triage line, then a drafted reply card with a check mark."
+},
 ];

@@ -19,7 +19,7 @@ export const evidence: Record<string, string[]> = {
     "Orbitory generates downloadable company-book PDFs from the same structured book data.",
     "The live visual journey supports reduced motion and a 2D view."
   ],
-    "trackpulse": [
+  "trackpulse": [
     "Keeps a longer GitHub traffic history and tracks follower changes over time.",
     "Upkeep health grades A to D from push freshness, docs, license and activity.",
     "Tracks follower changes from saved snapshots.",

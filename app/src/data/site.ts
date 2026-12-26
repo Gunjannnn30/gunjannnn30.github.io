@@ -19,8 +19,8 @@ export const hero = {
   role: 'I build retrieval systems with source-linked answers and guardrails for AI agents that use tools.',
   availability: 'Open to jobs and internships. Ready to start now.',
   stats: [
-    { value: '15', label: 'projects', sub: 'with audio' },
-    { value: '876', label: 'contributions', sub: 'in 2026', id: 'hero-contribution-total' },
+    { value: '16', label: 'projects', sub: 'each with a case file' },
+    { value: '886', label: 'contributions', sub: 'in 2026, read 26 Dec', id: 'hero-contribution-total' },
     { value: '124', label: 'tests passing', sub: 'in SentinelAI' },
   ],
   photo: '/gunjan-photo-2026-12-25.jpg',
@@ -29,7 +29,7 @@ export const hero = {
 
 export const work = {
   label: '01 / engineering projects',
-  titleLead: 'Fifteen projects.',
+  titleLead: 'Sixteen projects.',
   titleRest: 'Press ',
   titleEm: 'play',
   titleTail: ' on any of them.',
@@ -45,9 +45,8 @@ export const work = {
 
 export const proof = {
   label: '02 / GitHub activity',
-  snapshot: 'Saved GitHub snapshot from 25 Dec 2026.',
-  liveNote:
-    'Refreshes from GitHub when this page opens; the data service may cache results for up to one hour.',
+  snapshot: 'Read from GitHub on 26 December 2026 and pinned; it does not refresh.',
+  liveNote: '',
 };
 
 export const experience = {
