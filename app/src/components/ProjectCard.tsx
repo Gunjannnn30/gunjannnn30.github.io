@@ -121,38 +121,40 @@ export function ProjectCard({ project, active, onOpenCase, onOpenCover }: Props)
           </h3>
           <p className="mt-3 max-w-[46ch] text-base text-ink-2">{project.line}</p>
 
-          <div className="mt-6 flex items-center gap-4">
-            <button
-              type="button"
-              className="play"
-              onClick={toggle}
-              aria-pressed={playing}
-              aria-label={playing ? `Pause ${project.title} walkthrough` : project.audioLabel}
-            >
-              {playing ? (
-                <svg viewBox="0 0 12 14" width="11" height="13" fill="currentColor" aria-hidden="true">
-                  <rect x="1" y="1" width="3.4" height="12" rx=".6" />
-                  <rect x="7.6" y="1" width="3.4" height="12" rx=".6" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 12 14" width="11" height="13" fill="currentColor" aria-hidden="true">
-                  <path d="M1 1.2v11.6L11 7z" />
-                </svg>
-              )}
-            </button>
+          {project.audio ? (
+            <div className="mt-6 flex items-center gap-4">
+              <button
+                type="button"
+                className="play"
+                onClick={toggle}
+                aria-pressed={playing}
+                aria-label={playing ? `Pause ${project.title} walkthrough` : project.audioLabel}
+              >
+                {playing ? (
+                  <svg viewBox="0 0 12 14" width="11" height="13" fill="currentColor" aria-hidden="true">
+                    <rect x="1" y="1" width="3.4" height="12" rx=".6" />
+                    <rect x="7.6" y="1" width="3.4" height="12" rx=".6" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 12 14" width="11" height="13" fill="currentColor" aria-hidden="true">
+                    <path d="M1 1.2v11.6L11 7z" />
+                  </svg>
+                )}
+              </button>
 
-            <div className="min-w-0 flex-1">
-              <div className="wave" aria-hidden="true">
-                {bars.map((height, index) => (
-                  <i key={index} className={index < lit ? 'on' : ''} style={{ height: `${height}%` }} />
-                ))}
-              </div>
-              <div className="mt-2 flex items-baseline justify-between gap-3 font-mono text-micro tracking-[0.1em] text-ink-3">
-                <span className="truncate">{notice ?? (playing ? 'Playing · tap to pause' : 'Play walkthrough')}</span>
-                <span className="tabular-nums">{shown}</span>
+              <div className="min-w-0 flex-1">
+                <div className="wave" aria-hidden="true">
+                  {bars.map((height, index) => (
+                    <i key={index} className={index < lit ? 'on' : ''} style={{ height: `${height}%` }} />
+                  ))}
+                </div>
+                <div className="mt-2 flex items-baseline justify-between gap-3 font-mono text-micro tracking-[0.1em] text-ink-3">
+                  <span className="truncate">{notice ?? (playing ? 'Playing · tap to pause' : 'Play walkthrough')}</span>
+                  <span className="tabular-nums">{shown}</span>
+                </div>
               </div>
             </div>
-          </div>
+          ) : null}
 
           <dl className="mt-auto flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-4">
             {project.proof.map((stat) => (
