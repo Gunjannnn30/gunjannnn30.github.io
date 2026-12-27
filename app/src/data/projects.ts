@@ -960,4 +960,199 @@ export const projects: Project[] = [
   "cover": "cover-sdlc.svg",
   "coverAlt": "Cover illustration: three inbox rows feeding a triage line, then a drafted reply card with a check mark."
 },
+{
+  "id": "writing-search",
+  "num": "16",
+  "title": "Writing Search",
+  "kind": "Gen AI search",
+  "tag": null,
+  "line": "Search my six Substack posts in plain words. Keyword search, embeddings and a reranker run together, and every answer is the passage itself with a link to the post.",
+  "answer": "Writing Search is the live one: ask a question about my writing and read the passage that answers it, then open the post it came from.",
+  "audio": "",
+  "duration": 0,
+  "audioLabel": "",
+  "steps": [
+    {
+      "n": "01",
+      "t": "Two searches run",
+      "tc": "0:00"
+    },
+    {
+      "n": "02",
+      "t": "Fuse and rerank",
+      "tc": "0:05"
+    },
+    {
+      "n": "03",
+      "t": "Show the passage",
+      "tc": "0:10"
+    }
+  ],
+  "proof": [
+    {
+      "lead": "R@1 0.93",
+      "detail": "hybrid with rerank, local scorecard"
+    },
+    {
+      "lead": "0.85",
+      "detail": "same pipeline on Cloudflare"
+    },
+    {
+      "lead": "378 ms",
+      "detail": "p95, local"
+    }
+  ],
+  "links": [
+    {
+      "label": "Open it ↗",
+      "href": "https://gunjannnn30.github.io/writing-search/"
+    },
+    {
+      "label": "View code ↗",
+      "href": "https://github.com/Gunjannnn30/writing-search"
+    }
+  ],
+  "caseId": "case-writing-search",
+  "repo": "writing-search",
+  "marginNote": "asked about pizza it says it has nothing, rather than guessing",
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "Cloudflare Workers",
+    "Vectorize",
+    "Workers AI"
+  ],
+  "cover": "cover-writing-search.svg",
+  "coverAlt": "Cover illustration: three post cards with one passage lit, and a search ring over a result."
+},
+{
+  "id": "self-correcting-retrieval",
+  "num": "17",
+  "title": "Self-Correcting Retrieval",
+  "kind": "Gen AI search",
+  "tag": null,
+  "line": "Answers a question about my posts, names the passage behind every sentence, and deletes the sentences the passage does not support.",
+  "answer": "Self-Correcting Retrieval writes the answer, checks each line against its source, and refuses when nothing survives the check.",
+  "audio": "",
+  "duration": 0,
+  "audioLabel": "",
+  "steps": [
+    {
+      "n": "01",
+      "t": "Find passages",
+      "tc": "0:00"
+    },
+    {
+      "n": "02",
+      "t": "Write with citations",
+      "tc": "0:05"
+    },
+    {
+      "n": "03",
+      "t": "Drop what fails",
+      "tc": "0:11"
+    }
+  ],
+  "proof": [
+    {
+      "lead": "Recall@1 0.877",
+      "detail": "served strategy, 300 questions"
+    },
+    {
+      "lead": "8.6 ms",
+      "detail": "search p95 on CPU"
+    },
+    {
+      "lead": "1.000",
+      "detail": "support rate"
+    }
+  ],
+  "links": [
+    {
+      "label": "Open it ↗",
+      "href": "https://web-production-689a1fd7.up.railway.app"
+    },
+    {
+      "label": "View code ↗",
+      "href": "https://github.com/Gunjannnn30/self-correcting-retrieval"
+    }
+  ],
+  "caseId": "case-self-correcting",
+  "repo": "self-correcting-retrieval",
+  "marginNote": "the most accurate strategy lost to the 400 ms latency rule",
+  "stack": [
+    "Python",
+    "FastAPI",
+    "SQLite",
+    "ONNX",
+    "Railway"
+  ],
+  "cover": "cover-self-correcting.svg",
+  "coverAlt": "Cover illustration: four answer lines, two kept with checks and two struck out, beside the passage that backed them."
+},
+{
+  "id": "neuro",
+  "num": "18",
+  "title": "NeuroAnalysis Agent",
+  "kind": "Health AI",
+  "tag": "educational prototype",
+  "line": "Turns a plain description of symptoms into three possible explanations, the warning signs in your own words, and a score capped at 85 percent in code.",
+  "answer": "NeuroAnalysis Agent reads a description of symptoms and answers one question: what might this be, and what in your words says do not wait.",
+  "audio": "",
+  "duration": 0,
+  "audioLabel": "",
+  "steps": [
+    {
+      "n": "01",
+      "t": "Describe it plainly",
+      "tc": "0:00"
+    },
+    {
+      "n": "02",
+      "t": "Match the patterns",
+      "tc": "0:05"
+    },
+    {
+      "n": "03",
+      "t": "Cap the score",
+      "tc": "0:11"
+    }
+  ],
+  "proof": [
+    {
+      "lead": "53 tests",
+      "detail": "across six files"
+    },
+    {
+      "lead": "85%",
+      "detail": "confidence ceiling, held by a test"
+    },
+    {
+      "lead": "8",
+      "detail": "condition patterns scored"
+    }
+  ],
+  "links": [
+    {
+      "label": "Open it ↗",
+      "href": "https://neuro-analysis-agent.vercel.app"
+    },
+    {
+      "label": "View code ↗",
+      "href": "https://github.com/Gunjannnn30/Neuro-analysis-agent"
+    }
+  ],
+  "caseId": "case-neuro",
+  "repo": "Neuro-analysis-agent",
+  "marginNote": "the confidence ceiling is a constant, not a footer",
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind",
+    "Vitest",
+    "Vercel"
+  ],
+  "cover": "cover-neuro.svg",
+  "coverAlt": "Cover illustration: three ranked explanations with bars, one of them stopped at a ceiling line."
+},
 ];

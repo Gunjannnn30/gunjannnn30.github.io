@@ -19,7 +19,7 @@ export const hero = {
   role: 'I build retrieval systems with source-linked answers and guardrails for AI agents that use tools.',
   availability: 'Open to jobs and internships. Ready to start now.',
   stats: [
-    { value: '16', label: 'projects', sub: 'each with a case file' },
+    { value: '18', label: 'projects', sub: 'each with a case file' },
     { value: '886', label: 'contributions', sub: 'in 2026, read 26 Dec', id: 'hero-contribution-total' },
   ],
   photo: '/gunjan-photo-2026-12-25.jpg',
@@ -28,7 +28,7 @@ export const hero = {
 
 export const work = {
   label: '01 / engineering projects',
-  titleLead: 'Sixteen projects.',
+  titleLead: 'Eighteen projects.',
   titleRest: 'Press ',
   titleEm: 'play',
   titleTail: ' on any of them.',

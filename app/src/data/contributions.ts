@@ -11,6 +11,13 @@ export type ContributionDay = { date: string; count: number; level: number };
    rather than shown stale. */
 export const contributionYear = 2026;
 
+/* The page opens with the figure blank and fills it from the live read above,
+   so no number is ever typed into this file. */
+export const contributionFallback: { total: number | null; year: number } = {
+  total: null,
+  year: contributionYear,
+};
+
 const CONTRIB_API = 'https://github-contributions-api.jogruber.de/v4/Gunjannnn30';
 
 export async function fetchContributions(
