@@ -1,6 +1,6 @@
 # gunjannnn30.github.io
 
-Gunjan Jain's portfolio. It is one page with fifteen engineering projects, and every project can be explained out loud: each card has a short audio walkthrough, a timeline of what the recording covers, the numbers that back it up, and a written case file with the real code.
+Gunjan Jain's portfolio. It is one page with eighteen engineering projects, and every project can be explained out loud: each card has a short audio walkthrough, a timeline of what the recording covers, the numbers that back it up, and a written case file with the real code.
 
 Live at **https://gunjannnn30.github.io/**
 
@@ -10,7 +10,7 @@ Live at **https://gunjannnn30.github.io/**
 
 A CV lists jobs. A GitHub profile lists repositories. Neither one tells a reader, in two minutes, what a person can actually build.
 
-This site is built to do that one thing: let someone who has never met Gunjan understand what she has made, how it works, and what proof exists, without opening fifteen repositories. That is why every project has:
+This site is built to do that one thing: let someone who has never met Gunjan understand what she has made, how it works, and what proof exists, without opening eighteen repositories. That is why every project has:
 
 - **A short recording.** Most visitors will not read a case study, but they will press play. Fifteen seconds of her explaining the system is worth more than a paragraph.
 - **A timeline.** While the audio plays, the steps highlight, so the words and the screen stay in step.
@@ -24,7 +24,7 @@ The rule for every sentence on the page: if a reader could not repeat it back an
 ## 2. What the page contains
 
 1. **Hero.** Who she is, where she is, what she builds, three numbers, and three ways to act (email, résumé, listen to a project).
-2. **Work.** Fifteen project cards in a horizontal rail, plus a search box that answers questions about the work in plain words.
+2. **Work.** Eighteen project cards in a horizontal rail, plus a search box that answers questions about the work in plain words.
 3. **Proof.** A GitHub contribution calendar for the year and the same counts added up by month.
 4. **Experience.** Three rows that summarise the roles; a sheet opens the full history.
 5. **Writing.** Her Instagram series and Substack, and the six most recent articles.
@@ -47,7 +47,7 @@ The repository root **is** the published site. GitHub Pages serves `main`, `/` (
   fraunces-*.woff2       the display font, self-hosted
   inter-latin.woff2      the body font, self-hosted
   .nojekyll              tells GitHub Pages to serve the files as they are
-  audio/                 the fifteen walkthrough recordings
+  audio/                 the walkthrough recordings
   cover-*.svg            one illustration per project
   reading-*.webp         article images
   gunjan-photo-*.jpg     the hero photo
@@ -87,7 +87,7 @@ Nothing on the page is typed inside a component. The content lives in typed file
 
 | File | What is in it |
 | --- | --- |
-| `data/projects.ts` | all fifteen projects: title, one-line description, the spoken answer, audio file, duration, the three timeline steps, the proof numbers, links, stack |
+| `data/projects.ts` | all eighteen projects: title, one-line description, the spoken answer, audio file, duration, the three timeline steps, the proof numbers, links, stack |
 | `data/evidence.ts` | one line of proof per project, used by the search |
 | `data/caseStudies.ts` | the case-file sheets and the full work history, kept as the HTML they were written in |
 | `data/contributions.ts` | a saved GitHub contribution snapshot, used until the live fetch succeeds |
@@ -117,7 +117,7 @@ This section explains every tool and why it is there, in plain words.
 
 **What it is:** a library for building a page out of components, where each component is a function that returns markup.
 
-**Why it is here:** the page has real behaviour: fifteen audio players that must not talk over each other, a rail that knows which card is active, a search box, sheets, a lightbox, a contribution graph. React keeps that state in one place instead of scattered across a single script.
+**Why it is here:** the page has real behaviour: the audio players that must not talk over each other, a rail that knows which card is active, a search box, sheets, a lightbox, a contribution graph. React keeps that state in one place instead of scattered across a single script.
 
 **Terms:**
 - **Component:** a function that returns a piece of the page. `ProjectCard` returns one card.
@@ -132,7 +132,7 @@ This section explains every tool and why it is there, in plain words.
 
 **What it is:** JavaScript with types.
 
-**Why it is here:** the page holds fifteen projects with a fixed shape. If a project is missing its audio file or its duration, TypeScript refuses to build, so the mistake is caught on the build machine instead of by a visitor pressing play on nothing.
+**Why it is here:** the page holds eighteen projects with a fixed shape. If a project is missing its audio file or its duration, TypeScript refuses to build, so the mistake is caught on the build machine instead of by a visitor pressing play on nothing.
 
 **Terms:**
 - **Type:** a description of what a value looks like. `Project` says a project has a `title`, an `audio`, a `duration` and so on.
@@ -319,7 +319,7 @@ A case file exists where there is real code worth showing. The newer projects (R
 The page falls back to a saved snapshot, and the caption says so.
 
 **Why is the audio lazy?**
-Fifteen recordings would be about 1.7 MB. They are loaded only when someone presses play, so the page stays light.
+The recordings come to about 1.3 MB. They are loaded only when someone presses play, so the page stays light.
 
 ---
 
