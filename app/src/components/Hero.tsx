@@ -81,7 +81,7 @@ export function Hero({ contribution, onOpenQuick }: HeroProps) {
                 {stats.map((stat, statIndex) => (
                   <div key={stat.label} className={statIndex === 2 ? 'col-span-2 sm:col-span-1' : ''}>
                     <dd className="font-serif text-t4 leading-none text-ink">{stat.value}</dd>
-                    <dt className="mt-3 font-mono text-micro uppercase leading-relaxed tracking-[0.16em] text-ink-3">
+                    <dt className="mt-3 text-balance font-mono text-micro uppercase leading-relaxed tracking-[0.16em] text-ink-3">
                       {stat.label}
                       <br />
                       {stat.sub}
