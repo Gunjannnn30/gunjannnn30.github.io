@@ -136,6 +136,10 @@ export const projects: Project[] = [
     ],
     "links": [
       {
+        "label": "Open demo ↗",
+        "href": "https://gunjannnn30.github.io/fieldnote/"
+      },
+      {
         "label": "View code ↗",
         "href": "https://github.com/Gunjannnn30/fieldnote"
       }
