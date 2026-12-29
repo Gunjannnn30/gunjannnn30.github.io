@@ -66,8 +66,8 @@ export const projects: Project[] = [
         "detail": "Rerank"
       },
       {
-        "lead": "≥0.30",
-        "detail": "confidence passes"
+        "lead": "18 of 20",
+        "detail": "unanswerable refused"
       }
     ],
     "links": [
