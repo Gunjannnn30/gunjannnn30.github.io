@@ -158,8 +158,73 @@ export const projects: Project[] = [
     "coverAlt": "Cover illustration: a search box over manual, photo and call tiles, feeding an answer card with a page reference."
   },
   {
-    "id": "sentinelai",
+    "id": "productsignal",
     "num": "03",
+    "title": "ProductSignal AI",
+    "kind": "Product intelligence",
+    "tag": null,
+    "line": "Customer feedback goes in; semantic themes, insights that quote the customer, RICE priorities and versioned PRDs come out.",
+    "answer": "Yes. ProductSignal AI is the product one: raw customer feedback becomes themes, evidence-backed insights, RICE-scored features and versioned PRDs on a roadmap.",
+    "audio": "",
+    "duration": 0,
+    "audioLabel": "",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Feedback in, classified",
+        "tc": ""
+      },
+      {
+        "n": "02",
+        "t": "Themes and quoted insights",
+        "tc": ""
+      },
+      {
+        "n": "03",
+        "t": "RICE, PRD, roadmap",
+        "tc": ""
+      }
+    ],
+    "proof": [
+      {
+        "lead": "109",
+        "detail": "feedback records classified"
+      },
+      {
+        "lead": "4",
+        "detail": "themes from real clustering"
+      },
+      {
+        "lead": "2",
+        "detail": "versioned PRDs written"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open it \u2197",
+        "href": "https://productsignal-web.vercel.app"
+      },
+      {
+        "label": "View code \u2197",
+        "href": "https://github.com/Gunjannnn30/ProductSignal-AI"
+      }
+    ],
+    "caseId": null,
+    "repo": "ProductSignal-AI",
+    "marginNote": "an insight has to quote the customer, checked against the stored text",
+    "stack": [
+      "FastAPI",
+      "Next.js",
+      "PostgreSQL",
+      "pgvector",
+      "Gemini"
+    ],
+    "cover": "cover-productsignal.svg",
+    "coverAlt": "Cover illustration: feedback cards feeding a cluster of themes, then a PRD document."
+  },
+  {
+    "id": "sentinelai",
+    "num": "04",
     "title": "SentinelAI",
     "kind": "AI safety",
     "tag": null,
@@ -224,7 +289,7 @@ export const projects: Project[] = [
   },
   {
     "id": "orbitory",
-    "num": "04",
+    "num": "05",
     "title": "Orbitory",
     "kind": "Web product",
     "tag": null,
@@ -288,7 +353,7 @@ export const projects: Project[] = [
   },
   {
     "id": "trackpulse",
-    "num": "05",
+    "num": "06",
     "title": "TrackPulse",
     "kind": "Web analytics",
     "tag": null,
@@ -353,7 +418,7 @@ export const projects: Project[] = [
   },
   {
     "id": "insync",
-    "num": "06",
+    "num": "07",
     "title": "InSync",
     "kind": "AI copilot",
     "tag": null,
@@ -415,7 +480,7 @@ export const projects: Project[] = [
   },
   {
     "id": "composio",
-    "num": "07",
+    "num": "08",
     "title": "100 Apps Research",
     "kind": "AI research",
     "tag": null,
@@ -474,7 +539,7 @@ export const projects: Project[] = [
   },
   {
     "id": "skill2career",
-    "num": "08",
+    "num": "09",
     "title": "Skill2Career",
     "kind": "Gen AI tool",
     "tag": null,
@@ -539,7 +604,7 @@ export const projects: Project[] = [
   },
   {
     "id": "mcp",
-    "num": "09",
+    "num": "10",
     "title": "MCP Security Gateway",
     "kind": "Agent guardrails",
     "tag": "final-year project",
@@ -594,7 +659,7 @@ export const projects: Project[] = [
   },
   {
     "id": "nexa",
-    "num": "10",
+    "num": "11",
     "title": "Nexa",
     "kind": "Messaging",
     "tag": null,
@@ -650,7 +715,7 @@ export const projects: Project[] = [
   },
   {
     "id": "kafal-house",
-    "num": "11",
+    "num": "12",
     "title": "Kafal House",
     "kind": "Web demo",
     "tag": null,
@@ -705,7 +770,7 @@ export const projects: Project[] = [
   },
   {
     "id": "this-site",
-    "num": "12",
+    "num": "13",
     "title": "This Portfolio",
     "kind": "Web project",
     "tag": null,
@@ -765,7 +830,7 @@ export const projects: Project[] = [
   },
   {
     "id": "rampart",
-    "num": "13",
+    "num": "14",
     "title": "Rampart",
     "kind": "Payment review practice app",
     "tag": null,
@@ -835,7 +900,7 @@ export const projects: Project[] = [
   },
   {
     "id": "headspace",
-    "num": "14",
+    "num": "15",
     "title": "Headspace",
     "kind": "Prompt compression studio",
     "tag": null,
@@ -903,7 +968,7 @@ export const projects: Project[] = [
   },
 {
   "id": "sdlc",
-  "num": "15",
+  "num": "16",
   "title": "Kelvin Support",
   "kind": "Support operations",
   "tag": null,
@@ -966,7 +1031,7 @@ export const projects: Project[] = [
 },
 {
   "id": "writing-search",
-  "num": "16",
+  "num": "17",
   "title": "Writing Search",
   "kind": "Gen AI search",
   "tag": null,
@@ -1031,7 +1096,7 @@ export const projects: Project[] = [
 },
 {
   "id": "self-correcting-retrieval",
-  "num": "17",
+  "num": "18",
   "title": "Self-Correcting Retrieval",
   "kind": "Gen AI search",
   "tag": null,
@@ -1096,7 +1161,7 @@ export const projects: Project[] = [
 },
 {
   "id": "neuro",
-  "num": "18",
+  "num": "19",
   "title": "NeuroAnalysis Agent",
   "kind": "Health AI",
   "tag": "educational prototype",
