@@ -165,24 +165,24 @@ export const projects: Project[] = [
     "tag": null,
     "line": "Customer feedback goes in; semantic themes, insights that quote the customer, RICE priorities and versioned PRDs come out.",
     "answer": "Yes. ProductSignal AI is the product one: raw customer feedback becomes themes, evidence-backed insights, RICE-scored features and versioned PRDs on a roadmap.",
-    "audio": "",
-    "duration": 0,
-    "audioLabel": "",
+    "audio": "audio/decode-productsignal.mp3",
+    "duration": 20.24,
+    "audioLabel": "Listen to ProductSignal AI explained, 0:20",
     "steps": [
       {
         "n": "01",
         "t": "Feedback in, classified",
-        "tc": ""
+        "tc": "0:00"
       },
       {
         "n": "02",
         "t": "Themes and quoted insights",
-        "tc": ""
+        "tc": "0:07"
       },
       {
         "n": "03",
         "t": "RICE, PRD, roadmap",
-        "tc": ""
+        "tc": "0:14"
       }
     ],
     "proof": [
