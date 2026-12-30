@@ -209,7 +209,7 @@ export const projects: Project[] = [
         "href": "https://github.com/Gunjannnn30/ProductSignal-AI"
       }
     ],
-    "caseId": null,
+    "caseId": "case-productsignal",
     "repo": "ProductSignal-AI",
     "marginNote": "an insight has to quote the customer, checked against the stored text",
     "stack": [
