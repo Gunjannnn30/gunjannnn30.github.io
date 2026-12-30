@@ -1,6 +1,6 @@
 # gunjannnn30.github.io
 
-Gunjan Jain's portfolio. It is one page with eighteen engineering projects, and every project can be explained out loud: each card has a short audio walkthrough, a timeline of what the recording covers, the numbers that back it up, and a written case file with the real code.
+Gunjan Jain's portfolio. It is one page with nineteen engineering projects, and every project can be explained out loud: each card has a short audio walkthrough, a timeline of what the recording covers, the numbers that back it up, and a written case file with the real code.
 
 Live at **https://gunjannnn30.github.io/**
 
@@ -10,7 +10,7 @@ Live at **https://gunjannnn30.github.io/**
 
 A CV lists jobs. A GitHub profile lists repositories. Neither one tells a reader, in two minutes, what a person can actually build.
 
-This site is built to do that one thing: let someone who has never met Gunjan understand what she has made, how it works, and what proof exists, without opening eighteen repositories. That is why every project has:
+This site is built to do that one thing: let someone who has never met Gunjan understand what she has made, how it works, and what proof exists, without opening nineteen repositories. That is why every project has:
 
 - **A short recording.** Most visitors will not read a case study, but they will press play. Fifteen seconds of her explaining the system is worth more than a paragraph.
 - **A timeline.** While the audio plays, the steps highlight, so the words and the screen stay in step.
@@ -24,7 +24,7 @@ The rule for every sentence on the page: if a reader could not repeat it back an
 ## 2. What the page contains
 
 1. **Hero.** Who she is, where she is, what she builds, three numbers, and three ways to act (email, résumé, listen to a project).
-2. **Work.** Eighteen project cards in a horizontal rail, plus a search box that answers questions about the work in plain words.
+2. **Work.** nineteen project cards in a horizontal rail, plus a search box that answers questions about the work in plain words.
 3. **Proof.** A GitHub contribution calendar for the year and the same counts added up by month.
 4. **Experience.** Three rows that summarise the roles; a sheet opens the full history.
 5. **Writing.** Her Instagram series and Substack, and the six most recent articles.
@@ -87,7 +87,7 @@ Nothing on the page is typed inside a component. The content lives in typed file
 
 | File | What is in it |
 | --- | --- |
-| `data/projects.ts` | all eighteen projects: title, one-line description, the spoken answer, audio file, duration, the three timeline steps, the proof numbers, links, stack |
+| `data/projects.ts` | all nineteen projects: title, one-line description, the spoken answer, audio file, duration, the three timeline steps, the proof numbers, links, stack |
 | `data/evidence.ts` | one line of proof per project, used by the search |
 | `data/caseStudies.ts` | the case-file sheets and the full work history, kept as the HTML they were written in |
 | `data/contributions.ts` | a saved GitHub contribution snapshot, used until the live fetch succeeds |
@@ -132,7 +132,7 @@ This section explains every tool and why it is there, in plain words.
 
 **What it is:** JavaScript with types.
 
-**Why it is here:** the page holds eighteen projects with a fixed shape. If a project is missing its audio file or its duration, TypeScript refuses to build, so the mistake is caught on the build machine instead of by a visitor pressing play on nothing.
+**Why it is here:** the page holds nineteen projects with a fixed shape. If a project is missing its audio file or its duration, TypeScript refuses to build, so the mistake is caught on the build machine instead of by a visitor pressing play on nothing.
 
 **Terms:**
 - **Type:** a description of what a value looks like. `Project` says a project has a `title`, an `audio`, a `duration` and so on.
