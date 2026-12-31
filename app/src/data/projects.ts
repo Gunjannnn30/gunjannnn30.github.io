@@ -1234,24 +1234,24 @@ export const projects: Project[] = [
     "tag": null,
     "line": "Reads a support inbox and drafts each reply: triage first, personal data masked, then a policy check before anyone sends it.",
     "answer": "Kelvin Support is the inbox one: a deterministic triage and reply-drafting pipeline, with a review workbench in front of it.",
-    "audio": "",
-    "duration": 0,
-    "audioLabel": "",
+    "audio": "audio/decode-sdlc.mp3",
+    "duration": 35.68,
+    "audioLabel": "Listen to Kelvin Support explained, 0:35",
     "steps": [
       {
         "n": "01",
         "t": "Read the inbox",
-        "tc": ""
+        "tc": "0:00"
       },
       {
         "n": "02",
         "t": "Triage and draft",
-        "tc": ""
+        "tc": "0:11"
       },
       {
         "n": "03",
         "t": "Human review",
-        "tc": ""
+        "tc": "0:23"
       }
     ],
     "proof": [
@@ -1297,9 +1297,9 @@ export const projects: Project[] = [
     "tag": null,
     "line": "Search my six Substack posts in plain words. Keyword search, embeddings and a reranker run together, and every answer is the passage itself with a link to the post.",
     "answer": "Writing Search is the live one: ask a question about my writing and read the passage that answers it, then open the post it came from.",
-    "audio": "",
-    "duration": 0,
-    "audioLabel": "",
+    "audio": "audio/decode-writing-search.mp3",
+    "duration": 32.36,
+    "audioLabel": "Listen to Writing Search explained, 0:32",
     "steps": [
       {
         "n": "01",
@@ -1309,12 +1309,12 @@ export const projects: Project[] = [
       {
         "n": "02",
         "t": "Fuse and rerank",
-        "tc": "0:05"
+        "tc": "0:10"
       },
       {
         "n": "03",
         "t": "Show the passage",
-        "tc": "0:10"
+        "tc": "0:21"
       }
     ],
     "proof": [
@@ -1362,9 +1362,9 @@ export const projects: Project[] = [
     "tag": null,
     "line": "Answers a question about my posts, names the passage behind every sentence, and deletes the sentences the passage does not support.",
     "answer": "Self-Correcting Retrieval writes the answer, checks each line against its source, and refuses when nothing survives the check.",
-    "audio": "",
-    "duration": 0,
-    "audioLabel": "",
+    "audio": "audio/decode-self-correcting.mp3",
+    "duration": 36.36,
+    "audioLabel": "Listen to Self-Correcting Retrieval explained, 0:36",
     "steps": [
       {
         "n": "01",
@@ -1374,12 +1374,12 @@ export const projects: Project[] = [
       {
         "n": "02",
         "t": "Write with citations",
-        "tc": "0:05"
+        "tc": "0:12"
       },
       {
         "n": "03",
         "t": "Drop what fails",
-        "tc": "0:11"
+        "tc": "0:24"
       }
     ],
     "proof": [
@@ -1427,9 +1427,9 @@ export const projects: Project[] = [
     "tag": "educational prototype",
     "line": "Turns a plain description of symptoms into three possible explanations, the warning signs in your own words, and a score capped at 85 percent in code.",
     "answer": "NeuroAnalysis Agent reads a description of symptoms and answers one question: what might this be, and what in your words says do not wait.",
-    "audio": "",
-    "duration": 0,
-    "audioLabel": "",
+    "audio": "audio/decode-neuro.mp3",
+    "duration": 36.36,
+    "audioLabel": "Listen to NeuroAnalysis Agent explained, 0:36",
     "steps": [
       {
         "n": "01",
@@ -1439,12 +1439,12 @@ export const projects: Project[] = [
       {
         "n": "02",
         "t": "Match the patterns",
-        "tc": "0:05"
+        "tc": "0:12"
       },
       {
         "n": "03",
         "t": "Cap the score",
-        "tc": "0:11"
+        "tc": "0:24"
       }
     ],
     "proof": [
