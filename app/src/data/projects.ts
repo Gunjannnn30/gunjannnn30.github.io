@@ -158,8 +158,73 @@ export const projects: Project[] = [
     "coverAlt": "Cover illustration: a search box over manual, photo and call tiles, feeding an answer card with a page reference."
   },
   {
+    "id": "agentops",
+    "title": "AgentOps Desk",
+    "kind": "AI support operations",
+    "tag": null,
+    "line": "A support agent reads the ticket, finds the policy that applies, checks the order and drafts the refund. A person approves it, and then it runs once.",
+    "answer": "AgentOps Desk is the support one: a LangGraph agent investigates a refund ticket, cites the policy version it used, and stops at a human approval before anything runs.",
+    "audio": "audio/decode-agentops.mp3",
+    "duration": 29.52,
+    "audioLabel": "Listen to AgentOps Desk explained, 0:29",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Read and classify",
+        "tc": "0:00"
+      },
+      {
+        "n": "02",
+        "t": "Policy and order",
+        "tc": "0:09"
+      },
+      {
+        "n": "03",
+        "t": "A person approves",
+        "tc": "0:19"
+      }
+    ],
+    "proof": [
+      {
+        "lead": "53 of 55",
+        "detail": "evaluation cases pass"
+      },
+      {
+        "lead": "11 nodes",
+        "detail": "in the agent graph"
+      },
+      {
+        "lead": "Once",
+        "detail": "per approval, enforced by Postgres"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open demo ↗",
+        "href": "https://agentops-desk-ai.vercel.app"
+      },
+      {
+        "label": "View code ↗",
+        "href": "https://github.com/Gunjannnn30/agentops-desk-ai"
+      }
+    ],
+    "caseId": "case-agentops",
+    "repo": "agentops-desk-ai",
+    "marginNote": "the model never decides the money; plain rules do",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Next.js",
+      "PostgreSQL"
+    ],
+    "cover": "cover-agentops.svg",
+    "coverAlt": "Cover illustration: a support ticket and its order record feeding three cited policy excerpts, then an approval gate before a refund row is written once.",
+    "num": "03"
+  },
+  {
     "id": "productsignal",
-    "num": "03",
+    "num": "04",
     "title": "ProductSignal AI",
     "kind": "Product intelligence",
     "tag": null,
@@ -201,11 +266,11 @@ export const projects: Project[] = [
     ],
     "links": [
       {
-        "label": "Open it \u2197",
+        "label": "Open it ↗",
         "href": "https://productsignal-web.vercel.app"
       },
       {
-        "label": "View code \u2197",
+        "label": "View code ↗",
         "href": "https://github.com/Gunjannnn30/ProductSignal-AI"
       }
     ],
@@ -224,7 +289,7 @@ export const projects: Project[] = [
   },
   {
     "id": "sentinelai",
-    "num": "04",
+    "num": "05",
     "title": "SentinelAI",
     "kind": "AI safety",
     "tag": null,
@@ -289,7 +354,7 @@ export const projects: Project[] = [
   },
   {
     "id": "orbitory",
-    "num": "05",
+    "num": "06",
     "title": "Orbitory",
     "kind": "Web product",
     "tag": null,
@@ -352,8 +417,73 @@ export const projects: Project[] = [
     "coverAlt": "Cover illustration: rings of companies around one highlighted company, with industry rows and a sources list."
   },
   {
+    "id": "theagent",
+    "title": "TheAgent Corporate",
+    "kind": "Multi-agent orchestration",
+    "tag": null,
+    "line": "Six AI agents run a mission inside a 3D office you can walk through, and anything that needs a person stops at an approval gate.",
+    "answer": "TheAgent Corporate is the multi-agent one: six agents work a mission on one state machine, and their handoffs, approval gates and token costs are drawn as things you can see.",
+    "audio": "audio/decode-theagent.mp3",
+    "duration": 27.52,
+    "audioLabel": "Listen to TheAgent Corporate explained, 0:27",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Six agents, one floor",
+        "tc": "0:00"
+      },
+      {
+        "n": "02",
+        "t": "The mission runs",
+        "tc": "0:09"
+      },
+      {
+        "n": "03",
+        "t": "A gate stops it",
+        "tc": "0:18"
+      }
+    ],
+    "proof": [
+      {
+        "lead": "6 agents",
+        "detail": "on one state machine"
+      },
+      {
+        "lead": "0 models",
+        "detail": "every surface drawn in code"
+      },
+      {
+        "lead": "~275 kB",
+        "detail": "the whole app, gzipped"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open demo ↗",
+        "href": "https://theagent-corporate.vercel.app"
+      },
+      {
+        "label": "View code ↗",
+        "href": "https://github.com/Gunjannnn30/TheAgent-corporate"
+      }
+    ],
+    "caseId": "case-theagent",
+    "repo": "TheAgent-corporate",
+    "marginNote": "a 2D view runs the same state when there is no GPU",
+    "stack": [
+      "React",
+      "Three.js",
+      "TypeScript",
+      "Vite",
+      "Vitest"
+    ],
+    "cover": "cover-theagent.svg",
+    "coverAlt": "Cover illustration: a floor plan with six agent desks around a central core, one desk lit amber and connected by a beam to an approval card.",
+    "num": "07"
+  },
+  {
     "id": "trackpulse",
-    "num": "06",
+    "num": "08",
     "title": "TrackPulse",
     "kind": "Web analytics",
     "tag": null,
@@ -417,8 +547,73 @@ export const projects: Project[] = [
     "coverAlt": "Cover illustration: a small dashboard with a rising traffic line, a health grade and a list of people who followed or left."
   },
   {
+    "id": "gitdna",
+    "title": "GitDNA",
+    "kind": "Developer evidence",
+    "tag": null,
+    "line": "Reads a public GitHub profile and shows which skills are backed by a real file, with a link to that file, and what is still missing.",
+    "answer": "GitDNA is the hiring one: it checks a GitHub profile against a role rubric and links every claim to the file that proves it, and it runs entirely in the browser.",
+    "audio": "audio/decode-gitdna.mp3",
+    "duration": 34.92,
+    "audioLabel": "Listen to GitDNA explained, 0:34",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Fetch the repos",
+        "tc": "0:00"
+      },
+      {
+        "n": "02",
+        "t": "Match a rubric",
+        "tc": "0:11"
+      },
+      {
+        "n": "03",
+        "t": "Link the proof",
+        "tc": "0:23"
+      }
+    ],
+    "proof": [
+      {
+        "lead": "4",
+        "detail": "versioned role rubrics"
+      },
+      {
+        "lead": "Every claim",
+        "detail": "links to the file behind it"
+      },
+      {
+        "lead": "No server",
+        "detail": "CVs are read in the browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open demo ↗",
+        "href": "https://gitdna-beta.vercel.app"
+      },
+      {
+        "label": "View code ↗",
+        "href": "https://github.com/Gunjannnn30/GitDna"
+      }
+    ],
+    "caseId": "case-gitdna",
+    "repo": "GitDna",
+    "marginNote": "no stars, streaks or commit counts as a score",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "Vitest"
+    ],
+    "cover": "cover-gitdna.svg",
+    "coverAlt": "Cover illustration: a repository list matched against a rubric column, with one requirement ticked and linked to a file path, and one left as a gap.",
+    "num": "09"
+  },
+  {
     "id": "insync",
-    "num": "07",
+    "num": "10",
     "title": "InSync",
     "kind": "AI copilot",
     "tag": null,
@@ -480,7 +675,7 @@ export const projects: Project[] = [
   },
   {
     "id": "composio",
-    "num": "08",
+    "num": "11",
     "title": "100 Apps Research",
     "kind": "AI research",
     "tag": null,
@@ -539,7 +734,7 @@ export const projects: Project[] = [
   },
   {
     "id": "skill2career",
-    "num": "09",
+    "num": "12",
     "title": "Skill2Career",
     "kind": "Gen AI tool",
     "tag": null,
@@ -604,7 +799,7 @@ export const projects: Project[] = [
   },
   {
     "id": "mcp",
-    "num": "10",
+    "num": "13",
     "title": "MCP Security Gateway",
     "kind": "Agent guardrails",
     "tag": "final-year project",
@@ -659,7 +854,7 @@ export const projects: Project[] = [
   },
   {
     "id": "nexa",
-    "num": "11",
+    "num": "14",
     "title": "Nexa",
     "kind": "Messaging",
     "tag": null,
@@ -715,7 +910,7 @@ export const projects: Project[] = [
   },
   {
     "id": "kafal-house",
-    "num": "12",
+    "num": "15",
     "title": "Kafal House",
     "kind": "Web demo",
     "tag": null,
@@ -769,8 +964,73 @@ export const projects: Project[] = [
     "coverAlt": "Cover illustration: a phone showing a cafe site with a booking button, and a chat bubble beside it."
   },
   {
+    "id": "ai-data-scraper",
+    "title": "AI Data Scraper",
+    "kind": "Ethical scraping",
+    "tag": null,
+    "line": "Checks a site's robots file, headers and licence before it fetches a page, then turns the page into clean text, Markdown or JSON.",
+    "answer": "AI Data Scraper is the scraping one: it audits what a site allows before it reads the page, and it blocks itself when the site says no.",
+    "audio": "audio/decode-scraper.mp3",
+    "duration": 26.88,
+    "audioLabel": "Listen to AI Data Scraper explained, 0:26",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Audit the rules",
+        "tc": "0:00"
+      },
+      {
+        "n": "02",
+        "t": "Strip the page",
+        "tc": "0:08"
+      },
+      {
+        "n": "03",
+        "t": "Export the text",
+        "tc": "0:17"
+      }
+    ],
+    "proof": [
+      {
+        "lead": "0-100",
+        "detail": "openness score per site"
+      },
+      {
+        "lead": "8",
+        "detail": "AI crawlers checked"
+      },
+      {
+        "lead": "3",
+        "detail": "outputs: text, Markdown, JSON"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open demo ↗",
+        "href": "https://ai-data-scraper-tau.vercel.app"
+      },
+      {
+        "label": "View code ↗",
+        "href": "https://github.com/Gunjannnn30/AI-Data-Scraper"
+      }
+    ],
+    "caseId": "case-ai-data-scraper",
+    "repo": "AI-Data-Scraper",
+    "marginNote": "robots.txt is not the same as legal permission, and the page says so",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Vercel functions",
+      "Cheerio",
+      "Gemini"
+    ],
+    "cover": "cover-ai-data-scraper.svg",
+    "coverAlt": "Cover illustration: a robots file and header tags checked against a score dial, then a page stripped down into a text block and a JSON block.",
+    "num": "16"
+  },
+  {
     "id": "this-site",
-    "num": "13",
+    "num": "17",
     "title": "This Portfolio",
     "kind": "Web project",
     "tag": null,
@@ -830,7 +1090,7 @@ export const projects: Project[] = [
   },
   {
     "id": "rampart",
-    "num": "14",
+    "num": "18",
     "title": "Rampart",
     "kind": "Payment review practice app",
     "tag": null,
@@ -900,7 +1160,7 @@ export const projects: Project[] = [
   },
   {
     "id": "headspace",
-    "num": "15",
+    "num": "19",
     "title": "Headspace",
     "kind": "Prompt compression studio",
     "tag": null,
@@ -966,262 +1226,262 @@ export const projects: Project[] = [
     "cover": "cover-headspace.svg",
     "coverAlt": "Illustration showing a long prompt compressed through either a local browser trim or server-side AI mode."
   },
-{
-  "id": "sdlc",
-  "num": "16",
-  "title": "Kelvin Support",
-  "kind": "Support operations",
-  "tag": null,
-  "line": "Reads a support inbox and drafts each reply: triage first, personal data masked, then a policy check before anyone sends it.",
-  "answer": "Kelvin Support is the inbox one: a deterministic triage and reply-drafting pipeline, with a review workbench in front of it.",
-  "audio": "",
-  "duration": 0,
-  "audioLabel": "",
-  "steps": [
-    {
-      "n": "01",
-      "t": "Read the inbox",
-      "tc": ""
-    },
-    {
-      "n": "02",
-      "t": "Triage and draft",
-      "tc": ""
-    },
-    {
-      "n": "03",
-      "t": "Human review",
-      "tc": ""
-    }
-  ],
-  "proof": [
-    {
-      "lead": "24 / 24",
-      "detail": "rubric pass"
-    },
-    {
-      "lead": "19 tests",
-      "detail": "15 unit, 4 sample"
-    },
-    {
-      "lead": "134 ms",
-      "detail": "for 24 messages"
-    }
-  ],
-  "links": [
-    {
-      "label": "Open demo ↗",
-      "href": "https://gunjannnn30.github.io/sdlc-auto-reply-system/"
-    },
-    {
-      "label": "View code ↗",
-      "href": "https://github.com/Gunjannnn30/sdlc-auto-reply-system"
-    }
-  ],
-  "caseId": "case-sdlc",
-  "repo": "sdlc-auto-reply-system",
-  "marginNote": "standard library only, zero network calls",
-  "stack": [
-    "Python",
-    "unittest",
-    "GitHub Actions"
-  ],
-  "cover": "cover-sdlc.svg",
-  "coverAlt": "Cover illustration: three inbox rows feeding a triage line, then a drafted reply card with a check mark."
-},
-{
-  "id": "writing-search",
-  "num": "17",
-  "title": "Writing Search",
-  "kind": "Gen AI search",
-  "tag": null,
-  "line": "Search my six Substack posts in plain words. Keyword search, embeddings and a reranker run together, and every answer is the passage itself with a link to the post.",
-  "answer": "Writing Search is the live one: ask a question about my writing and read the passage that answers it, then open the post it came from.",
-  "audio": "",
-  "duration": 0,
-  "audioLabel": "",
-  "steps": [
-    {
-      "n": "01",
-      "t": "Two searches run",
-      "tc": "0:00"
-    },
-    {
-      "n": "02",
-      "t": "Fuse and rerank",
-      "tc": "0:05"
-    },
-    {
-      "n": "03",
-      "t": "Show the passage",
-      "tc": "0:10"
-    }
-  ],
-  "proof": [
-    {
-      "lead": "R@1 0.93",
-      "detail": "hybrid with rerank, local scorecard"
-    },
-    {
-      "lead": "0.85",
-      "detail": "same pipeline on Cloudflare"
-    },
-    {
-      "lead": "378 ms",
-      "detail": "p95, local"
-    }
-  ],
-  "links": [
-    {
-      "label": "Open it ↗",
-      "href": "https://gunjannnn30.github.io/writing-search/"
-    },
-    {
-      "label": "View code ↗",
-      "href": "https://github.com/Gunjannnn30/writing-search"
-    }
-  ],
-  "caseId": "case-writing-search",
-  "repo": "writing-search",
-  "marginNote": "asked about pizza it says it has nothing, rather than guessing",
-  "stack": [
-    "TypeScript",
-    "Next.js",
-    "Cloudflare Workers",
-    "Vectorize",
-    "Workers AI"
-  ],
-  "cover": "cover-writing-search.svg",
-  "coverAlt": "Cover illustration: three post cards with one passage lit, and a search ring over a result."
-},
-{
-  "id": "self-correcting-retrieval",
-  "num": "18",
-  "title": "Self-Correcting Retrieval",
-  "kind": "Gen AI search",
-  "tag": null,
-  "line": "Answers a question about my posts, names the passage behind every sentence, and deletes the sentences the passage does not support.",
-  "answer": "Self-Correcting Retrieval writes the answer, checks each line against its source, and refuses when nothing survives the check.",
-  "audio": "",
-  "duration": 0,
-  "audioLabel": "",
-  "steps": [
-    {
-      "n": "01",
-      "t": "Find passages",
-      "tc": "0:00"
-    },
-    {
-      "n": "02",
-      "t": "Write with citations",
-      "tc": "0:05"
-    },
-    {
-      "n": "03",
-      "t": "Drop what fails",
-      "tc": "0:11"
-    }
-  ],
-  "proof": [
-    {
-      "lead": "Recall@1 0.877",
-      "detail": "served strategy, 300 questions"
-    },
-    {
-      "lead": "8.6 ms",
-      "detail": "search p95 on CPU"
-    },
-    {
-      "lead": "1.000",
-      "detail": "support rate"
-    }
-  ],
-  "links": [
-    {
-      "label": "Open it ↗",
-      "href": "https://web-production-689a1fd7.up.railway.app"
-    },
-    {
-      "label": "View code ↗",
-      "href": "https://github.com/Gunjannnn30/self-correcting-retrieval"
-    }
-  ],
-  "caseId": "case-self-correcting",
-  "repo": "self-correcting-retrieval",
-  "marginNote": "the most accurate strategy lost to the 400 ms latency rule",
-  "stack": [
-    "Python",
-    "FastAPI",
-    "SQLite",
-    "ONNX",
-    "Railway"
-  ],
-  "cover": "cover-self-correcting.svg",
-  "coverAlt": "Cover illustration: four answer lines, two kept with checks and two struck out, beside the passage that backed them."
-},
-{
-  "id": "neuro",
-  "num": "19",
-  "title": "NeuroAnalysis Agent",
-  "kind": "Health AI",
-  "tag": "educational prototype",
-  "line": "Turns a plain description of symptoms into three possible explanations, the warning signs in your own words, and a score capped at 85 percent in code.",
-  "answer": "NeuroAnalysis Agent reads a description of symptoms and answers one question: what might this be, and what in your words says do not wait.",
-  "audio": "",
-  "duration": 0,
-  "audioLabel": "",
-  "steps": [
-    {
-      "n": "01",
-      "t": "Describe it plainly",
-      "tc": "0:00"
-    },
-    {
-      "n": "02",
-      "t": "Match the patterns",
-      "tc": "0:05"
-    },
-    {
-      "n": "03",
-      "t": "Cap the score",
-      "tc": "0:11"
-    }
-  ],
-  "proof": [
-    {
-      "lead": "53 tests",
-      "detail": "across six files"
-    },
-    {
-      "lead": "85%",
-      "detail": "confidence ceiling, held by a test"
-    },
-    {
-      "lead": "8",
-      "detail": "condition patterns scored"
-    }
-  ],
-  "links": [
-    {
-      "label": "Open it ↗",
-      "href": "https://neuro-analysis-agent.vercel.app"
-    },
-    {
-      "label": "View code ↗",
-      "href": "https://github.com/Gunjannnn30/Neuro-analysis-agent"
-    }
-  ],
-  "caseId": "case-neuro",
-  "repo": "Neuro-analysis-agent",
-  "marginNote": "the confidence ceiling is a constant, not a footer",
-  "stack": [
-    "Next.js",
-    "TypeScript",
-    "Tailwind",
-    "Vitest",
-    "Vercel"
-  ],
-  "cover": "cover-neuro.svg",
-  "coverAlt": "Cover illustration: three ranked explanations with bars, one of them stopped at a ceiling line."
-},
+  {
+    "id": "sdlc",
+    "num": "20",
+    "title": "Kelvin Support",
+    "kind": "Support operations",
+    "tag": null,
+    "line": "Reads a support inbox and drafts each reply: triage first, personal data masked, then a policy check before anyone sends it.",
+    "answer": "Kelvin Support is the inbox one: a deterministic triage and reply-drafting pipeline, with a review workbench in front of it.",
+    "audio": "",
+    "duration": 0,
+    "audioLabel": "",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Read the inbox",
+        "tc": ""
+      },
+      {
+        "n": "02",
+        "t": "Triage and draft",
+        "tc": ""
+      },
+      {
+        "n": "03",
+        "t": "Human review",
+        "tc": ""
+      }
+    ],
+    "proof": [
+      {
+        "lead": "24 / 24",
+        "detail": "rubric pass"
+      },
+      {
+        "lead": "19 tests",
+        "detail": "15 unit, 4 sample"
+      },
+      {
+        "lead": "134 ms",
+        "detail": "for 24 messages"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open demo ↗",
+        "href": "https://gunjannnn30.github.io/sdlc-auto-reply-system/"
+      },
+      {
+        "label": "View code ↗",
+        "href": "https://github.com/Gunjannnn30/sdlc-auto-reply-system"
+      }
+    ],
+    "caseId": "case-sdlc",
+    "repo": "sdlc-auto-reply-system",
+    "marginNote": "standard library only, zero network calls",
+    "stack": [
+      "Python",
+      "unittest",
+      "GitHub Actions"
+    ],
+    "cover": "cover-sdlc.svg",
+    "coverAlt": "Cover illustration: three inbox rows feeding a triage line, then a drafted reply card with a check mark."
+  },
+  {
+    "id": "writing-search",
+    "num": "21",
+    "title": "Writing Search",
+    "kind": "Gen AI search",
+    "tag": null,
+    "line": "Search my six Substack posts in plain words. Keyword search, embeddings and a reranker run together, and every answer is the passage itself with a link to the post.",
+    "answer": "Writing Search is the live one: ask a question about my writing and read the passage that answers it, then open the post it came from.",
+    "audio": "",
+    "duration": 0,
+    "audioLabel": "",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Two searches run",
+        "tc": "0:00"
+      },
+      {
+        "n": "02",
+        "t": "Fuse and rerank",
+        "tc": "0:05"
+      },
+      {
+        "n": "03",
+        "t": "Show the passage",
+        "tc": "0:10"
+      }
+    ],
+    "proof": [
+      {
+        "lead": "R@1 0.93",
+        "detail": "hybrid with rerank, local scorecard"
+      },
+      {
+        "lead": "0.85",
+        "detail": "same pipeline on Cloudflare"
+      },
+      {
+        "lead": "378 ms",
+        "detail": "p95, local"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open it ↗",
+        "href": "https://gunjannnn30.github.io/writing-search/"
+      },
+      {
+        "label": "View code ↗",
+        "href": "https://github.com/Gunjannnn30/writing-search"
+      }
+    ],
+    "caseId": "case-writing-search",
+    "repo": "writing-search",
+    "marginNote": "asked about pizza it says it has nothing, rather than guessing",
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "Cloudflare Workers",
+      "Vectorize",
+      "Workers AI"
+    ],
+    "cover": "cover-writing-search.svg",
+    "coverAlt": "Cover illustration: three post cards with one passage lit, and a search ring over a result."
+  },
+  {
+    "id": "self-correcting-retrieval",
+    "num": "22",
+    "title": "Self-Correcting Retrieval",
+    "kind": "Gen AI search",
+    "tag": null,
+    "line": "Answers a question about my posts, names the passage behind every sentence, and deletes the sentences the passage does not support.",
+    "answer": "Self-Correcting Retrieval writes the answer, checks each line against its source, and refuses when nothing survives the check.",
+    "audio": "",
+    "duration": 0,
+    "audioLabel": "",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Find passages",
+        "tc": "0:00"
+      },
+      {
+        "n": "02",
+        "t": "Write with citations",
+        "tc": "0:05"
+      },
+      {
+        "n": "03",
+        "t": "Drop what fails",
+        "tc": "0:11"
+      }
+    ],
+    "proof": [
+      {
+        "lead": "Recall@1 0.877",
+        "detail": "served strategy, 300 questions"
+      },
+      {
+        "lead": "8.6 ms",
+        "detail": "search p95 on CPU"
+      },
+      {
+        "lead": "1.000",
+        "detail": "support rate"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open it ↗",
+        "href": "https://web-production-689a1fd7.up.railway.app"
+      },
+      {
+        "label": "View code ↗",
+        "href": "https://github.com/Gunjannnn30/self-correcting-retrieval"
+      }
+    ],
+    "caseId": "case-self-correcting",
+    "repo": "self-correcting-retrieval",
+    "marginNote": "the most accurate strategy lost to the 400 ms latency rule",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "ONNX",
+      "Railway"
+    ],
+    "cover": "cover-self-correcting.svg",
+    "coverAlt": "Cover illustration: four answer lines, two kept with checks and two struck out, beside the passage that backed them."
+  },
+  {
+    "id": "neuro",
+    "num": "23",
+    "title": "NeuroAnalysis Agent",
+    "kind": "Health AI",
+    "tag": "educational prototype",
+    "line": "Turns a plain description of symptoms into three possible explanations, the warning signs in your own words, and a score capped at 85 percent in code.",
+    "answer": "NeuroAnalysis Agent reads a description of symptoms and answers one question: what might this be, and what in your words says do not wait.",
+    "audio": "",
+    "duration": 0,
+    "audioLabel": "",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Describe it plainly",
+        "tc": "0:00"
+      },
+      {
+        "n": "02",
+        "t": "Match the patterns",
+        "tc": "0:05"
+      },
+      {
+        "n": "03",
+        "t": "Cap the score",
+        "tc": "0:11"
+      }
+    ],
+    "proof": [
+      {
+        "lead": "53 tests",
+        "detail": "across six files"
+      },
+      {
+        "lead": "85%",
+        "detail": "confidence ceiling, held by a test"
+      },
+      {
+        "lead": "8",
+        "detail": "condition patterns scored"
+      }
+    ],
+    "links": [
+      {
+        "label": "Open it ↗",
+        "href": "https://neuro-analysis-agent.vercel.app"
+      },
+      {
+        "label": "View code ↗",
+        "href": "https://github.com/Gunjannnn30/Neuro-analysis-agent"
+      }
+    ],
+    "caseId": "case-neuro",
+    "repo": "Neuro-analysis-agent",
+    "marginNote": "the confidence ceiling is a constant, not a footer",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind",
+      "Vitest",
+      "Vercel"
+    ],
+    "cover": "cover-neuro.svg",
+    "coverAlt": "Cover illustration: three ranked explanations with bars, one of them stopped at a ceiling line."
+  }
 ];
