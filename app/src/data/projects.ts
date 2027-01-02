@@ -892,10 +892,6 @@ export const projects: Project[] = [
     ],
     "links": [
       {
-        "label": "Open it ↗",
-        "href": "https://nexa-rwp6.onrender.com"
-      },
-      {
         "label": "View code ↗",
         "href": "https://github.com/Gunjannnn30/nexa"
       }
